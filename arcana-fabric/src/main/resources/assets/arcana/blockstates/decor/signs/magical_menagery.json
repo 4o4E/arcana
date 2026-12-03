@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/signs/magical_menagery",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/signs/magical_menagery"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/signs/magical_menagery",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/signs/magical_menagery",
+      "y": 270
+    }
+  }
+}

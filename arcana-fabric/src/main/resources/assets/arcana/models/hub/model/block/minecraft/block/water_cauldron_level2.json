@@ -1,0 +1,1 @@
+{"parent":"arcana:hub/model/block/minecraft/block/template_cauldron_level2","textures":{"bottom":"minecraft:block/cauldron_bottom","content":"arcana:block/hub/10c8ad2d0b48cf02ddf770c0","inside":"minecraft:block/cauldron_inner","particle":"minecraft:block/cauldron_side","side":"minecraft:block/cauldron_side","top":"minecraft:block/cauldron_top"}}

@@ -1,0 +1,56 @@
+{
+  "spell.cast": {
+    "subtitle": "subtitles.arcana.spell.cast",
+    "sounds": [
+      "arcana:spell/cast"
+    ]
+  },
+  "spell.clash": {
+    "subtitle": "subtitles.arcana.spell.clash",
+    "sounds": [
+      "arcana:spell/clash"
+    ]
+  },
+  "spell.curse": {
+    "subtitle": "subtitles.arcana.spell.curse",
+    "sounds": [
+      "arcana:spell/curse"
+    ]
+  },
+  "spell.focus_crucio": {
+    "subtitle": "subtitles.arcana.spell.focus_crucio",
+    "sounds": [
+      "arcana:spell/focus_crucio"
+    ]
+  },
+  "spell.focus_lift": {
+    "subtitle": "subtitles.arcana.spell.focus_lift",
+    "sounds": [
+      "arcana:spell/focus_lift"
+    ]
+  },
+  "spell.impact": {
+    "subtitle": "subtitles.arcana.spell.impact",
+    "sounds": [
+      "arcana:spell/impact"
+    ]
+  },
+  "spell.spirit": {
+    "subtitle": "subtitles.arcana.spell.spirit",
+    "sounds": [
+      "arcana:spell/spirit"
+    ]
+  },
+  "spell.surge": {
+    "subtitle": "subtitles.arcana.spell.surge",
+    "sounds": [
+      "arcana:spell/surge"
+    ]
+  },
+  "spell.ward": {
+    "subtitle": "subtitles.arcana.spell.ward",
+    "sounds": [
+      "arcana:spell/ward"
+    ]
+  }
+}

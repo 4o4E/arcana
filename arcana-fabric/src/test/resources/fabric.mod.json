@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "arcana_effects_test",
+  "version": "1.0.0",
+  "name": "Arcana Effects GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "dev.mcharry.arcana.effect.EffectGameTests",
+      "dev.mcharry.arcana.decor.restored.RestoredTrapdoorGameTests",
+      "dev.mcharry.arcana.decor.restored.RestoredMineralGameTests",
+      "dev.mcharry.arcana.decor.restored.RestoredPaletteGameTests"
+    ]
+  },
+  "depends": { "arcana": "*", "fabric-gametest-api-v1": "*" }
+}

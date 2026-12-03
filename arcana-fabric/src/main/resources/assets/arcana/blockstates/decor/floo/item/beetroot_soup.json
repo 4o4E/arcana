@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/arcana/floo/item/beetroot_soup",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/arcana/floo/item/beetroot_soup"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/arcana/floo/item/beetroot_soup",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/arcana/floo/item/beetroot_soup",
+      "y": 270
+    }
+  }
+}

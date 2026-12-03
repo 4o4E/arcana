@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/large_table_end",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/large_table_end"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/large_table_end",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/large_table_end",
+      "y": 270
+    }
+  }
+}

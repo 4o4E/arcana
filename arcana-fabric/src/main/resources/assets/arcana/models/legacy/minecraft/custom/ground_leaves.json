@@ -1,0 +1,1 @@
+{"elements":[{"faces":{"up":{"texture":"#texture","uv":[0.0,0.0,16.0,16.0]}},"from":[-14.5,0.5,-7.5],"to":[17.5,0.501,24.5]},{"faces":{"up":{"texture":"#texture","uv":[0.0,16.0,7.75,0.0]}},"from":[0,1,-7.5],"to":[15.5,1.001,24.5]}],"textures":{"particle":"arcana:block/legacy/82fec940882ca983cec40443","texture":"arcana:block/legacy/82fec940882ca983cec40443"}}

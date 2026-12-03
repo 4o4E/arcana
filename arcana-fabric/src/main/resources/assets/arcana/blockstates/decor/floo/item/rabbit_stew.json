@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/arcana/floo/item/rabbit_stew",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/arcana/floo/item/rabbit_stew"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/arcana/floo/item/rabbit_stew",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/arcana/floo/item/rabbit_stew",
+      "y": 270
+    }
+  }
+}

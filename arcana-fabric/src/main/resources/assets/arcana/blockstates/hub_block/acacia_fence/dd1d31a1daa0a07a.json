@@ -1,0 +1,1 @@
+{"multipart":[{"apply":{"model":"arcana:hub_block/model/block/minecraft/block/fence/acacia_post"}},{"apply":{"model":"arcana:hub_block/model/block/minecraft/block/fence/acacia_side"}},{"apply":{"model":"arcana:hub_block/model/block/minecraft/block/fence/acacia_side","y":90}},{"apply":{"model":"arcana:hub_block/model/block/minecraft/block/fence/acacia_side","y":270}}]}

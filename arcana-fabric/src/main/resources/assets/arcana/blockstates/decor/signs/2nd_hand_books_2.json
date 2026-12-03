@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/signs/2nd_hand_books_2",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/signs/2nd_hand_books_2"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/signs/2nd_hand_books_2",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/signs/2nd_hand_books_2",
+      "y": 270
+    }
+  }
+}

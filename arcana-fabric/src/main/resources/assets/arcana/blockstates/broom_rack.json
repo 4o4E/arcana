@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/arcana/item/gear/broom_rack",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/arcana/item/gear/broom_rack"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/arcana/item/gear/broom_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/arcana/item/gear/broom_rack",
+      "y": 270
+    }
+  }
+}

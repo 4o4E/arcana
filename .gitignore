@@ -1,21 +1,24 @@
 # This directory also holds local reference servers, maps, and delivery snapshots.
 /*
 !/.gitignore
+!/.gitattributes
 !/.github/
 !/README.md
 !/BEHAVIOR.md
-!/arcana-mod/
-!/modpack/
+!/arcana-fabric/
+!/gradle/
+!/tools/
 !/storybook/
 
-/modpack/*
-!/modpack/native/
-/arcana-mod/.gradle/
-/arcana-mod/build/
-/arcana-mod/run/
-/arcana-mod/run-*/
-/arcana-mod/.idea/
-/arcana-mod/.vscode/
+/arcana-fabric/.gradle/
+/arcana-fabric/build/
+/arcana-fabric/run/
+/arcana-fabric/run-*/
+/arcana-fabric/logs/
+/arcana-fabric/previews/
+/arcana-fabric/.idea/
+/arcana-fabric/.vscode/
+/arcana-fabric/.zcode/
 /storybook/build/
 /storybook/media/
 
@@ -25,7 +28,7 @@ __pycache__/
 .env
 .env.*
 *.jar
-!/arcana-mod/gradle/wrapper/gradle-wrapper.jar
+!/arcana-fabric/gradle/wrapper/gradle-wrapper.jar
 *.zip
 *.mrpack
 *.mp4
@@ -34,3 +37,7 @@ __pycache__/
 *.mcpr
 *.mca
 *.dat
+*.pyc
+*.iml
+mod-backups/
+world-backups/

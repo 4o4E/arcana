@@ -1,0 +1,1 @@
+{"multipart":[{"apply":{"model":"arcana:hub/model/block/minecraft/block/fence/birch_post"}},{"apply":{"model":"arcana:hub/model/block/minecraft/block/fence/birch_side"}},{"apply":{"model":"arcana:hub/model/block/minecraft/block/fence/birch_side","y":180}},{"apply":{"model":"arcana:hub/model/block/minecraft/block/fence/birch_side","y":270}}]}

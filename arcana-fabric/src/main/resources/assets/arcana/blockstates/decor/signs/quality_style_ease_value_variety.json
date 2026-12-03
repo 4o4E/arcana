@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/signs/quality_style_ease_value_variety",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/signs/quality_style_ease_value_variety"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/signs/quality_style_ease_value_variety",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/signs/quality_style_ease_value_variety",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "arcana_preview_test",
+  "version": "1.0.0",
+  "name": "Arcana Local Preview Recorder",
+  "description": "Isolated client-only tooling for capturing the Arcana release in a hidden game window.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.mcharry.arcana.preview.director.PreviewDirector"]
+  },
+  "mixins": ["arcana-preview.mixins.json", "arcana-preview-director.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "arcana": "1.5.0",
+    "fabric-api": "*"
+  }
+}

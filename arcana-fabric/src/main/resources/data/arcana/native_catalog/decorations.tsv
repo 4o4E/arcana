@@ -1,0 +1,1103 @@
+# id	profile	outline	collision	legacy models	provenance
+decor/chair	wood	2.75,0,2,13.25,16,13.25	2.75,8.25,2,13.25,9.75,12.5;3.5,0,11.75,5,12,13.25;11,0,11.75,12.5,12,13.25;4.25,2.25,12,11,3.75,13;4.25,11.25,12,11,12.75,13;3.5,12,11.75,5,16,13.25;11,12,11.75,12.5,16,13.25;3.5,3,2.75,5,6.75,4.25	minecraft:custom/chair	blockstate:minecraft:anvil;legacy_custom;world_block:minecraft:anvil(1543)
+decor/bench1	wood	0.25,0,0,16,16,15.75	0.5,8,3.75,16,9,13.75;2.5,9.75,1,16,13.25,3.25;0.25,7.25,13.25,16,9.25,15.75;0.5,0.5,10.75,2.75,8.5,14.75;0.5,8.5,0,2.75,16,3.75;0.5,0,2.75,2.75,9,3.75;0.5,13.75,3.25,2.5,14.5,10.75;0.5,9,8.75,2.75,10.5,11	minecraft:custom/bench1	blockstate:minecraft:piston_head;legacy_custom;world_block:minecraft:piston_head(56)
+decor/bench2	wood	0,0,0,15.75,16,15.75	0,8,3.75,15.5,9,13.75;0,9.75,1,13.5,13.25,3.25;0,7.25,13.25,15.75,9.25,15.75;13.25,0.5,10.75,15.5,8.5,14.75;13.25,8.5,0,15.5,16,3.75;13.25,0,2.75,15.5,9,3.75;13.5,13.75,3.25,15.5,14.5,10.75;13.25,9,8.75,15.5,10.5,11	minecraft:custom/bench2	blockstate:minecraft:piston_head;legacy_custom;world_block:minecraft:piston_head(71)
+decor/small_table	wood	1,0,1,15,16,15	1,14,1,15,16,15;4,0,4,12,2,12;5,2,5,11,3,11;7,6,7,9,13,9;6.5,3,6.5,9.5,6,9.5;6.5,13,6.5,9.5,14,9.5	minecraft:custom/small_table	blockstate:minecraft:piston_head;legacy_custom;world_block:minecraft:piston_head(41)
+decor/small_table_cloth	wood	1,0,0.75,15,16,15.25	1,14,1,15,16,15;4,0,4,12,2,12;5,2,5,11,3,11;7,6,7,9,13,9;6.5,3,6.5,9.5,6,9.5;6.5,13,6.5,9.5,14,9.5	minecraft:custom/small_table_cloth	blockstate:minecraft:piston_head;legacy_custom;world_block:minecraft:piston_head(93)
+decor/dumbledore/dumbledorechair	wood	0,0,0,15.25,16,10.25	1.25,0,9,13.25,16,9.5;12.5,4.75,3.5,15.25,9,7.5;12.5,7.75,6,15.25,12.5,9.25;13,0.25,8.5,14.75,16,10;0.25,0,0,1,6,8.75;13.5,0,0,14.25,6,8.75;12.5,3.25,0,15.25,6.25,4.75;0,0.25,8.5,1.5,16,10	minecraft:custom/dumbledore/dumbledorechair,minecraft:custom/dumbledore/dumbledorechair_90	legacy_custom;legacy_floo;verified_spawner:1@5990,53,990;verified_spawner:2@721,69,385/4939,33,1061
+decor/dumbledore/dumbledoredesk	wood	0,0,0,16,12.25,15	2,4,5.25,14,7,13.25;1.5,4.25,7,14.25,7.25,13.5;7.75,2.5,0,16,4.25,14.25;0,2.5,0,8,4.25,14.25;12.5,7,6,13.75,12.25,8.5;1.5,6.75,5,14.25,7.25,7.5;11.75,7,5.25,13.25,8.25,7	minecraft:custom/dumbledore/dumbledoredesk	legacy_custom;legacy_floo;verified_spawner:1@5991,53,991
+decor/blackboard	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard	legacy_custom;legacy_floo;legacy_profile;world_item:12
+decor/floo/item/bamboo	prop	2,0.25,0.5,13,16,1.5		arcana:floo/item/bamboo	world_item:3
+decor/floo/item/beetroot_soup	prop	0,0,15,16,16,16		arcana:floo/item/beetroot_soup	world_item:1
+decor/floo/item/blaze_spawn_egg	prop	0,0,0,16,16,1		arcana:floo/item/blaze_spawn_egg	world_item:1
+decor/floo/item/bone	prop	0,3,8,16,12.75,11.25		arcana:floo/item/bone	world_item:19
+decor/floo/item/bowl	prop	6.25,0,5.25,11.5,16,10.75		arcana:floo/item/bowl	world_item:35
+decor/floo/item/chorus_fruit	prop	0,0,0,16,14.5,16		arcana:floo/item/chorus_fruit	world_item:1
+decor/floo/item/cod	prop	0,0,3.75,16,16,5		arcana:floo/item/cod	world_item:1
+decor/floo/item/cooked_chicken	prop	0,0,3.75,16,16,5		arcana:floo/item/cooked_chicken	world_item:3
+decor/floo/item/cow_spawn_egg	prop	2,0,0,14.75,16,1		arcana:floo/item/cow_spawn_egg	world_item:4
+decor/floo/item/diamond_hoe	prop	2,2,7.5,14,14,8.75		arcana:floo/item/diamond_hoe	world_item:2
+decor/floo/item/drowned_spawn_egg	prop	0,0,0,16,16,0.75		arcana:floo/item/drowned_spawn_egg	world_item:1
+decor/floo/item/elder_guardian_spawn_egg	prop	0,0,3.75,16,16,5		arcana:floo/item/elder_guardian_spawn_egg	world_item:1
+decor/floo/item/ender_eye	prop	0,0,15,16,16,16		arcana:floo/item/ender_eye	world_item:1
+decor/floo/item/ender_pearl	prop	0,0,0,16,16,1.25		arcana:floo/item/ender_pearl	world_item:1
+decor/floo/item/endermite_spawn_egg	prop	0,0,0,16,16,1.25		arcana:floo/item/endermite_spawn_egg	world_item:1
+decor/floo/item/evoker_spawn_egg	prop	0,0,1.75,16,14.75,3		arcana:floo/item/evoker_spawn_egg	world_item:2
+decor/floo/item/feather	prop	0,0,13.5,16,16,16		arcana:floo/item/feather	world_item:13
+decor/floo/item/fire_charge	prop	0,0,15,16,16,16		arcana:floo/item/fire_charge	world_item:3
+decor/floo/item/fire_coral	prop	5,0,5,11,6,11		arcana:floo/item/fire_coral,arcana:floo/item/prismarine_crystals	world_item:16;world_item:54
+decor/floo/item/firework_star	prop	1.25,3,0,14.75,12.5,1.5		arcana:floo/item/firework_star	world_item:1
+decor/floo/item/ghast_spawn_egg	prop	0,0,1.75,16,14.75,3		arcana:floo/item/ghast_spawn_egg	world_item:2
+decor/floo/item/gold_nugget	prop	2,2,7.5,14,14,8.75		arcana:floo/item/gold_nugget	world_item:156
+decor/floo/item/guardian_spawn_egg	prop	0,0,1.75,16,14.75,3		arcana:floo/item/guardian_spawn_egg	world_item:6
+decor/floo/item/gunpowder	prop	0.5,0.5,4.5,15.75,15.75,5.5		arcana:floo/item/gunpowder	world_item:4
+decor/floo/item/horn_coral	prop	6,7.75,0.25,10.25,9,15.5		arcana:floo/item/horn_coral,arcana:floo/item/quartz	world_item:17;world_item:5
+decor/floo/item/husk_spawn_egg	prop	0,0,5,16,16,6.25		arcana:floo/item/husk_spawn_egg	world_item:1
+decor/floo/item/leather	prop	0,0.25,5.5,16,7.75,6.5		arcana:floo/item/leather	world_item:1
+decor/floo/item/lime_dye	prop	2.75,0,2.75,13.5,15.5,14.5		arcana:floo/item/lime_dye	world_item:23
+decor/floo/item/llama_spawn_egg	prop	0,0,5,16,16,6.25		arcana:floo/item/llama_spawn_egg	world_item:1
+decor/floo/item/magma_cube_spawn_egg	prop	0,0,5,16,16,6.25		arcana:floo/item/magma_cube_spawn_egg	world_item:1
+decor/floo/item/melon_slice	prop	0,0,15,16,16,16		arcana:floo/item/melon_slice	world_item:1
+decor/floo/item/mule_spawn_egg	prop	0,0,5,16,16,6.25		arcana:floo/item/mule_spawn_egg	world_item:1
+decor/floo/item/mushroom_stew	prop	0,0,0,16,16,1.25		arcana:floo/item/mushroom_stew	world_item:1
+decor/floo/item/nether_brick	prop	7,0,1.5,16,10.75,16		arcana:floo/item/nether_brick	world_item:2
+decor/floo/item/nether_wart	prop	0,0,0,16,16,1.25		arcana:floo/item/nether_wart	world_item:1
+decor/floo/item/ocelot_spawn_egg	prop	0,0,5,16,16,6.25		arcana:floo/item/ocelot_spawn_egg	world_item:5
+decor/floo/item/paper	prop	0,3,5,16,8,6.25		arcana:floo/item/paper	world_item:3
+decor/floo/item/parrot_spawn_egg	prop	0,0,5,16,16,6.25		arcana:floo/item/parrot_spawn_egg	world_item:1
+decor/floo/item/phantom_spawn_egg	prop	0,0,3.75,16,16,5		arcana:floo/item/phantom_spawn_egg	world_item:1
+decor/floo/item/pig_spawn_egg	prop	0,0,3.75,16,16,5		arcana:floo/item/pig_spawn_egg	world_item:2
+decor/floo/item/pink_dye	prop	2.5,0,2.75,13.75,15.5,14.5		arcana:floo/item/pink_dye	world_item:10
+decor/floo/item/poisonous_potato	prop	0,0,0,16,16,1.25		arcana:floo/item/poisonous_potato	world_item:1
+decor/floo/item/prismarine_shard	prop	0,0,0,12.25,16,16		arcana:floo/item/prismarine_shard	world_item:147
+decor/floo/item/pufferfish_spawn_egg	prop	0,0,3.75,16,16,5		arcana:floo/item/pufferfish_spawn_egg	world_item:2
+decor/floo/item/pumpkin_pie	prop	0,0,3.75,16,16,5		arcana:floo/item/pumpkin_pie	world_item:1
+decor/floo/item/pumpkin_seeds	prop	0,5,1,16,8.5,2		arcana:floo/item/pumpkin_seeds	world_item:1
+decor/floo/item/rabbit_stew	prop	0,0,15,16,16,16		arcana:floo/item/rabbit_stew	world_item:2
+decor/floo/item/rotten_flesh	prop	0,0,3.75,16,16,5		arcana:floo/item/rotten_flesh	world_item:4
+decor/floo/item/salmon	prop	0,0,3.75,16,16,5		arcana:floo/item/salmon	world_item:1
+decor/floo/item/shulker_spawn_egg	prop	0,0,0,16,16,1.25		arcana:floo/item/shulker_spawn_egg	world_item:1
+decor/floo/item/skeleton_horse_spawn_egg	prop	0,0,0,16,16,1.25		arcana:floo/item/skeleton_horse_spawn_egg	world_item:5
+decor/floo/item/skeleton_spawn_egg	prop	0,0,0,16,16,1.25		arcana:floo/item/skeleton_spawn_egg	world_item:3
+decor/floo/item/slime_spawn_egg	prop	0,0,0,16,16,1.25		arcana:floo/item/slime_spawn_egg	world_item:2
+decor/floo/item/spider_eye	prop	0,0,14.75,16,16,16		arcana:floo/item/spider_eye	world_item:1
+decor/floo/item/squid_spawn_egg	prop	0,0,0,16,16,1.25		arcana:floo/item/squid_spawn_egg	world_item:1
+decor/floo/item/sugar_cane	prop	1,0,0,16,16,11.75		arcana:floo/item/sugar_cane	world_item:67
+decor/floo/item/tube_coral	prop	0,0,0,12.25,16,16		arcana:floo/item/tube_coral	world_item:61
+decor/floo/item/turtle_spawn_egg	prop	0,0,15,16,16,16		arcana:floo/item/turtle_spawn_egg	world_item:1
+decor/floo/item/vindicator_spawn_egg	prop	0,0,15,16,16,16		arcana:floo/item/vindicator_spawn_egg	world_item:2
+decor/floo/item/wither_skeleton_spawn_egg	prop	0,0,14.75,16,16,16		arcana:floo/item/wither_skeleton_spawn_egg	world_item:2
+decor/floo/item/zombie_horse_spawn_egg	prop	0,0,14.75,16,16,16		arcana:floo/item/zombie_horse_spawn_egg	world_item:7
+decor/floo/item/zombie_spawn_egg	prop	0,0,14.75,16,16,16		arcana:floo/item/zombie_spawn_egg	world_item:4
+decor/floo/item/zombie_villager_spawn_egg	prop	0,0,15,16,16,16		arcana:floo/item/zombie_villager_spawn_egg	world_item:1
+decor/apple_basket_green	prop	1.25,0,2.25,14.75,14.25,13.75		minecraft:custom/apple_basket_green	blockstate:minecraft:dead_brain_coral;legacy_custom;world_block:minecraft:dead_brain_coral(101)
+decor/apple_basket_red	prop	1.25,0,2.25,14.75,14.25,13.75		minecraft:custom/apple_basket_red	blockstate:minecraft:dead_brain_coral;legacy_custom;world_block:minecraft:dead_brain_coral(101)
+decor/basalisk/fang	prop	7.5,4.75,7.5,8.75,9,8.75		minecraft:custom/basalisk/fang	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton1	prop	0,0,0,16,16,16		minecraft:custom/basalisk/skeleton1	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton10	prop	0,0,0.5,16,16,16		minecraft:custom/basalisk/skeleton10	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/basalisk/skeleton11	prop	0,0,0,16,16,16		minecraft:custom/basalisk/skeleton11	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton2	prop	0,0,0.5,16,16,16		minecraft:custom/basalisk/skeleton2	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton3	prop	0,0,0,16,13,16		minecraft:custom/basalisk/skeleton3	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton4	prop	0,0,0,16,3.75,16		minecraft:custom/basalisk/skeleton4	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton5	prop	0,0,0.5,16,16,16		minecraft:custom/basalisk/skeleton5	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton6	prop	0,0,0,16,16,16		minecraft:custom/basalisk/skeleton6	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton7	prop	0,0,0,16,16,16		minecraft:custom/basalisk/skeleton7	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton8	prop	0,0,0,16,16,16		minecraft:custom/basalisk/skeleton8	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/basalisk/skeleton9	prop	0,0,0.5,16,16,16		minecraft:custom/basalisk/skeleton9	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/beer/mug1	prop	4,0,4,11.25,4.5,14.5		minecraft:custom/beer/mug1	blockstate:minecraft:dead_bubble_coral_fan;legacy_custom;world_block:minecraft:dead_bubble_coral_fan(76)
+decor/beer/mug2	prop	5,0,6.25,9.75,4.5,9.75		minecraft:custom/beer/mug2	blockstate:minecraft:dead_bubble_coral_fan;legacy_custom;world_block:minecraft:dead_bubble_coral_fan(76)
+decor/bird_nest	prop	2,0,1,13.75,3.5,13.75		minecraft:custom/bird_nest	blockstate:minecraft:carrots;legacy_custom;world_block:minecraft:carrots(56)
+decor/bird_skeleton/body1	prop	0,0,0,16,16,16		minecraft:custom/bird_skeleton/body1	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/bird_skeleton/head1	prop	5.25,0,0,10.75,16,16		minecraft:custom/bird_skeleton/head1	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/bird_skeleton/leg1	prop	5.25,0,3,10.75,16,11.75		minecraft:custom/bird_skeleton/leg1	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/bird_skeleton/leg2	prop	5.25,0,3,10.75,16,11.75		minecraft:custom/bird_skeleton/leg2	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/bird_skeleton/tail1	prop	5.75,7.5,0,10.25,16,11		minecraft:custom/bird_skeleton/tail1	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/birdcage	prop	0.25,0,0.25,15.75,16,15.75		minecraft:custom/birdcage	blockstate:minecraft:melon_stem;legacy_custom;world_block:minecraft:melon_stem(228)
+decor/blackboard/alohomora	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/alohomora	legacy_custom;legacy_floo;legacy_profile;world_item:3
+decor/blackboard/alohomora_timer	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/alohomora_timer	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/alohomora_timer_2	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/alohomora_timer_2	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/apparition	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/apparition	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/blackboard/apparition_chasm	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/apparition_chasm	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/blackboard/arrow	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/arrow	legacy_custom;legacy_floo;legacy_profile;world_item:3
+decor/blackboard/bombarda_maxima	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/bombarda_maxima	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/blackboard/cube_arrow	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/cube_arrow	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/blackboard/cube_maze	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/cube_maze	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/expecto_patronum	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/expecto_patronum	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/four_cubes	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/four_cubes	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/lumos	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/lumos	legacy_custom;legacy_floo;legacy_profile;world_item:3
+decor/blackboard/lumos_map_1	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/lumos_map_1	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/lumos_map_2	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/lumos_map_2	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/lumos_map_3	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/lumos_map_3	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/lumos_map_4	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/lumos_map_4	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/lumos_map_5	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/lumos_map_5	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/lumos_map_6	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/lumos_map_6	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/lumos_map_7	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/lumos_map_7	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/one	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/one	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/reset	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/reset	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/blackboard/reset_mirror	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/reset_mirror	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/sewer_stairs	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/sewer_stairs	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/spike_maze	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/spike_maze	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/stupefy	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/stupefy	legacy_custom;legacy_floo;legacy_profile;world_item:3
+decor/blackboard/three	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/three	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/three_cubes	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/three_cubes	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/three_keys	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/three_keys	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/two	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/two	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/two_cubes	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/two_cubes	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/vera_verto	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/vera_verto	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/vera_verto_armour	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/vera_verto_armour	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/blackboard/vera_verto_jump	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/vera_verto_jump	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/blackboard/vera_verto_mirror	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/vera_verto_mirror	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/vera_verto_stair	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/vera_verto_stair	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/vera_verto_stair_mirror	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/vera_verto_stair_mirror	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard/wingardium_leviosa	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/wingardium_leviosa	legacy_custom;legacy_floo;legacy_profile;world_item:5
+decor/blackboard_door_riddle	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard_door_riddle	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/blackboard_stupefy_targets	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard_stupefy_targets	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/borgin_and_burkes_hand	prop	3.75,0,1.5,12.25,10,14.25		minecraft:custom/borgin_and_burkes_hand	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/candles/flying_candles	prop	2,0,3,14,16,14.75		minecraft:custom/candles/flying_candles	blockstate:minecraft:dead_horn_coral;legacy_custom;world_block:minecraft:dead_horn_coral(544)
+decor/candy/beans1	prop	5,0,4,11.25,12.25,10.25		minecraft:custom/candy/beans1	blockstate:minecraft:pumpkin_stem;legacy_custom
+decor/candy/beans2	prop	4.25,0,1.25,12.75,12.25,14.75		minecraft:custom/candy/beans2	blockstate:minecraft:pumpkin_stem;legacy_custom
+decor/chamber_candlestick	prop	3.75,0,3.75,12.25,10.25,13.5		minecraft:custom/chamber_candlestick	blockstate:minecraft:dead_fire_coral;legacy_custom;world_block:minecraft:dead_fire_coral(119)
+decor/chamber_of_secrets/door	wood	0,0,3.5,16,16,12	0,6.75,4.5,16,9.25,7;0,0,4.5,5.75,5.25,7;0,10.75,4.5,5.75,16,7;7.75,4.25,4.5,16,6.75,7;7.75,9.25,4.5,16,11.75,7;4,3,4.5,8.75,6.75,7;4,9.25,4.5,8.75,13,7;10.25,0.75,4.5,14.25,4.25,7	minecraft:custom/chamber_of_secrets/door	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/cloth/cloth_pile1	prop	1,0,0,15.25,6.25,16		minecraft:custom/cloth/cloth_pile1	blockstate:minecraft:dead_brain_coral_fan;legacy_custom;world_block:minecraft:dead_brain_coral_fan(262)
+decor/cloth/cloth_pile2	prop	0.5,0,2,15,12,15.5		minecraft:custom/cloth/cloth_pile2	blockstate:minecraft:dead_brain_coral_fan;legacy_custom;world_block:minecraft:dead_brain_coral_fan(262)
+decor/cloth/cloth_pile3	prop	0.75,0,2,15.75,11.25,15.25		minecraft:custom/cloth/cloth_pile3	blockstate:minecraft:dead_brain_coral_fan;legacy_custom;world_block:minecraft:dead_brain_coral_fan(262)
+decor/cloth/cloth_pile4	prop	0.75,0,2,15.5,11.25,15.25		minecraft:custom/cloth/cloth_pile4	blockstate:minecraft:dead_brain_coral_fan;legacy_custom;world_block:minecraft:dead_brain_coral_fan(262)
+decor/cloth/cloth_pile5	prop	0.5,0,1.25,14.75,12.25,16		minecraft:custom/cloth/cloth_pile5	blockstate:minecraft:dead_brain_coral_fan;legacy_custom;world_block:minecraft:dead_brain_coral_fan(262)
+decor/cloth/cloth_stack1	prop	2.75,0,2.25,14.25,4.25,12.5		minecraft:custom/cloth/cloth_stack1	blockstate:minecraft:dead_brain_coral_fan;legacy_custom;world_block:minecraft:dead_brain_coral_fan(262)
+decor/cloth/cloth_stack2	prop	2.5,0,0.5,14,4.5,15.25		minecraft:custom/cloth/cloth_stack2	blockstate:minecraft:dead_brain_coral_fan;legacy_custom;world_block:minecraft:dead_brain_coral_fan(262)
+decor/cloth/cloth_stack3	prop	0,0,3.5,16,4.5,15.25		minecraft:custom/cloth/cloth_stack3	blockstate:minecraft:dead_brain_coral_fan;legacy_custom;world_block:minecraft:dead_brain_coral_fan(262)
+decor/compass	prop	4.75,0,4.75,11.25,7.25,13		minecraft:custom/compass	blockstate:minecraft:melon_stem;legacy_custom;world_block:minecraft:melon_stem(8)
+decor/couch/couch1	wood	0,0,0,16,16,16	1.5,2.5,0,14.5,6.5,16;1.5,6.5,0,14.5,9.75,13.25;0,2.5,0,1.75,16,16;1.5,6.5,13,14.5,16,16;14.5,2.5,0,16,16,16;0,0,0,2.5,2.75,3;0,0,13,2.5,2.75,16;13.5,0,0,16,2.75,3	minecraft:custom/couch/couch1	blockstate:minecraft:cocoa;legacy_custom;world_block:minecraft:cocoa(91)
+decor/couch/couch2	wood	0,0,0,16,16,16	1.5,2.5,0,14.5,6.5,16;1.5,6.5,0,14.5,9.75,13.25;1.5,6.5,13,14.5,16,16;0,2.5,0,1.5,6.5,16;14.5,2.5,0,16,6.5,16;0,6.5,0,1.5,9.75,13.25;14.5,6.5,0,16,9.75,13.25;0,6.5,13,1.5,16,16	minecraft:custom/couch/couch2	blockstate:minecraft:cocoa;legacy_custom;world_block:minecraft:cocoa(88)
+decor/cracked_human_skull	prop	0,0,4,14.75,9,14.25		minecraft:custom/cracked_human_skull	blockstate:minecraft:potatoes;legacy_custom;world_block:minecraft:potatoes(83)
+decor/diagon_alley/bbrick03_interaction	prop	8,0,11.25,16,6.25,16		minecraft:custom/diagon_alley/bbrick03_interaction	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/elevator/gate11	prop	0,0,14.75,16,16,16		minecraft:custom/elevator/gate11	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/elevator/gate_side	prop	0,0,13.75,1.5,16,16		minecraft:custom/elevator/gate_side	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/elevator/gate_side_2	prop	0,0,13.75,1.5,16,16		minecraft:custom/elevator/gate_side_2	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/elevator/gate_top	prop	5,0,5,11,6,11		minecraft:custom/elevator/gate_top	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/family_tree/1	prop	0,0,0,16,16,0.75		minecraft:custom/family_tree/1	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/family_tree/2	prop	0,0,0,16,16,0.75		minecraft:custom/family_tree/2	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/family_tree/3	prop	0,0,0,16,16,0.75		minecraft:custom/family_tree/3	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/family_tree/4	prop	0,0,0,16,16,0.75		minecraft:custom/family_tree/4	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/family_tree/5	prop	0,0,0,16,16,0.75		minecraft:custom/family_tree/5	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/family_tree/6	prop	0,0,0,16,16,0.75		minecraft:custom/family_tree/6	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/family_tree/7	prop	0,0,0,16,16,0.75		minecraft:custom/family_tree/7	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/family_tree/8	prop	0,0,0,16,16,0.75		minecraft:custom/family_tree/8	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/flasks/bottle_1_contents	prop	4,0.25,3.5,11.75,15,11.25		minecraft:custom/flasks/bottle_1_contents	legacy_custom;legacy_floo;legacy_profile;world_item:5
+decor/flasks/bottle_2_contents	prop	4,0.5,2.5,8,8,6.5		minecraft:custom/flasks/bottle_2_contents	legacy_custom;legacy_floo;legacy_profile;world_item:6
+decor/flasks/bottle_3_contents	prop	4.5,0.5,4.75,10,8,10.25		minecraft:custom/flasks/bottle_3_contents	legacy_custom;legacy_floo;legacy_profile;world_item:6
+decor/flasks/bottle_4_contents	prop	6,0.25,5.75,11.25,12,9.75		minecraft:custom/flasks/bottle_4_contents	legacy_custom;legacy_floo;legacy_profile;world_item:7
+decor/flasks/bottle_5_contents	prop	6,0.25,5.75,11.25,12,9.75		minecraft:custom/flasks/bottle_5_contents	legacy_custom;legacy_floo;legacy_profile;world_item:5
+decor/flasks/bottle_6_contents	prop	5.75,0.25,4.25,9.75,8,8.25		minecraft:custom/flasks/bottle_6_contents	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/flasks/bottle_7_contents	prop	5.5,0.25,6.75,9.5,8,11		minecraft:custom/flasks/bottle_7_contents	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/flasks/bottle_8_contents	prop	4.5,0.25,8.75,10.25,15,14.5		minecraft:custom/flasks/bottle_8_contents	legacy_custom;legacy_floo;legacy_profile;world_item:7
+decor/flasks/mixed_bottles_1_contents	prop	0.5,0.25,0,16,15.25,13.75		minecraft:custom/flasks/mixed_bottles_1_contents	legacy_custom;legacy_floo;legacy_profile;world_item:9
+decor/flasks/mixed_bottles_2_contents	prop	2.75,0.25,0,15.75,15,16		minecraft:custom/flasks/mixed_bottles_2_contents	legacy_custom;legacy_floo;legacy_profile;world_item:9
+decor/flasks/mixed_bottles_3_contents	prop	4.5,0.25,0,13,15.25,14.75		minecraft:custom/flasks/mixed_bottles_3_contents	legacy_custom;legacy_floo;legacy_profile;world_item:12
+decor/flasks/mixed_bottles_4_contents	prop	0,0.25,0,15.5,15.25,11.25		minecraft:custom/flasks/mixed_bottles_4_contents	legacy_custom;legacy_floo;legacy_profile;world_item:7
+decor/flasks/mixed_bottles_5_contents	prop	0,0.25,2.5,12.25,15.25,16		minecraft:custom/flasks/mixed_bottles_5_contents	legacy_custom;legacy_floo;legacy_profile;world_item:10
+decor/flasks/mixed_bottles_6_contents	prop	4,0.5,2.5,12.25,8,14		minecraft:custom/flasks/mixed_bottles_6_contents	legacy_custom;legacy_floo;legacy_profile;world_item:13
+decor/flasks/mixed_bottles_7_contents	prop	4.25,0.25,4,13.5,12.25,12.5		minecraft:custom/flasks/mixed_bottles_7_contents	legacy_custom;legacy_floo;legacy_profile;world_item:14
+decor/flasks/mixed_bottles_8_contents	prop	1.25,0.25,0.75,14.25,12,13		minecraft:custom/flasks/mixed_bottles_8_contents	legacy_custom;legacy_floo;legacy_profile;world_item:7
+decor/flat_hogwarts	prop	5,0,0,6.25,16,16		minecraft:custom/flat_hogwarts	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/ford_anglia/windows	prop	0,11.25,0,16,16,16		minecraft:custom/ford_anglia/windows	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/furnace	prop	0,0,0,16,16,16		minecraft:custom/furnace	blockstate:minecraft:attached_melon_stem;legacy_custom;world_block:minecraft:attached_melon_stem(87)
+decor/grimmauld_place/grimmauld1	prop	0,0,0,12,16,5.5		minecraft:custom/grimmauld_place/grimmauld1	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld2	prop	0,0,0,12,16,5.5		minecraft:custom/grimmauld_place/grimmauld2	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/grimmauld_place/grimmauld3	prop	0,0,0,12,16,5.5		minecraft:custom/grimmauld_place/grimmauld3	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/grimmauld_place/grimmauld_pavement	prop	0,0,0,16,6.25,1.5		minecraft:custom/grimmauld_place/grimmauld_pavement	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/grimmauld_place/grimmauld_slice1	prop	5.75,0,0,7,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice1	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice10	prop	10,0,0,11.25,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice10	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice11	prop	10.75,0,0,11.75,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice11	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice12	prop	11.25,0,0,12.25,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice12	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice2	prop	6.25,0,0,7.25,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice2	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice3	prop	6.75,0,0,7.75,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice3	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice4	prop	7.25,0,0,8.25,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice4	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice5	prop	7.75,0,0,8.75,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice5	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice6	prop	8.25,0,0,9.25,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice6	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice7	prop	8.75,0,0,9.75,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice7	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice8	prop	9.25,0,0,10.25,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice8	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/grimmauld_slice9	prop	9.75,0,0,10.75,16,5.5		minecraft:custom/grimmauld_place/grimmauld_slice9	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/grimmauld_place/leaves	prop	0,2.5,0,9,5,3.5		minecraft:custom/grimmauld_place/leaves	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/ground_leaves	prop	0,0.25,0,16,1.5,16		minecraft:custom/ground_leaves	blockstate:minecraft:dead_horn_coral_fan;legacy_custom;world_block:minecraft:dead_horn_coral_fan(4112)
+decor/ground_moss	prop	0,0.5,0,16,1.75,16		minecraft:custom/ground_moss	blockstate:minecraft:dead_fire_coral_fan;legacy_custom;world_block:minecraft:dead_fire_coral_fan(890)
+decor/ground_rope_1	prop	0,0,0,16,1.25,16		minecraft:custom/ground_rope_1	blockstate:minecraft:dead_tube_coral_fan;legacy_custom;world_block:minecraft:dead_tube_coral_fan(469)
+decor/ground_rope_2	prop	0,0,0,16,1.25,16		minecraft:custom/ground_rope_2	blockstate:minecraft:dead_tube_coral_fan;legacy_custom;world_block:minecraft:dead_tube_coral_fan(469)
+decor/ground_rope_3	prop	0,0,0,16,1.25,16		minecraft:custom/ground_rope_3	blockstate:minecraft:dead_tube_coral_fan;legacy_custom;world_block:minecraft:dead_tube_coral_fan(469)
+decor/hats/blue_hat	prop	0,0,0,16,15.25,16		minecraft:custom/hats/blue_hat	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/bowler_hat	prop	2,0,2,14,6,14.5		minecraft:custom/hats/bowler_hat	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/hats/conductor_hat	prop	2,9,0,14,14.75,14.75		minecraft:custom/hats/conductor_hat	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/fez	prop	3,0,1.75,13,7,13		minecraft:custom/hats/fez	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/madeye_eye	prop	1.5,2.25,5.75,14.5,6.25,16		minecraft:custom/hats/madeye_eye	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/purple_pointed_hat	prop	0,0,0,16,16,16		minecraft:custom/hats/purple_pointed_hat	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/quidditch_goggles	prop	0,5.25,0,12,10.25,10.5		minecraft:custom/hats/quidditch_goggles	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/red_hat	prop	0,0,0,16,8.25,16		minecraft:custom/hats/red_hat	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/red_pointed_hat	prop	0,0,0,16,16,16		minecraft:custom/hats/red_pointed_hat	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/straw_hat	prop	0,0,0,16,9.75,16		minecraft:custom/hats/straw_hat	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/tiny_red_fez	prop	5,0,5,11,6.25,11.5		minecraft:custom/hats/tiny_red_fez	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/hats/top_hat	prop	2,0,2,14,9.5,14.5		minecraft:custom/hats/top_hat	legacy_custom;legacy_floo;legacy_profile;world_item:3
+decor/human_skull	prop	1.25,0,1,15.5,16,16		minecraft:custom/human_skull	blockstate:minecraft:potatoes;legacy_custom;world_block:minecraft:potatoes(42)
+decor/key	prop	0,8,0.5,16,9,16		minecraft:custom/key	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/large_table_end	wood	0,0,1,16,16,15	0,14,1,16,16,15;4,0,4,10,2,12;6,6,7,8,13,9;5.5,3,6.5,8.5,6,9.5;5,2,5,9,3,11;5,7,7.5,16,9,8.5;5.5,13,6.5,8.5,14,9.5	minecraft:custom/large_table_end	blockstate:minecraft:prismarine_brick_stairs;legacy_custom;world_block:minecraft:prismarine_brick_stairs(982)
+decor/large_table_middle	wood	0,7,1,16,16,15	0,14,1,16,16,15;0,7,7.5,16,9,8.5	minecraft:custom/large_table_middle	blockstate:minecraft:prismarine_brick_stairs;legacy_custom;world_block:minecraft:prismarine_brick_stairs(140)
+decor/large_table_middle_leg	wood	0,0,1,16,16,15	0,14,1,16,16,15;5,0,4,11,2,12;0,7,7.5,16,9,8.5;7,6,7,9,13,9;6.5,3,6.5,9.5,6,9.5;6,2,5,10,3,11;6.5,13,6.5,9.5,14,9.5	minecraft:custom/large_table_middle_leg	blockstate:minecraft:prismarine_brick_stairs;legacy_custom;world_block:minecraft:prismarine_brick_stairs(58)
+decor/lock	prop	7,2.75,2,9,15.25,14.25		minecraft:custom/lock	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/mannequin/mannequin0	prop	3.25,0,3.25,12.75,16,12.75		minecraft:custom/mannequin/mannequin0,minecraft:custom/mannequin/mannequin135,minecraft:custom/mannequin/mannequin180,minecraft:custom/mannequin/mannequin225,minecraft:custom/mannequin/mannequin270,minecraft:custom/mannequin/mannequin315,minecraft:custom/mannequin/mannequin45,minecraft:custom/mannequin/mannequin90	legacy_custom;legacy_floo;verified_spawner:12@2793,31,1031/2856,49,955/2861,49,918/2863,57,813/2863,65,825;verified_spawner:1@5269,98,2516;verified_spawner:4@2730,62,38/2853,62,160/2856,61,152/2862,57,826;verified_spawner:4@2856,49,918/2860,49,918/5273,100,2518/5326,104,2479;verified_spawner:5@2857,57,821/2860,57,819/2867,49,921/5346,113,2432/5524,50,1072;verified_spawner:6@711,52,259/2739,62,35/2856,62,158/5514,50,1063/5521,49,1071;verified_spawner:6@719,52,270/2785,32,1021/2853,52,900/2867,65,825/5044,94,49;verified_spawner:7@720,54,270/5267,98,2511/5301,103,2477/5341,105,2440/5346,106,2437
+decor/mannequin/mannequin_gryffindor0	prop	3.5,0,0,13,16,16		minecraft:custom/mannequin/mannequin_gryffindor0,minecraft:custom/mannequin/mannequin_gryffindor180,minecraft:custom/mannequin/mannequin_gryffindor270,minecraft:custom/mannequin/mannequin_gryffindor90	legacy_custom;legacy_floo;verified_spawner:16@716,53,266/731,134,300/2822,49,933/2831,51,916/2853,49,918;verified_spawner:4@717,52,262/2839,57,831/5036,94,56/5513,49,1069;verified_spawner:7@704,55,263/716,52,262/2857,57,818/2864,48,928/5267,99,2504;verified_spawner:9@2812,56,921/2821,49,933/2830,51,916/2848,49,925/2850,48,923
+decor/mannequin/mannequin_hufflepuff0	prop	3.5,0,0,13,16,16		minecraft:custom/mannequin/mannequin_hufflepuff0,minecraft:custom/mannequin/mannequin_hufflepuff180,minecraft:custom/mannequin/mannequin_hufflepuff270,minecraft:custom/mannequin/mannequin_hufflepuff90	legacy_custom;legacy_floo;verified_spawner:3@2812,56,922/2850,48,924/2863,51,933;verified_spawner:4@2857,57,816/2865,49,918/5329,103,2475/5544,49,1001;verified_spawner:5@705,54,258/2851,49,918/2864,65,815/5266,98,2505/5272,104,2517;verified_spawner:8@716,53,265/721,52,262/2837,57,831/2876,48,924/5038,94,56
+decor/mannequin/mannequin_ravenclaw0	prop	3.5,0,0,13,16,16		minecraft:custom/mannequin/mannequin_ravenclaw0,minecraft:custom/mannequin/mannequin_ravenclaw180,minecraft:custom/mannequin/mannequin_ravenclaw270,minecraft:custom/mannequin/mannequin_ravenclaw90	legacy_custom;legacy_floo;verified_spawner:2@5056,94,1/5266,100,2509;verified_spawner:5@695,59,235/781,145,156/2848,49,927/5273,104,2522/5503,49,1059;verified_spawner:5@787,128,145/2866,57,826/5265,98,2503/5521,49,1073/5573,49,1072;verified_spawner:6@709,53,272/716,52,270/771,128,147/2858,65,820/5070,94,52
+decor/mannequin/mannequin_slytherin0	prop	3.5,0,0,13,16,16		minecraft:custom/mannequin/mannequin_slytherin0,minecraft:custom/mannequin/mannequin_slytherin180,minecraft:custom/mannequin/mannequin_slytherin270,minecraft:custom/mannequin/mannequin_slytherin90	legacy_custom;legacy_floo;verified_spawner:1@5267,100,2510;verified_spawner:2@5050,79,7041/5063,79,7061;verified_spawner:3@2847,49,926/2863,48,929/5267,100,2508;verified_spawner:7@708,53,270/2786,32,1021/2858,65,821/5038,79,7047/5040,79,7068
+decor/mirror	prop	2.5,1,0,13.5,15,1		minecraft:custom/mirror	legacy_custom;legacy_floo;legacy_profile;world_item:39
+decor/mirror_of_erised	prop	0,0,5.25,16,16,10.75		minecraft:custom/mirror_of_erised	blockstate:minecraft:pumpkin_stem;legacy_custom
+decor/newspapers/newspapers	prop	0,0,0,14.5,7.25,15.5		minecraft:custom/newspapers/newspapers	blockstate:minecraft:dead_tube_coral;legacy_custom;world_block:minecraft:dead_tube_coral(126)
+decor/newspapers/newspapers2	prop	0.25,0,0,15.75,10.25,15.25		minecraft:custom/newspapers/newspapers2	blockstate:minecraft:dead_tube_coral;legacy_custom;world_block:minecraft:dead_tube_coral(126)
+decor/open_book1	prop	0.75,0,0.75,15.25,15.5,15		minecraft:custom/open_book1	blockstate:minecraft:carrots;legacy_custom;world_block:minecraft:carrots(30)
+decor/open_book2	prop	0,0,2,16,1.5,14.5		minecraft:custom/open_book2	blockstate:minecraft:beetroots;legacy_custom;world_block:minecraft:beetroots(43)
+decor/packages/packages_stacked_1	prop	0,0,1.25,16,8.75,13.75		minecraft:custom/packages/packages_stacked_1	blockstate:minecraft:dead_bubble_coral;legacy_custom;world_block:minecraft:dead_bubble_coral(637)
+decor/packages/packages_stacked_2	prop	0,0,0,16,12.5,14.5		minecraft:custom/packages/packages_stacked_2	blockstate:minecraft:dead_bubble_coral;legacy_custom;world_block:minecraft:dead_bubble_coral(637)
+decor/paintings/fat_lady_door	wall	7.25,0,0,8.75,16,9.75	7.75,0,0,8.25,16,8.25;7.5,0,8,8.5,12.75,9.5;7.5,12.5,7.75,8.5,16,9.75	minecraft:custom/paintings/fat_lady_door	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/paintings/fat_lady_frame	wall	6.25,0,0,9.75,16,11.75		minecraft:custom/paintings/fat_lady_frame	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/paintings/mirror_painting_1	wall	0,0,15,16,16,16		minecraft:custom/paintings/mirror_painting_1	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/paintings/mirror_painting_2	wall	0,0,15,16,16,16		minecraft:custom/paintings/mirror_painting_2	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/paintings/pear_painting	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/pear_painting	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/phonebooth	prop	0,0,0,16,16,16		minecraft:custom/phonebooth	blockstate:minecraft:nether_wart;legacy_custom;legacy_floo;legacy_profile;world_block:minecraft:nether_wart(13);world_item:2
+decor/plants/default_1	prop	0,0,0,16,16,16		minecraft:custom/plants/default_1	blockstate:minecraft:carrots;legacy_custom;world_block:minecraft:carrots(27)
+decor/plants/plant1	prop	3.5,0,1.5,13.75,15.5,13.25		minecraft:custom/plants/plant1	blockstate:minecraft:carrots;legacy_custom;world_block:minecraft:carrots(2)
+decor/plaque/hogs_head	wall	0,0,0,13.25,13.5,11		minecraft:custom/plaque/hogs_head	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/plaque/plaque_animal_skull	wall	0,0,3,15,8,16		minecraft:custom/plaque/plaque_animal_skull	legacy_custom;legacy_floo;legacy_profile;world_item:9
+decor/plaque/plaque_deer	wall	0,1,1.5,16,16,15.25		minecraft:custom/plaque/plaque_deer	legacy_custom;legacy_floo;legacy_profile;world_item:13
+decor/plaque/plaque_fish	wall	1,0,3.5,16,10,11.5		minecraft:custom/plaque/plaque_fish	legacy_custom;legacy_floo;legacy_profile;world_item:11
+decor/pottery/pelike/dark_pelike	prop	3.75,0,1.5,13.5,11,13.75		minecraft:custom/pottery/pelike/dark_pelike,minecraft:custom/pottery/pelike/pattern_pelike	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/pelike/plain_pelike	prop	3.75,0,1.5,13.5,11,13.75		minecraft:custom/pottery/pelike/plain_pelike	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/pelike/red_pelike	prop	3.75,0,1.5,13.5,11,13.75		minecraft:custom/pottery/pelike/red_pelike	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_broken	prop	2.5,0,5,10,11.5,11		minecraft:custom/pottery/stamnos/stamnos_broken	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_fallen_over_broken	prop	3.75,0,1.75,12,6.25,14		minecraft:custom/pottery/stamnos/stamnos_fallen_over_broken	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_fallen_over_pattern	prop	3.75,0,1.5,15,6,12.5		minecraft:custom/pottery/stamnos/stamnos_fallen_over_pattern	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_fallen_over_pattern_blue	prop	2.5,0,5,10.5,12,11		minecraft:custom/pottery/stamnos/stamnos_fallen_over_pattern_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_fallen_over_pattern_dark	prop	3.75,0,1.5,15,6,12.5		minecraft:custom/pottery/stamnos/stamnos_fallen_over_pattern_dark	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_fallen_over_pattern_green	prop	3.75,0,1.5,15,6,12.5		minecraft:custom/pottery/stamnos/stamnos_fallen_over_pattern_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_fallen_over_plain	prop	3.75,0,1.5,15,6,12.5		minecraft:custom/pottery/stamnos/stamnos_fallen_over_plain	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_fallen_over_plain_dirt	prop	3.75,0,1.5,15,6,12.5		minecraft:custom/pottery/stamnos/stamnos_fallen_over_plain_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_no_handles_pattern	prop	3.75,0,4.5,12.25,11.5,13.25		minecraft:custom/pottery/stamnos/stamnos_no_handles_pattern	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_no_handles_pattern_blue	prop	3.75,0,1.5,15,6,12.5		minecraft:custom/pottery/stamnos/stamnos_no_handles_pattern_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_no_handles_pattern_broken	prop	3.25,0,5,9.5,11.5,11		minecraft:custom/pottery/stamnos/stamnos_no_handles_pattern_broken	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_no_handles_pattern_dark	prop	3.75,0,4.5,12.25,11.5,13.25		minecraft:custom/pottery/stamnos/stamnos_no_handles_pattern_dark	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_no_handles_pattern_green	prop	2.5,0,5,10.5,12,11		minecraft:custom/pottery/stamnos/stamnos_no_handles_pattern_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_no_handles_plain	prop	3.75,0,4.5,12.25,11.5,13.25		minecraft:custom/pottery/stamnos/stamnos_no_handles_plain	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_no_handles_plain_dirt	prop	3.75,0,4.5,12.25,11.5,13.25		minecraft:custom/pottery/stamnos/stamnos_no_handles_plain_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_pattern_blue	prop	2.5,0,5,10.5,12,11		minecraft:custom/pottery/stamnos/stamnos_pattern_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_pattern_dark	prop	3.75,0,5,11.25,11.5,11		minecraft:custom/pottery/stamnos/stamnos_pattern_dark	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_pattern_pattern	prop	3.75,0,5,11.25,11.5,11		minecraft:custom/pottery/stamnos/stamnos_pattern_pattern	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_pattern_pattern_green	prop	3.75,0,5,11.25,11.5,11		minecraft:custom/pottery/stamnos/stamnos_pattern_pattern_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_plain	prop	2.5,0,5,10.5,12,11		minecraft:custom/pottery/stamnos/stamnos_plain	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_plain_dirt	prop	3.75,0,5,11.25,11.5,11		minecraft:custom/pottery/stamnos/stamnos_plain_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_short_pattern	prop	4,0,2.25,12.75,9.25,10.75		minecraft:custom/pottery/stamnos/stamnos_short_pattern	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_short_pattern_blue	prop	4,0,2.25,12.75,9.25,10.75		minecraft:custom/pottery/stamnos/stamnos_short_pattern_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_short_pattern_dark	prop	4,0,2.25,12.75,9.25,10.75		minecraft:custom/pottery/stamnos/stamnos_short_pattern_dark	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_short_pattern_green	prop	4,0,2.25,12.75,9.25,10.75		minecraft:custom/pottery/stamnos/stamnos_short_pattern_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_short_plain	prop	4,0,2.25,12.75,9.25,10.75		minecraft:custom/pottery/stamnos/stamnos_short_plain	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/stamnos/stamnos_short_plain_dirt	prop	2.5,0,5,10.5,12,11		minecraft:custom/pottery/stamnos/stamnos_short_plain_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/fancy_urn	prop	3.75,0,5,13,12,11.75		minecraft:custom/pottery/urn/fancy_urn	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/pottery/urn/urn_fallen_over	prop	3.25,0,1,13.25,6,11.25		minecraft:custom/pottery/urn/urn_fallen_over	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_fallen_over_blue	prop	3.25,0,1,13.25,6,11.25		minecraft:custom/pottery/urn/urn_fallen_over_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_fallen_over_bright	prop	3.25,0,1,13.25,6,11.25		minecraft:custom/pottery/urn/urn_fallen_over_bright	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_fallen_over_dirt	prop	3.25,0,1,13.25,6,11.25		minecraft:custom/pottery/urn/urn_fallen_over_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_fallen_over_green	prop	3.25,0,1,13.25,6,11.25		minecraft:custom/pottery/urn/urn_fallen_over_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_fallen_over_red	prop	3.25,0,1,13.25,6,11.25		minecraft:custom/pottery/urn/urn_fallen_over_red	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid	prop	3.75,0,3.75,12.25,10.75,12.5		minecraft:custom/pottery/urn/urn_lid	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_blue	prop	3.75,0,3.75,12.25,10.75,12.5		minecraft:custom/pottery/urn/urn_lid_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_bright	prop	3.75,0,3.75,12.25,10.75,12.5		minecraft:custom/pottery/urn/urn_lid_bright	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_dirt	prop	3.25,0,3.75,12,10.75,12.5		minecraft:custom/pottery/urn/urn_lid_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_green	prop	3.75,0,3.5,12.25,10.75,12.25		minecraft:custom/pottery/urn/urn_lid_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_red	prop	3.75,0,3,12,9.75,12.25		minecraft:custom/pottery/urn/urn_lid_red	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_resting	prop	3.75,0,3,12,9.75,12.25		minecraft:custom/pottery/urn/urn_lid_resting	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_resting_blue	prop	3.75,0,3,12,9.75,12.25		minecraft:custom/pottery/urn/urn_lid_resting_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_resting_bright	prop	3.75,0,3,12,9.75,12.25		minecraft:custom/pottery/urn/urn_lid_resting_bright	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_resting_dirt	prop	3.75,0,3,12,9.75,12.25		minecraft:custom/pottery/urn/urn_lid_resting_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_resting_green	prop	3.75,0,3,12,9.75,12.25		minecraft:custom/pottery/urn/urn_lid_resting_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_lid_resting_red	prop	3.75,0,3,12,9.75,12.25		minecraft:custom/pottery/urn/urn_lid_resting_red	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_no_lid	prop	3.75,0,3.5,12.25,9.75,12.25		minecraft:custom/pottery/urn/urn_no_lid	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_no_lid_blue	prop	3.75,0,3.5,12.25,9.75,12.25		minecraft:custom/pottery/urn/urn_no_lid_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_no_lid_bright	prop	3.75,0,3.5,12.25,9.75,12.25		minecraft:custom/pottery/urn/urn_no_lid_bright	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_no_lid_dirt	prop	3.75,0,3.5,12.25,9.75,12.25		minecraft:custom/pottery/urn/urn_no_lid_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_no_lid_green	prop	3.75,0,3.5,12.25,9.75,12.25		minecraft:custom/pottery/urn/urn_no_lid_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/urn/urn_no_lid_red	prop	3.75,0,3.5,12.25,9.75,12.25		minecraft:custom/pottery/urn/urn_no_lid_red	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_blue	prop	0.25,0,1.5,6.5,13.75,7.75		minecraft:custom/pottery/vase_long_neck/vase_long_neck_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_dark	prop	0.25,0,1.5,6.5,13.75,7.75		minecraft:custom/pottery/vase_long_neck/vase_long_neck_dark	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_fallen_over_blue	prop	1.25,0,2,13.5,6.25,14.25		minecraft:custom/pottery/vase_long_neck/vase_long_neck_fallen_over_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_fallen_over_dark	prop	1.25,0,2,13.5,6.25,14.25		minecraft:custom/pottery/vase_long_neck/vase_long_neck_fallen_over_dark	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_fallen_over_green	prop	1.25,0,2,13.5,6.25,14.25		minecraft:custom/pottery/vase_long_neck/vase_long_neck_fallen_over_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_fallen_over_pattern	prop	1.25,0,2,13.5,6.25,14.25		minecraft:custom/pottery/vase_long_neck/vase_long_neck_fallen_over_pattern	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_fallen_over_plain	prop	1.25,0,2,13.5,6.25,14.25		minecraft:custom/pottery/vase_long_neck/vase_long_neck_fallen_over_plain	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_fallen_over_red	prop	1.25,0,2,13.5,6.25,14.25		minecraft:custom/pottery/vase_long_neck/vase_long_neck_fallen_over_red	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_green	prop	0.25,0,1.5,6.5,13.75,7.75		minecraft:custom/pottery/vase_long_neck/vase_long_neck_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_handle	prop	2.75,0,4,11.5,13.75,12.75		minecraft:custom/pottery/vase_long_neck/vase_long_neck_handle	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_pattern	prop	0.25,0,1.5,6.5,13.75,7.75		minecraft:custom/pottery/vase_long_neck/vase_long_neck_pattern	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_plain	prop	0.25,0,1.5,6.5,13.75,7.75		minecraft:custom/pottery/vase_long_neck/vase_long_neck_plain	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_long_neck/vase_long_neck_red	prop	0.25,0,1.5,6.5,13.75,7.75		minecraft:custom/pottery/vase_long_neck/vase_long_neck_red	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_blue	prop	3.25,0,2.25,14.75,7.5,14		minecraft:custom/pottery/vase_short_neck/vase_short_neck_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_dirt	prop	3.25,0,2.25,14.75,7.5,14		minecraft:custom/pottery/vase_short_neck/vase_short_neck_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_gray	prop	3.25,0,2.25,14.75,7.5,14		minecraft:custom/pottery/vase_short_neck/vase_short_neck_gray	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_green	prop	3.25,0,2.25,14.75,7.5,14		minecraft:custom/pottery/vase_short_neck/vase_short_neck_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_handles_blue	prop	4,0,2.75,12,7.5,13		minecraft:custom/pottery/vase_short_neck/vase_short_neck_handles_blue	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_handles_dirt	prop	4,0,2.75,12,7.5,13		minecraft:custom/pottery/vase_short_neck/vase_short_neck_handles_dirt	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_handles_gray	prop	4,0,2.75,12,7.5,13		minecraft:custom/pottery/vase_short_neck/vase_short_neck_handles_gray	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_handles_green	prop	4,0,2.75,12,7.5,13		minecraft:custom/pottery/vase_short_neck/vase_short_neck_handles_green	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_handles_plain	prop	4,0,2.75,12,7.5,13		minecraft:custom/pottery/vase_short_neck/vase_short_neck_handles_plain	blockstate:minecraft:cocoa;legacy_custom
+decor/pottery/vase_short_neck/vase_short_neck_plain	prop	3.25,0,2.25,14.75,7.5,14		minecraft:custom/pottery/vase_short_neck/vase_short_neck_plain	blockstate:minecraft:cocoa;legacy_custom
+decor/quill	prop	2.75,0,2.5,12.75,9,14		minecraft:custom/quill,minecraft:custom/quill_red	blockstate:minecraft:dead_fire_coral_wall_fan;legacy_custom;world_block:minecraft:dead_fire_coral_wall_fan(246)
+decor/quill_green	prop	2.75,0,2.5,12.75,9,14		minecraft:custom/quill_green	blockstate:minecraft:dead_fire_coral_wall_fan;legacy_custom;world_block:minecraft:dead_fire_coral_wall_fan(246)
+decor/radio/gramophone_off	prop	1.5,0,0,14.5,16,14.5		minecraft:custom/radio/gramophone_off	legacy_custom;legacy_floo;legacy_profile;world_item:8
+decor/radio/old_timey_radio	prop	2,0,1.5,11.25,11.75,12		minecraft:custom/radio/old_timey_radio	legacy_custom;legacy_floo;legacy_profile;world_item:6
+decor/railing/thin_railing_corner	wood	13.5,2,13.5,16,16,16	14.5,2,14.5,15.5,15,15.5;13.5,2,13.5,15.5,3,16;13.5,15,13.5,15.5,16,16;15.5,2,13.5,16,3,15.5;15.5,15,13.5,16,16,15.5	minecraft:custom/railing/thin_railing_corner	blockstate:minecraft:sugar_cane;legacy_custom;world_block:minecraft:sugar_cane(58)
+decor/railing/thin_railing_corner_stair	wood	13.25,8.25,13.25,16,16,16	13.25,8.25,13.25,15.75,9.5,16;14.5,8.25,14.5,15.5,16,15.5;15.5,8.25,13.25,16,9.5,15.75	minecraft:custom/railing/thin_railing_corner_stair	blockstate:minecraft:sugar_cane;legacy_custom;world_block:minecraft:sugar_cane(30)
+decor/rainwaterpipe_end	prop	1.75,5.5,6,9.25,16,10		minecraft:custom/rainwaterpipe_end	blockstate:minecraft:carrots;legacy_custom
+decor/ravenclawstatue	wood	1.25,0,3,14,16,15.5	5.25,0,5.25,11.25,12.75,12.25;4.5,0,4.25,12.25,2.25,13.25;6.75,7.5,3.5,11.75,14.75,5.75;6.25,12.75,5.75,10.25,16,11.75;9.75,13,7.5,12.25,16,13.75;7,13.5,11.75,12.25,16,13.75;7,13.75,3.75,9.25,16,5.75;10,5.75,3.5,11.25,8.5,6	minecraft:custom/ravenclawstatue	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/scorch_marks	prop	0,0,0,16,0.75,16		minecraft:custom/scorch_marks	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/scroll	prop	0,0,1,15,1.75,15.5		minecraft:custom/scroll	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/signs/hogsmeade_station_sign_1	wall	0,0,0,16,16,1		minecraft:custom/signs/hogsmeade_station_sign_1	blockstate:minecraft:bubble_coral_wall_fan;legacy_custom;world_block:minecraft:bubble_coral_wall_fan(1)
+decor/signs/hogsmeade_station_sign_2	wall	0,0,0,16,16,1		minecraft:custom/signs/hogsmeade_station_sign_2	blockstate:minecraft:bubble_coral_wall_fan;legacy_custom;world_block:minecraft:bubble_coral_wall_fan(1)
+decor/signs/holder/lamp_holder	wall	7.25,0,0,8.75,16,16		minecraft:custom/signs/holder/lamp_holder	blockstate:minecraft:dead_brain_coral_wall_fan;legacy_custom;world_block:minecraft:dead_brain_coral_wall_fan(736)
+decor/signs/london_direction_signs/sign_bi-45	prop	5.5,0,0,10.5,4.25,10.5		minecraft:custom/signs/london_direction_signs/sign_bi-45	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/signs/london_direction_signs/sign_bi-90	prop	6.25,0,0,9.75,4.25,9.75		minecraft:custom/signs/london_direction_signs/sign_bi-90	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/signs/london_direction_signs/sign_co-45	prop	5.5,0,0,10.5,4.25,10.5		minecraft:custom/signs/london_direction_signs/sign_co-45	legacy_custom;legacy_floo;legacy_profile;world_item:3
+decor/signs/london_direction_signs/sign_co-90	prop	6.25,0,0,9.75,4.25,9.75		minecraft:custom/signs/london_direction_signs/sign_co-90	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/signs/london_direction_signs/sign_go-45	prop	5.5,0,0,10.5,4.25,10.5		minecraft:custom/signs/london_direction_signs/sign_go-45	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/signs/london_direction_signs/sign_go-90	prop	6.25,0,0,9.75,4.25,9.75		minecraft:custom/signs/london_direction_signs/sign_go-90	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/signs/london_direction_signs/sign_gr-45	prop	5.5,0,0,10.5,4.25,10.5		minecraft:custom/signs/london_direction_signs/sign_gr-45	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/signs/london_direction_signs/sign_gr-90	prop	6.25,0,0,9.75,4.25,9.75		minecraft:custom/signs/london_direction_signs/sign_gr-90	legacy_custom;legacy_floo;legacy_profile;world_item:6
+decor/signs/london_direction_signs/sign_ki-45	prop	5.5,0,0,10.5,4.25,10.5		minecraft:custom/signs/london_direction_signs/sign_ki-45	legacy_custom;legacy_floo;legacy_profile;world_item:6
+decor/signs/london_direction_signs/sign_ki-90	prop	6.25,0,0,9.75,4.25,9.75		minecraft:custom/signs/london_direction_signs/sign_ki-90	legacy_custom;legacy_floo;legacy_profile;world_item:7
+decor/signs/london_direction_signs/sign_lo-45	prop	5.5,0,0,10.5,4.25,10.5		minecraft:custom/signs/london_direction_signs/sign_lo-45	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/signs/london_direction_signs/sign_lo-90	prop	6.25,0,0,9.75,4.25,9.75		minecraft:custom/signs/london_direction_signs/sign_lo-90	legacy_custom;legacy_floo;legacy_profile;world_item:5
+decor/signs/london_direction_signs/sign_st-45	prop	5.5,0,0,10.5,4.25,10.5		minecraft:custom/signs/london_direction_signs/sign_st-45	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/signs/london_direction_signs/sign_st-90	prop	6.25,0,0,9.75,4.25,9.75		minecraft:custom/signs/london_direction_signs/sign_st-90	legacy_custom;legacy_floo;legacy_profile;world_item:4
+decor/signs/standing_sign	wall	0,0,2.5,16,16,14		minecraft:custom/signs/standing_sign	blockstate:minecraft:dead_bubble_coral_wall_fan;legacy_custom;world_block:minecraft:dead_bubble_coral_wall_fan(22)
+decor/signs/warning_riddle	wall	0,0,15.25,16,16,16		minecraft:custom/signs/warning_riddle	blockstate:minecraft:bubble_coral_wall_fan;legacy_custom;world_block:minecraft:bubble_coral_wall_fan(1)
+decor/signs/weasley_arm_1	wall	0,0,3.75,16,16,12.75		minecraft:custom/signs/weasley_arm_1	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/signs/weasley_arm_2	wall	0,0,4,16,16,10.75		minecraft:custom/signs/weasley_arm_2	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/signs/weasley_hat	wall	0,0,0,16,16,16		minecraft:custom/signs/weasley_hat	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/sink	prop	0,0,3,16,1.75,16		minecraft:custom/sink	blockstate:minecraft:pumpkin_stem;legacy_custom;world_block:minecraft:pumpkin_stem(114)
+decor/skeleton	prop	1,0,0,15,16,16		minecraft:custom/skeleton	legacy_custom;legacy_floo;legacy_profile;world_item:6
+decor/small_boat_2	prop	4.25,0,5.75,11.75,6,9.25		minecraft:custom/small_boat_2	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/small_boat_3	prop	4.25,0,5.75,11.75,6,9.25		minecraft:custom/small_boat_3	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/small_boat_4	prop	4.25,0,5.75,11.75,6,9.25		minecraft:custom/small_boat_4	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/small_boat_5	prop	4.25,0,5.75,11.75,6,9.25		minecraft:custom/small_boat_5	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/small_boat_6	prop	4.25,0,5.75,11.75,6,9.25		minecraft:custom/small_boat_6	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/small_boat_hagrid	prop	4.25,0,5.75,11.75,6,9.25		minecraft:custom/small_boat_hagrid	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/snow_man/carrot	prop	4.75,0,3,10.75,2.5,13.25		minecraft:custom/snow_man/carrot	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/snow_man/stone	prop	6.25,0,3,8.25,0.75,4.75		minecraft:custom/snow_man/stone	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/snow_man/twig	prop	0,0,6.75,14.75,4.5,11.75		minecraft:custom/snow_man/twig	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/snow_man/unfinished_snowman	prop	0,0,0,15.5,10.75,16		minecraft:custom/snow_man/unfinished_snowman	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/spider_eggs/spider_eggs	prop	0,0,0,16,16,16		minecraft:custom/spider_eggs/spider_eggs	legacy_custom;legacy_floo;legacy_profile;world_item:40
+decor/statues/gold_owl	wood	0,0,0,16,16,16	5.25,13.25,9.25,10.5,16,13;6.25,10.25,6.25,9.75,13.75,9.75;6,13.75,5.75,10,16,10.25;6,13.75,7,10,16,11;5.5,14.75,4,10,16,10.25;6.5,14,7.75,9.5,16,12.25;6.75,0.75,7,9,5.75,9.25;7.25,4.5,7.25,8.75,9.5,8.75	minecraft:custom/statues/gold_owl	legacy_custom;legacy_floo;verified_spawner:2@725,69,381/4943,33,1057
+decor/statues/knight0	wood	0,0,0,16,16,5.25	4,6.25,0,13.5,16,5;2,2.25,0,15.75,7.75,5.25;0,10.25,0,5.75,16,4;4,0,0,8.5,6.5,3.75;9.25,0,0,13.5,6.5,3.75;12,10.25,0,16,16,4;1.5,14.75,0,16,16,4.5;0,12.5,0,4.25,15.75,4.25	minecraft:custom/statues/knight0	legacy_custom;legacy_floo;legacy_profile;verified_spawner:47@583,72,264/583,79,264/583,86,264/591,63,274/640,40,240;world_item:2
+decor/statues/knight180	wood	0,0,0,16,16,5.25	4,6.25,0,13.5,16,5;2,2.25,0,15.75,7.75,5.25;0,10.25,0,5.75,16,4;4,0,0,8.5,6.5,3.75;9.25,0,0,13.5,6.5,3.75;12,10.25,0,16,16,4;1.5,14.75,0,16,16,4.5;0,12.5,0,4.25,15.75,4.25	minecraft:custom/statues/knight180,minecraft:custom/statues/knight270,minecraft:custom/statues/knight90	legacy_custom;legacy_floo;verified_spawner:123@583,72,273/583,79,273/583,86,273/591,63,263/640,40,297;verified_spawner:51@585,72,273/585,79,273/585,86,273/644,40,297/652,55,256;verified_spawner:79@585,72,264/585,79,264/585,86,264/644,40,240/654,75,267
+decor/statues/pig_statue0	wood	0,0,0,16,16,16	3.5,0,0,12.5,4.25,9.25;4.5,1.5,0,11.5,9.5,4.25;0,0,6.75,1.5,15,13;14.5,0,6.75,16,15,13;1.25,0,3.5,4.5,7.25,7;11.5,0,3.5,14.75,7.25,7;3,8,0.75,6.5,12.25,2.25;9.5,8,0.75,13,12.25,2.25	minecraft:custom/statues/pig_statue0,minecraft:custom/statues/pig_statue180,minecraft:custom/statues/pig_statue270,minecraft:custom/statues/pig_statue90	legacy_custom;legacy_floo;verified_spawner:11@558,63,271/609,66,261/793,74,310/796,74,313/818,27,76;verified_spawner:20@563,63,271/713,75,372/719,75,366/725,75,360/731,75,354;verified_spawner:26@558,63,266/609,66,276/676,59,226/733,44,340/734,75,393;verified_spawner:6@563,63,266/741,44,340/797,46,-90/5375,107,2491/5540,50,1051
+decor/table/45_bench	wood	0,0,0,16,16,16	0,13.75,0,16,16,16;5.5,0,5.5,10.5,13,10.5;5,0,5,11,3.5,11;3.75,12.75,3.75,12,14.25,12;0,6.75,7.5,8.5,8,16;3.75,0,3.75,12,1,12;0,3.25,9.75,6.25,4.75,16	minecraft:custom/table/45_bench	blockstate:minecraft:lime_glazed_terracotta;legacy_custom;world_block:minecraft:lime_glazed_terracotta(320)
+decor/table/45_no_bench	wood	0,0,0,16,16,16	0,13.75,0,16,16,16;5.5,0,5.5,10.5,13,10.5;5,0,5,11,3.5,11;3.75,12.75,3.75,12,14.25,12;3.75,0,3.75,12,1,12	minecraft:custom/table/45_no_bench	blockstate:minecraft:gray_glazed_terracotta;legacy_custom;world_block:minecraft:gray_glazed_terracotta(283)
+decor/table/45_no_bench_wooden_floor	wood	0,0,0,16,16,16	0,13.75,0,16,16,16;5.5,0,5.5,10.5,13,10.5;5,0,5,11,3.5,11;3.75,12.75,3.75,12,14.25,12;3.75,0,3.75,12,1,12	minecraft:custom/table/45_no_bench_wooden_floor	blockstate:minecraft:gray_glazed_terracotta;legacy_custom;world_block:minecraft:gray_glazed_terracotta(45)
+decor/tea_can	prop	2.5,0,0,12.25,9.75,13.25		minecraft:custom/tea_can	blockstate:minecraft:dead_bubble_coral_wall_fan;legacy_custom;legacy_floo;legacy_profile;world_block:minecraft:dead_bubble_coral_wall_fan(40);world_item:1
+decor/tea_cups	prop	1.5,0,1.25,16,3.75,14.75		minecraft:custom/tea_cups	blockstate:minecraft:dead_bubble_coral_wall_fan;legacy_custom;world_block:minecraft:dead_bubble_coral_wall_fan(77)
+decor/tea_pouring_5	prop	7,0,6.5,8,8,7.5		minecraft:custom/tea_pouring_5	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/telescope	prop	0,0,0,15.75,16,16		minecraft:custom/telescope	blockstate:minecraft:dead_tube_coral_wall_fan;legacy_custom;world_block:minecraft:dead_tube_coral_wall_fan(145)
+decor/toilet	wood	1.5,0,1,14.5,16,16	2,9.75,14,14,16,16;2,0,13,14,7,14;7,0,14,9,9.5,16;1.5,9.25,13.5,14.5,10,16	minecraft:custom/toilet	blockstate:minecraft:attached_pumpkin_stem;legacy_custom;world_block:minecraft:attached_pumpkin_stem(53)
+decor/trumpet	prop	0,0.75,5.25,16,9.5,11.75		minecraft:custom/trumpet	blockstate:minecraft:melon_stem;legacy_custom;world_block:minecraft:melon_stem(15)
+decor/underwater_plant	prop	0.75,0,3.75,12.5,16,13.75		minecraft:custom/underwater_plant	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/badger_tablet	wood	2.5,0,8,13.5,16,12	2.5,0,8,13.5,16,10;2.5,0,10,13.5,16,12	minecraft:custom/writing/badger_tablet	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/writing/death	prop	0,0,7.5,16,16,8.75		minecraft:custom/writing/death	legacy_custom;legacy_floo;legacy_profile;world_item:2
+decor/writing/eagle_tablet	wood	2.5,0,8,13.5,16,12	2.5,0,8,13.5,16,10;2.5,0,10,13.5,16,12	minecraft:custom/writing/eagle_tablet	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/lion	prop	0,0,7.5,16,16,8.75		minecraft:custom/writing/lion	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/lion_tablet	wood	2.5,0,8,13.5,16,12	2.5,0,8,13.5,16,10;2.5,0,10,13.5,16,12	minecraft:custom/writing/lion_tablet,minecraft:custom/writing/lion_tablet_fallen	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/rab	prop	0,0,0,16,7.75,0.75		minecraft:custom/writing/rab	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/sirius_black	prop	0,0,0,16,7.75,0.75		minecraft:custom/writing/sirius_black	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/snake_tablet	wood	2.5,0,8,13.5,16,12	2.5,0,8,13.5,16,10;2.5,0,10,13.5,16,12	minecraft:custom/writing/snake_tablet	legacy_custom;legacy_floo;legacy_profile;world_item:6
+decor/writing/spike_map	prop	0,0,7.5,16,16,8.75		minecraft:custom/writing/spike_map	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/time	prop	0,0,7.5,16,16,8.75		minecraft:custom/writing/time	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/time_riddle	prop	0,0,7.5,16,16,8.75		minecraft:custom/writing/time_riddle	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/underground_library_wall_map	prop	0,0,15,16,16,16		minecraft:custom/writing/underground_library_wall_map	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/wand	prop	0,0,7.5,16,16,8.75		minecraft:custom/writing/wand	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/water	prop	0,0,7.5,16,16,8.75		minecraft:custom/writing/water	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/writing/wind	prop	0,0,7.5,16,16,8.75		minecraft:custom/writing/wind	legacy_custom;legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/bombarda_blockade	prop	7,0,0,9.75,16,16		minecraft:gameplay_element/bombarda_blockade	legacy_floo;legacy_profile;world_item:37
+decor/gameplay_element/brewer	prop	3.5,0,3.5,12.5,14.75,12.5		minecraft:gameplay_element/brewer	legacy_floo;legacy_profile;world_item:18
+decor/gameplay_element/chest_base	prop	0,0,0,16,14.75,16		minecraft:gameplay_element/chest_base	legacy_floo;legacy_profile;world_item:178
+decor/gameplay_element/chest_lid	prop	0,13,0,16,16,16		minecraft:gameplay_element/chest_lid	legacy_floo;legacy_profile;world_item:178
+decor/gameplay_element/clue	prop	0,0,15,12,11,16		minecraft:gameplay_element/clue	legacy_floo;legacy_profile;world_item:3
+decor/gameplay_element/coins_large	prop	3.5,0,3.5,12.75,5.25,12.75		minecraft:gameplay_element/coins_large	legacy_floo;legacy_profile;world_item:39
+decor/gameplay_element/coins_medium	prop	3,0,3.5,11.75,3.25,10		minecraft:gameplay_element/coins_medium	legacy_floo;legacy_profile;world_item:50
+decor/gameplay_element/coins_small	prop	3.75,0,5,10.25,1.25,12.75		minecraft:gameplay_element/coins_small	legacy_floo;legacy_profile;world_item:30
+decor/gameplay_element/companion_cube	prop	0,0,0,16,16,16		minecraft:gameplay_element/companion_cube	legacy_floo;legacy_profile;world_item:33
+decor/gameplay_element/crate	wood	0,0,0,16,16,16	0.5,1.5,0.5,14.5,15.5,1.5;0.5,1.5,1.5,1.5,15.5,15.5;1.5,1.5,14.5,15.5,15.5,15.5;14.5,1,1,15.5,15,15;0,0,0,3,16,3;0,0,13,3,16,16;13,0,0,16,16,3;13,0,13,16,16,16	minecraft:gameplay_element/crate	legacy_floo;legacy_profile;world_item:13
+decor/gameplay_element/door_hover	wood	0,0,0,3.25,16,16	0,0,0,3.25,16,16	minecraft:gameplay_element/door_hover	legacy_floo;legacy_profile;world_item:97
+decor/gameplay_element/door_knocker	wood	4.75,1.75,4.25,11,16,11.75	5.75,3.25,5.5,6.5,8.25,10.5;9.25,3.25,5.5,10,8.25,10.5;9.5,9,7.5,10.25,12,9.5;5.75,13,5.25,6.25,14.5,10.75;9.5,13,5.25,10,14.5,10.75;4.75,2.25,5.75,5.75,4.25,7.75;4.75,2.25,8.25,5.75,4.25,10.25;10,2.25,5.75,11,4.25,7.75	minecraft:gameplay_element/door_knocker	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/earmuffs	prop	3.25,0,3.25,12.75,16,12.75		minecraft:gameplay_element/earmuffs	legacy_floo;legacy_profile;world_item:7
+decor/gameplay_element/fluxweed/fluxweed	prop	0,0,0,14.25,16,16		minecraft:gameplay_element/fluxweed/fluxweed	legacy_floo;legacy_profile;world_item:40
+decor/gameplay_element/gold_ring	prop	1.25,0,13,14.75,9.25,14.75		minecraft:gameplay_element/gold_ring	legacy_floo;legacy_profile;world_item:49
+decor/gameplay_element/golden_snitch	prop	0,1,2.25,16,10,6.25		minecraft:gameplay_element/golden_snitch	legacy_floo;legacy_profile;world_item:76
+decor/gameplay_element/hogwarts_letter	prop	5,0,2.75,12,0.75,12.5		minecraft:gameplay_element/hogwarts_letter	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/key_lock	prop	5.5,0,0,10.25,16,16		minecraft:gameplay_element/key_lock	legacy_floo;legacy_profile;world_item:18
+decor/gameplay_element/lamp/indicator_lamp_green	prop	0,1.25,1.25,2.75,14.75,14.75		minecraft:gameplay_element/lamp/indicator_lamp_green	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/lamp/indicator_lamp_off	prop	0,1.25,1.25,2.75,14.75,14.75		minecraft:gameplay_element/lamp/indicator_lamp_off	legacy_floo;legacy_profile;world_item:22
+decor/gameplay_element/lamp/indicator_lamp_red	prop	0,1.25,1.25,2.75,14.75,14.75		minecraft:gameplay_element/lamp/indicator_lamp_red	legacy_floo;legacy_profile;world_item:20
+decor/gameplay_element/lever/lever_0	prop	4.25,2,6,11.75,15.75,16		minecraft:gameplay_element/lever/lever_0	legacy_floo;legacy_profile;world_item:22
+decor/gameplay_element/magnet_holder	prop	1.25,1.25,12.5,14.75,14.75,16		minecraft:gameplay_element/magnet_holder	legacy_floo;legacy_profile;world_item:49
+decor/gameplay_element/mana_well	prop	0,0,0,16,16,16		minecraft:gameplay_element/mana_well	legacy_floo;legacy_profile;world_item:21
+decor/gameplay_element/notice_board/notice_board	wall	0,0,13.25,16,16,16	5.25,0,14.25,9.5,16,16;0,3.5,15,4,4.75,15.75;12.75,10.5,14.75,16,11.25,15.5	minecraft:gameplay_element/notice_board/notice_board	legacy_floo;legacy_profile;world_item:25
+decor/gameplay_element/notice_board/notice_board_spew	wall	0,0,13.25,16,16,16	5.25,0,14.25,9.5,16,16;0,3.5,15,4,4.75,15.75;12.75,10.5,14.75,16,11.25,15.5	minecraft:gameplay_element/notice_board/notice_board_spew	legacy_floo;legacy_profile;world_item:5
+decor/gameplay_element/package	prop	3.25,0,4.25,12.25,4.25,13		minecraft:gameplay_element/package	legacy_floo;legacy_profile;world_item:12
+decor/gameplay_element/pensive	prop	0,0,0,16,10,16		minecraft:gameplay_element/pensive	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/radio	prop	1,0,7.5,15,10,15		minecraft:gameplay_element/radio	legacy_floo;legacy_profile;world_item:9
+decor/gameplay_element/riddle_potions/1	prop	6,0,6,10,5.75,10		minecraft:gameplay_element/riddle_potions/1	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/riddle_potions/2	prop	6,0,6,10,5.25,10		minecraft:gameplay_element/riddle_potions/2	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/riddle_potions/3	prop	6.5,0,6.5,9.5,5.75,9.5		minecraft:gameplay_element/riddle_potions/3	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/riddle_potions/4	prop	6.5,0,6.5,9.5,3.75,9.5		minecraft:gameplay_element/riddle_potions/4	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/riddle_potions/5	prop	6,0,6,10,8.5,10		minecraft:gameplay_element/riddle_potions/5	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/riddle_potions/6	prop	6.5,0,6.5,9.5,9.25,9.5		minecraft:gameplay_element/riddle_potions/6	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/riddle_potions/7	prop	6,0,6,10,3.5,10		minecraft:gameplay_element/riddle_potions/7	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/small_chest_closed	prop	1.5,0,1.5,14.5,8.5,12.5		minecraft:gameplay_element/small_chest_closed	legacy_floo;legacy_profile;world_item:114
+decor/gameplay_element/snake_chain/snake_chain3	prop	5,0,6.75,11,15,16		minecraft:gameplay_element/snake_chain/snake_chain3	legacy_floo;legacy_profile;world_item:55
+decor/gameplay_element/sorting_hat	prop	0,0,0,16,15.75,16		minecraft:gameplay_element/sorting_hat	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/spring_pad_1	prop	0,7.75,0,16,16,16		minecraft:gameplay_element/spring_pad_1	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/spring_pad_plant	prop	0,5.75,0,16,16,16		minecraft:gameplay_element/spring_pad_plant	legacy_floo;legacy_profile;world_item:14
+decor/gameplay_element/star	prop	0.25,8,0.5,15.75,9,15.25		minecraft:gameplay_element/star	legacy_floo;legacy_profile;world_item:5
+decor/gameplay_element/turning_pillar_bottom	prop	0,0,0,16,13.5,16		minecraft:gameplay_element/turning_pillar_bottom	legacy_floo;legacy_profile;world_item:21
+decor/gameplay_element/turning_pillar_top	prop	2.25,13.25,1.75,13.75,16,14		minecraft:gameplay_element/turning_pillar_top	legacy_floo;legacy_profile;world_item:21
+decor/gameplay_element/weapon/axe	prop	7,0,3,9,14,8.25		minecraft:gameplay_element/weapon/axe	legacy_floo;legacy_profile;world_item:1
+decor/gameplay_element/weapon/fancy_sword	prop	4.25,0,7.25,12.5,16,9		minecraft:gameplay_element/weapon/fancy_sword	legacy_floo;legacy_profile;world_item:1
+broom_rack	wood	3,2,0.5,13,14.25,15.5	5,7,2,7,9,14;9,7,2,11,9,14;4,2,1,6,13,3;4,2,13,6,13,15;10,2,1,12,13,3;10,2,13,12,13,15;3,5,1,13,7,3;3,5,13,13,7,15	arcana:item/gear/broom_rack	legacy_gear
+decor/a_ladder	prop	0,0,0,16,16,16		minecraft:custom/a_ladder	legacy_custom
+decor/animal_skull	prop	2.25,0,0.25,13.75,8.75,16		minecraft:custom/animal_skull	legacy_custom
+decor/animal_skull_cracked	prop	2.25,0,0.25,13.75,8.75,16		minecraft:custom/animal_skull_cracked	legacy_custom
+decor/banner/banner1	prop	0,0,14.5,16,16,16		minecraft:custom/banner/banner1	legacy_custom
+decor/banner/banner2	prop	0,0,14.5,16,16,16		minecraft:custom/banner/banner2	legacy_custom
+decor/banner/banner3	prop	0,0,14.5,16,16,16		minecraft:custom/banner/banner3	legacy_custom
+decor/banner/banner4	prop	0,0,14.5,16,16,16		minecraft:custom/banner/banner4	legacy_custom
+decor/barrel	prop	0.5,0,0.25,16,16,15.75		minecraft:custom/barrel	legacy_custom
+decor/barrel_side	prop	0.5,0.25,0,16,15.75,16		minecraft:custom/barrel_side	legacy_custom
+decor/beds/gryffindor_bed	wood	0,0,0,16,16,15.75	0,0,0,16,16,15.75	minecraft:custom/beds/gryffindor_bed	legacy_custom
+decor/beds/hufflepuff_bed	wood	0,0,0,16,16,15.75	0,0,0,16,16,15.75	minecraft:custom/beds/hufflepuff_bed	legacy_custom
+decor/beds/low_bed	wood	0,0,0,16,1.5,15.5	0,0,0,16,1.5,15.5	minecraft:custom/beds/low_bed	legacy_custom
+decor/beds/ravenclaw_bed	wood	0,0,0,16,16,15.75	0,0,0,16,16,15.75	minecraft:custom/beds/ravenclaw_bed	legacy_custom
+decor/beds/slytherin_bed	wood	0,0,0,16,16,15.75	0,0,0,16,16,15.75	minecraft:custom/beds/slytherin_bed	legacy_custom
+decor/bike/bike_blue	prop	0,0,0,10.25,16,16		minecraft:custom/bike/bike_blue	legacy_custom
+decor/bike/bike_brown	prop	0,0,0,10.25,16,16		minecraft:custom/bike/bike_brown	legacy_custom
+decor/bike/bike_red	prop	0,0,0,10.25,16,16		minecraft:custom/bike/bike_red	legacy_custom
+decor/bin	prop	0.5,0,0,16,16,15.75		minecraft:custom/bin	legacy_custom
+decor/blackboard/heads_tails	wall	0,0,0,16,16,16	0,0,7.5,16,15.5,8.5	minecraft:custom/blackboard/heads_tails	legacy_custom;legacy_floo;legacy_profile
+decor/book_row_1	prop	0.25,0,0.5,15.5,10,8.5		minecraft:custom/book_row_1	legacy_custom
+decor/book_row_2	prop	0,0,0.25,16,12,12.5		minecraft:custom/book_row_2	legacy_custom
+decor/book_row_3	prop	0,0,0,16,14,11		minecraft:custom/book_row_3	legacy_custom
+decor/book_row_4	prop	0,0,0,16,11,9.25		minecraft:custom/book_row_4	legacy_custom
+decor/book_stack_1	prop	0,0,0,16,16,16		minecraft:custom/book_stack_1	legacy_custom
+decor/book_stack_2	prop	0,0,0,16,16,16		minecraft:custom/book_stack_2	legacy_custom
+decor/book_stack_3	prop	0,0,0,16,16,16		minecraft:custom/book_stack_3	legacy_custom
+decor/boxes/box1	wood	2,0,0.5,14,6.75,15.5	2,0,0.5,14,6.75,1.75;2,0,14.25,14,6.75,15.5;2,0,1.5,3,6.75,14.5;13,0,1.5,14,6.75,14.5;3,0,1.5,13,0.5,14.5	minecraft:custom/boxes/box1	legacy_custom
+decor/boxes/box2	wood	3,0,0.25,14.5,7.5,15.75	3,0.25,0.25,14.5,1,15.75;3.25,4.5,1.5,14,6.25,2.25;3,4.5,0.25,3.5,6.25,15.75;14,4.5,0.25,14.5,6.25,15.75;3.25,1.25,1.5,14,2.75,2.25;3.25,3,1.5,14,4.5,2.25;3,1.25,0.25,3.5,2.75,15.75;3,3,0.25,3.5,4.5,15.75	minecraft:custom/boxes/box2	legacy_custom
+decor/bricks/sandstone_bricks_1	prop	0,0,0,16,10,16		minecraft:custom/bricks/sandstone_bricks_1	legacy_custom
+decor/bricks/sandstone_bricks_2	prop	0,0,0,16,10,16		minecraft:custom/bricks/sandstone_bricks_2	legacy_custom
+decor/bricks/sandstone_bricks_3	prop	0,0,0,16,10.75,16		minecraft:custom/bricks/sandstone_bricks_3	legacy_custom
+decor/bricks/sandstone_bricks_4	prop	3.5,0,0,16,10.75,16		minecraft:custom/bricks/sandstone_bricks_4	legacy_custom
+decor/bricks/sandstone_bricks_5	prop	0,0,0,16,5,16		minecraft:custom/bricks/sandstone_bricks_5	legacy_custom
+decor/bricks/sandstone_bricks_6	prop	2,0,0,15.75,5,16		minecraft:custom/bricks/sandstone_bricks_6	legacy_custom
+decor/bricks/sandstone_bricks_7	prop	0,0,0,14,5,15		minecraft:custom/bricks/sandstone_bricks_7	legacy_custom
+decor/briefcases/suitcase_stack_1	prop	5,0,5,11,6,11		minecraft:custom/briefcases/suitcase_stack_1	legacy_custom
+decor/briefcases/suitcase_stack_2	prop	5,0,5,11,6,11		minecraft:custom/briefcases/suitcase_stack_2	legacy_custom
+decor/briefcases/suitcase_stack_3	prop	0,0,0,16,5,16		minecraft:custom/briefcases/suitcase_stack_3	legacy_custom
+decor/briefcases/suitcase_stack_4	prop	0,0,0,16,11,16		minecraft:custom/briefcases/suitcase_stack_4	legacy_custom
+decor/briefcases/suitcase_stack_5	prop	0,0,0,16,5.25,16		minecraft:custom/briefcases/suitcase_stack_5	legacy_custom
+decor/briefcases/suitcase_stack_6	prop	0,0,0,16,3.5,16		minecraft:custom/briefcases/suitcase_stack_6	legacy_custom
+decor/briefcases/suitcase_stack_7	prop	5,0,5,11,6,11		minecraft:custom/briefcases/suitcase_stack_7	legacy_custom
+decor/briefcases/suitcase_stack_8	prop	5,0,5,11,6,11		minecraft:custom/briefcases/suitcase_stack_8	legacy_custom
+decor/briefcases/suitcase_stack_9	prop	5,0,5,11,6,11		minecraft:custom/briefcases/suitcase_stack_9	legacy_custom
+decor/bucket	prop	5.75,0,4.5,10.75,7,9.5		minecraft:custom/bucket	legacy_custom
+decor/bus/bigger_version/chunk1	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk1	legacy_custom
+decor/bus/bigger_version/chunk10	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk10	legacy_custom
+decor/bus/bigger_version/chunk11	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk11	legacy_custom
+decor/bus/bigger_version/chunk12	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk12	legacy_custom
+decor/bus/bigger_version/chunk13	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk13	legacy_custom
+decor/bus/bigger_version/chunk14	prop	0,2,0,16,16,16		minecraft:custom/bus/bigger_version/chunk14	legacy_custom
+decor/bus/bigger_version/chunk15	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk15	legacy_custom
+decor/bus/bigger_version/chunk16	prop	0,2,0,16,16,16		minecraft:custom/bus/bigger_version/chunk16	legacy_custom
+decor/bus/bigger_version/chunk17	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk17	legacy_custom
+decor/bus/bigger_version/chunk18	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk18	legacy_custom
+decor/bus/bigger_version/chunk19	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk19	legacy_custom
+decor/bus/bigger_version/chunk2	prop	0,2,0,16,16,16		minecraft:custom/bus/bigger_version/chunk2	legacy_custom
+decor/bus/bigger_version/chunk20	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk20	legacy_custom
+decor/bus/bigger_version/chunk21	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk21	legacy_custom
+decor/bus/bigger_version/chunk22	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk22	legacy_custom
+decor/bus/bigger_version/chunk23	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk23	legacy_custom
+decor/bus/bigger_version/chunk24	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk24	legacy_custom
+decor/bus/bigger_version/chunk3	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk3	legacy_custom
+decor/bus/bigger_version/chunk4	prop	0,2,0,16,16,16		minecraft:custom/bus/bigger_version/chunk4	legacy_custom
+decor/bus/bigger_version/chunk5	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk5	legacy_custom
+decor/bus/bigger_version/chunk6	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk6	legacy_custom
+decor/bus/bigger_version/chunk7	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk7	legacy_custom
+decor/bus/bigger_version/chunk8	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk8	legacy_custom
+decor/bus/bigger_version/chunk9	prop	0,0,0,16,16,16		minecraft:custom/bus/bigger_version/chunk9	legacy_custom
+decor/bus/bigger_version/win1	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win1	legacy_custom
+decor/bus/bigger_version/win10	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win10	legacy_custom
+decor/bus/bigger_version/win10b	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win10b	legacy_custom
+decor/bus/bigger_version/win11	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win11	legacy_custom
+decor/bus/bigger_version/win11b	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win11b	legacy_custom
+decor/bus/bigger_version/win12	prop	0,0,0,16,1.75,16		minecraft:custom/bus/bigger_version/win12	legacy_custom
+decor/bus/bigger_version/win12b	prop	0,0,0,16,1.75,16		minecraft:custom/bus/bigger_version/win12b	legacy_custom
+decor/bus/bigger_version/win13	prop	1.5,0,0,16,3.5,16		minecraft:custom/bus/bigger_version/win13	legacy_custom
+decor/bus/bigger_version/win13b	prop	0,0,0,14.5,3.5,16		minecraft:custom/bus/bigger_version/win13b	legacy_custom
+decor/bus/bigger_version/win14	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win14	legacy_custom
+decor/bus/bigger_version/win14b	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win14b	legacy_custom
+decor/bus/bigger_version/win15	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win15	legacy_custom
+decor/bus/bigger_version/win15b	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win15b	legacy_custom
+decor/bus/bigger_version/win16	prop	0,0,0,16,2.75,16		minecraft:custom/bus/bigger_version/win16	legacy_custom
+decor/bus/bigger_version/win16b	prop	0,0,0,16,2.75,16		minecraft:custom/bus/bigger_version/win16b	legacy_custom
+decor/bus/bigger_version/win2	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win2	legacy_custom
+decor/bus/bigger_version/win3	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win3	legacy_custom
+decor/bus/bigger_version/win4	prop	0,0,0,16,12.75,16		minecraft:custom/bus/bigger_version/win4	legacy_custom
+decor/bus/bigger_version/win5	prop	0,0,0,15.5,13.75,16		minecraft:custom/bus/bigger_version/win5	legacy_custom
+decor/bus/bigger_version/win6	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win6	legacy_custom
+decor/bus/bigger_version/win7	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win7	legacy_custom
+decor/bus/bigger_version/win8	prop	5,0,5,11,6,11		minecraft:custom/bus/bigger_version/win8	legacy_custom
+decor/bus/bigger_version/win9	prop	1.5,0,0,16,1.75,16		minecraft:custom/bus/bigger_version/win9	legacy_custom
+decor/bus/bigger_version/win9b	prop	0,0,0,14.5,1.75,16		minecraft:custom/bus/bigger_version/win9b	legacy_custom
+decor/cabinet/boggart_cabinet	wood	0,0,0,16,16,16	0,0,1,16,16,15;0.5,5.25,0.25,2,6.75,1;1,5.75,0.75,1.5,6.5,1.25	minecraft:custom/cabinet/boggart_cabinet	legacy_custom
+decor/cabinet/brown_cabinet	wood	0,0,0,16,16,16	0,0,0,16,15.5,16;0,15.25,0,16,16,16	minecraft:custom/cabinet/brown_cabinet	legacy_custom
+decor/cabinet/green_cabinet	wood	0,0,0,16,16,16	0,0,0,16,15.5,16;0,15.25,0,16,16,16	minecraft:custom/cabinet/green_cabinet	legacy_custom
+decor/candles/candle1	prop	1.25,0,1,15.5,7,14.75		minecraft:custom/candles/candle1	legacy_custom
+decor/candles/candle2	prop	1.25,0,1.25,15,5.5,15.5		minecraft:custom/candles/candle2	legacy_custom
+decor/candles/candle3	prop	1.5,0,0.25,15,7,15.5		minecraft:custom/candles/candle3	legacy_custom
+decor/candles/red_candles_1	prop	1.25,0,1,15.5,7,14.75		minecraft:custom/candles/red_candles_1	legacy_custom
+decor/candles/red_candles_2	prop	1.25,0,1.25,15,5.5,15.5		minecraft:custom/candles/red_candles_2	legacy_custom
+decor/candles/red_candles_3	prop	1.5,0,0.25,15,7,15.5		minecraft:custom/candles/red_candles_3	legacy_custom
+decor/candles1	prop	2.5,0,5.25,13.5,16,10.75		minecraft:custom/candles1	legacy_custom
+decor/candy/lollipops	prop	4.25,0,3.25,12.75,12.75,11.5		minecraft:custom/candy/lollipops	legacy_custom
+decor/cauldron	prop	0,0,1,16,15.5,15		minecraft:custom/cauldron	legacy_custom
+decor/ceiling_leaves/ceiling_leaves1a	prop	0,0,0,16,16,16		minecraft:custom/ceiling_leaves/ceiling_leaves1a	legacy_custom
+decor/ceiling_leaves/ceiling_leaves1b	prop	0,0,0,15.5,16,16		minecraft:custom/ceiling_leaves/ceiling_leaves1b	legacy_custom
+decor/ceiling_leaves/ceiling_leaves2a	prop	1.75,0,2.75,15,16,15.5		minecraft:custom/ceiling_leaves/ceiling_leaves2a	legacy_custom
+decor/ceiling_leaves/ceiling_leaves2b	prop	4.25,0,2.75,16,16,15.5		minecraft:custom/ceiling_leaves/ceiling_leaves2b	legacy_custom
+decor/ceiling_leaves/ceiling_leaves2c	prop	3,0,5.25,16,16,16		minecraft:custom/ceiling_leaves/ceiling_leaves2c	legacy_custom
+decor/chain	prop	7,0,7,9.25,16,9.25		minecraft:custom/chain	legacy_custom
+decor/chess_board	prop	0,0,0.75,15,2,15.75		minecraft:custom/chess_board	legacy_custom
+decor/clock/train_station_clock	prop	0,0,4.75,16,16,11.25		minecraft:custom/clock/train_station_clock	legacy_custom
+decor/clock/weasley_clock	prop	2,0,8.75,14,16,16		minecraft:custom/clock/weasley_clock	legacy_custom
+decor/cobblestones/cobblestones_1	prop	0,0,0,16,1,16		minecraft:custom/cobblestones/cobblestones_1	legacy_custom
+decor/cobblestones/cobblestones_2	prop	0,0,0,16,1,16		minecraft:custom/cobblestones/cobblestones_2	legacy_custom
+decor/cobblestones/cobblestones_3	prop	0,0,0,16,1,16		minecraft:custom/cobblestones/cobblestones_3	legacy_custom
+decor/cobweb/corner1	prop	0,0,0,9,16,9.5		minecraft:custom/cobweb/corner1	legacy_custom
+decor/cobweb/corner2	prop	6.5,0,0,16,16,9.5		minecraft:custom/cobweb/corner2,minecraft:custom/cobweb/corner3,minecraft:custom/cobweb/corner4	legacy_custom
+decor/cobweb/cross	prop	0,0,0,16,16,16		minecraft:custom/cobweb/cross	legacy_custom
+decor/cobweb/pillar	prop	7.5,0,6.5,11.75,16,10.25		minecraft:custom/cobweb/pillar	legacy_custom
+decor/cobweb/side	prop	6.25,0,0,9.75,16,16		minecraft:custom/cobweb/side	legacy_custom
+decor/cobweb/stop	prop	6.25,0,0,9.75,16,8.75		minecraft:custom/cobweb/stop	legacy_custom
+decor/cobweb/t1	prop	0,0,6.25,16,16,16		minecraft:custom/cobweb/t1	legacy_custom
+decor/cobweb/t2	prop	0,0,0,16,16,9.75		minecraft:custom/cobweb/t2	legacy_custom
+decor/crates/crate1	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0.25,0.75,0.75,0.75,15.5,15.5;0.5,0.25,0.5,15.25,0.75,15.25;0.5,15.25,0.5,15.25,15.75,15.25;0.75,0.75,0.25,15.5,15.5,0.75;0.75,0.75,15.25,15.5,15.5,15.75;15.25,0.75,0.75,15.75,15.5,15.5;0,0,0,16,2,2	minecraft:custom/crates/crate1	legacy_custom
+decor/crates/crate10	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate10	legacy_custom
+decor/crates/crate11	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate11	legacy_custom
+decor/crates/crate12	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate12	legacy_custom
+decor/crates/crate13	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate13	legacy_custom
+decor/crates/crate14	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate14	legacy_custom
+decor/crates/crate15	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate15	legacy_custom
+decor/crates/crate16	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate16	legacy_custom
+decor/crates/crate17	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0.75,0.75,0.25,15.5,15.5,1;0.75,15,0.5,15.5,15.75,15.25;15,0.75,0.75,15.75,15.5,15.5;0.25,0.5,0.5,0.75,15.25,15.25;0.25,0.75,0.75,0.75,15.5,15.5;0.5,0.25,0.5,15.25,0.75,15.25;0.5,15.25,0.5,15.25,15.75,15.25	minecraft:custom/crates/crate17	legacy_custom
+decor/crates/crate18	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0.75,0.75,0.25,15.5,15.5,1;0.75,15,0.5,15.5,15.75,15.25;15,0.75,0.75,15.75,15.5,15.5;0.25,0.5,0.5,0.75,15.25,15.25;0.25,0.75,0.75,0.75,15.5,15.5;0.5,0.25,0.5,15.25,0.75,15.25;0.5,15.25,0.5,15.25,15.75,15.25	minecraft:custom/crates/crate18	legacy_custom
+decor/crates/crate19	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0.75,0.75,0.25,15.5,15.5,1;0.75,15,0.5,15.5,15.75,15.25;15,0.75,0.75,15.75,15.5,15.5;0.25,0.5,0.5,0.75,15.25,15.25;0.25,0.75,0.75,0.75,15.5,15.5;0.5,0.25,0.5,15.25,0.75,15.25;0.5,15.25,0.5,15.25,15.75,15.25	minecraft:custom/crates/crate19	legacy_custom
+decor/crates/crate2	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0.25,0.75,0.75,0.75,15.5,15.5;0.5,0.25,0.5,15.25,0.75,15.25;0.5,15.25,0.5,15.25,15.75,15.25;0.75,0.75,0.25,15.5,15.5,0.75;0.75,0.75,15.25,15.5,15.5,15.75;15.25,0.75,0.75,15.75,15.5,15.5;0,0,0,16,2,2	minecraft:custom/crates/crate2	legacy_custom
+decor/crates/crate20	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0.75,0.75,0.25,15.5,15.5,1;0.75,15,0.5,15.5,15.75,15.25;15,0.75,0.75,15.75,15.5,15.5;0.25,0.5,0.5,0.75,15.25,15.25;0.25,0.75,0.75,0.75,15.5,15.5;0.5,0.25,0.5,15.25,0.75,15.25;0.5,15.25,0.5,15.25,15.75,15.25	minecraft:custom/crates/crate20	legacy_custom
+decor/crates/crate3	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0.25,0.75,0.75,0.75,15.5,15.5;0.5,0.25,0.5,15.25,0.75,15.25;0.5,15.25,0.5,15.25,15.75,15.25;0.75,0.75,0.25,15.5,15.5,0.75;0.75,0.75,15.25,15.5,15.5,15.75;15.25,0.75,0.75,15.75,15.5,15.5;0,0,0,16,2,2	minecraft:custom/crates/crate3	legacy_custom
+decor/crates/crate4	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0.25,0.75,0.75,0.75,15.5,15.5;0.5,0.25,0.5,15.25,0.75,15.25;0.5,15.25,0.5,15.25,15.75,15.25;0.75,0.75,0.25,15.5,15.5,0.75;0.75,0.75,15.25,15.5,15.5,15.75;15.25,0.75,0.75,15.75,15.5,15.5;0,0,0,16,2,2	minecraft:custom/crates/crate4	legacy_custom
+decor/crates/crate5	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate5	legacy_custom
+decor/crates/crate6	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate6	legacy_custom
+decor/crates/crate7	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate7	legacy_custom
+decor/crates/crate8	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate8	legacy_custom
+decor/crates/crate9	wood	0,0,0,16,16,16	0.5,0.5,0.5,15.5,15.5,15.5;0,0,0,16,2,2;0,0,14,16,2,16;0,14,0,16,16,2;0,14,14,16,16,16;0,0,2,2,2,14;0,2,0,2,14,2;0,2,14,2,14,16	minecraft:custom/crates/crate9	legacy_custom
+decor/desk	wood	2,0,0.25,13.75,16,15.75	2.25,12.25,0.5,13.5,15.5,15.5;2,15.25,0.25,13.5,16,15.75;7.25,1.5,1,9.5,12.5,2;7.25,1.5,14,9.5,12.5,15;7.75,9,0.5,9,10,15.5;2.25,0.25,1,13.5,1.75,2;2.25,0.25,14,13.5,1.75,15;3.25,0,1,4.5,0.5,2	minecraft:custom/desk	legacy_custom
+decor/diagon_alley/bbrick01	prop	0,0,12,8,9.75,16		minecraft:custom/diagon_alley/bbrick01	legacy_custom;legacy_floo;legacy_profile
+decor/diagon_alley/bbrick02	prop	0,0,12,8,9.75,16		minecraft:custom/diagon_alley/bbrick02	legacy_custom;legacy_floo;legacy_profile
+decor/diagon_alley/bbrick02_m	prop	8,0,12,16,9.75,16		minecraft:custom/diagon_alley/bbrick02_m	legacy_custom;legacy_floo;legacy_profile
+decor/diagon_alley/bbrick03	prop	0,0,12,8,6.25,16		minecraft:custom/diagon_alley/bbrick03	legacy_custom;legacy_floo;legacy_profile
+decor/diagon_alley/bbrick03_m	prop	8,0,12,16,6.25,16		minecraft:custom/diagon_alley/bbrick03_m	legacy_custom;legacy_floo;legacy_profile
+decor/diagon_alley/bbrick04	prop	8,0,12,16,6,16		minecraft:custom/diagon_alley/bbrick04	legacy_custom;legacy_floo;legacy_profile
+decor/diagon_alley/bbrick04_m	prop	0,0,12,8,6,16		minecraft:custom/diagon_alley/bbrick04_m	legacy_custom;legacy_floo;legacy_profile
+decor/diagon_alley/bbrick_t	prop	0,7,12,3,10,16		minecraft:custom/diagon_alley/bbrick_t	legacy_custom;legacy_floo;legacy_profile
+decor/diagon_alley/floor_nudge	prop	5,0,5,11,6,11		minecraft:custom/diagon_alley/floor_nudge	legacy_custom
+decor/diagon_alley/wall_2x	prop	0,0,0,16,16,16		minecraft:custom/diagon_alley/wall_2x	legacy_custom
+decor/diagon_alley/wall_2x_flat	prop	0,0,0,16,16,4		minecraft:custom/diagon_alley/wall_2x_flat	legacy_custom
+decor/diagon_alley/wall_2x_m	prop	0,0,0,16,16,16		minecraft:custom/diagon_alley/wall_2x_m	legacy_custom
+decor/doors/trapdoor_door_left	wood	0,0,14,16,16,16	0,0,14,16,16,16	minecraft:custom/doors/trapdoor_door_left	legacy_custom
+decor/doors/trapdoor_door_right	wood	0,0,14,16,16,16	0,0,14,16,16,16	minecraft:custom/doors/trapdoor_door_right	legacy_custom
+decor/erumpent_horn	prop	3.75,0,0,12.5,10.75,16		minecraft:custom/erumpent_horn	legacy_custom
+decor/fence/corner1	wood	0,0,0,8.75,16,8.75	5.5,0,5.5,7.5,16,7.5;0.25,0,7.75,3.75,16,8.75;4.25,0,7.75,7.75,16,8.75;7.25,0,0.25,8,16,3.75;7.25,0,4.25,8,16,7.5;0,13.25,7.25,8,14,8;8,13.25,0,8.75,14,8	minecraft:custom/fence/corner1	legacy_custom
+decor/fence/corner2	wood	7.25,0,0,16,16,8.75	8.5,0,5.5,10.5,16,7.5;8.25,0,7.75,11.75,16,8.75;7.25,0,0.25,8,16,3.75;7.25,0,4.25,8,16,7.75;12.25,0,8,15.75,16,8.75;8,13.25,0,8.75,14,8;8.5,13.25,7.25,16,14,8	minecraft:custom/fence/corner2	legacy_custom
+decor/fence/corner3	wood	7.25,0,0,16,16,8.75	8.5,0,5.5,10.5,16,7.5;8,0,0.25,8.75,16,3.75;8.25,0,7.25,11.75,16,8;12.25,0,7.25,15.75,16,8;8,0,4.25,8.75,16,7.5;7.25,13.25,8,16,14,8.75;7.25,13.25,0,8,14,8	minecraft:custom/fence/corner3	legacy_custom
+decor/fence/corner4	wood	7.25,0,0,16,16,8.75	8.5,0,5.5,10.5,16,7.5;8,0,0.25,8.75,16,3.75;8.25,0,8,11.75,16,8.75;12.25,0,8,15.75,16,8.75;8,0,4.25,8.75,16,7.5;7.25,13.25,0,8,14,8;8,13.25,7.25,16,14,8	minecraft:custom/fence/corner4	legacy_custom
+decor/fence/cross	wood	0,0,0,16,16,16	8.5,0,5.5,10.5,16,7.5;12.25,0,7.75,15.75,16,8.75;0.25,0,8,3.75,16,8.75;4.25,0,8,7.75,16,8.75;7.25,0,0.25,8,16,3.5;7.25,0,8.5,8,16,11.75;7.25,0,12.25,8,16,15.5;8.5,0,8,11.75,16,8.75	minecraft:custom/fence/cross	legacy_custom
+decor/fence/north1	wood	7.25,0,0,8.75,16,16	7.25,0,0.25,8,16,3.75;7.25,0,4.25,8,16,7.75;7.25,0,8.25,8,16,11.75;7.25,0,12.25,8,16,15.75;8,13.25,0,8.75,14,16	minecraft:custom/fence/north1	legacy_custom
+decor/fence/north2	wood	7.25,0,0,8.75,16,16	7.25,0,0.25,8,16,3.75;7.25,0,4.25,8,16,7.75;7.25,0,8.25,8,16,11.75;7.25,0,12.25,8,16,15.75;8,13.25,0,8.75,14,16	minecraft:custom/fence/north2	legacy_custom
+decor/fence/north3	wood	7.25,0,0,8.75,16,16	7.25,0,0.25,8,16,3.75;7.25,0,4.25,8,16,7.75;7.25,0,8.25,8,16,11.75;7.25,0,12.25,8,16,15.75;8,13.25,0,8.75,14,16	minecraft:custom/fence/north3	legacy_custom
+decor/fence/north4	wood	7.25,0,0,8.75,16,16	7.25,0,0.25,8,16,3.75;7.25,0,4.25,8,16,7.75;7.25,0,8.25,8,16,11.75;7.25,0,12.25,8,16,15.75;8,13.25,0,8.75,14,16	minecraft:custom/fence/north4	legacy_custom
+decor/fence/north5	wood	7.25,0,0,8.75,16,16	7.25,0,0.25,8,16,3.75;7.25,0,4.25,8,16,7.75;7.25,0,8.25,8,16,11.75;7.25,0,12.25,8,16,15.75;8,13.25,0,8.75,14,16	minecraft:custom/fence/north5	legacy_custom
+decor/fence/north_stop	wood	7.25,0,0,8.75,16,8.5	7.25,0,0.25,8,16,3.75;7.25,0,4.25,8,16,7.75;8,13.25,0,8.75,14,8.5	minecraft:custom/fence/north_stop	legacy_custom
+decor/fence/pillar	wood	7.25,0,7.25,9,16,9	7.25,0,7.25,9,16,9	minecraft:custom/fence/pillar	legacy_custom
+decor/fence/south_stop	wood	7.25,0,0,8.75,16,7.75	8,0,0.25,8.75,16,3.75;8,0,4.25,8.75,16,7.75;7.25,13.25,0,8,14,7.75	minecraft:custom/fence/south_stop	legacy_custom
+decor/fence/t1	wood	0,0,7.25,16,16,16	5.5,0,8.5,7.5,16,10.5;0.25,0,8,3.75,16,8.75;8.25,0,8,11.75,16,8.75;12.25,0,8,15.75,16,8.75;4.25,0,8,7.5,16,8.75;8,0,8.5,8.75,16,11.75;8,0,12.25,8.75,16,15.5;0,13.25,7.25,16,14,8	minecraft:custom/fence/t1	legacy_custom
+decor/fence/t2	wood	0,0,0,16,16,8.75	5.5,0,5.5,7.5,16,7.5;0.25,0,8,3.75,16,8.75;4.25,0,8,7.75,16,8.75;8,0,0.25,8.75,16,3.75;8.25,0,8,11.75,16,8.75;12.25,0,8,15.75,16,8.75;8,0,4.25,8.75,16,7.5;0,13.25,7.25,16,14,8	minecraft:custom/fence/t2	legacy_custom
+decor/fence/t3	wood	0,0,7.25,16,16,16	5.5,0,8.5,7.5,16,10.5;0.25,0,7.25,3.75,16,8;4.25,0,7.25,7.75,16,8;8.25,0,7.25,11.75,16,8;12.25,0,7.25,15.75,16,8;8,0,8.5,8.75,16,11.75;8,0,12.25,8.75,16,15.5;0,13.25,8,16,14,8.75	minecraft:custom/fence/t3	legacy_custom
+decor/fence/t4	wood	0,0,7.25,16,16,16	8.5,0,8.5,10.5,16,10.5;12.25,0,7.75,15.75,16,8.75;0.25,0,8,3.75,16,8.75;4.25,0,8,7.75,16,8.75;7.25,0,8.5,8,16,11.75;7.25,0,12.25,8,16,15.5;8.5,0,8,11.75,16,8.75;0,13.25,7.25,16,14,8	minecraft:custom/fence/t4	legacy_custom
+decor/flasks/bottle_1	prop	3.75,0,3.5,12,14.5,11.5		minecraft:custom/flasks/bottle_1	legacy_custom
+decor/flasks/bottle_2	prop	3.5,0,2,8.5,7.25,7		minecraft:custom/flasks/bottle_2	legacy_custom
+decor/flasks/bottle_3	prop	4,0,4.5,10.25,7.25,10.75		minecraft:custom/flasks/bottle_3	legacy_custom
+decor/flasks/bottle_4	prop	5.75,0,5.5,11.25,11.5,10		minecraft:custom/flasks/bottle_4	legacy_custom
+decor/flasks/bottle_5	prop	5.75,0,5.5,11.25,11.5,10		minecraft:custom/flasks/bottle_5	legacy_custom
+decor/flasks/bottle_6	prop	5.5,0,4,10,7.5,8.5		minecraft:custom/flasks/bottle_6	legacy_custom
+decor/flasks/bottle_7	prop	5.25,0,6.75,9.75,7.5,11		minecraft:custom/flasks/bottle_7	legacy_custom
+decor/flasks/bottle_8	prop	4.5,0,8.75,10.5,14.5,15		minecraft:custom/flasks/bottle_8	legacy_custom
+decor/flasks/mixed_bottles_1	prop	0.25,0,0,16,14.5,14		minecraft:custom/flasks/mixed_bottles_1	legacy_custom
+decor/flasks/mixed_bottles_2	prop	2.5,0,0,16,14.5,16		minecraft:custom/flasks/mixed_bottles_2	legacy_custom
+decor/flasks/mixed_bottles_3	prop	4.5,0,0,13,14.5,15		minecraft:custom/flasks/mixed_bottles_3	legacy_custom
+decor/flasks/mixed_bottles_4	prop	0,0,0,15.75,14.5,15		minecraft:custom/flasks/mixed_bottles_4	legacy_custom
+decor/flasks/mixed_bottles_5	prop	0,0,2.5,12.5,14.75,16		minecraft:custom/flasks/mixed_bottles_5	legacy_custom
+decor/flasks/mixed_bottles_6	prop	3.5,0,2,12.75,7.25,14.5		minecraft:custom/flasks/mixed_bottles_6	legacy_custom
+decor/flasks/mixed_bottles_7	prop	4,0,3.75,13.5,11.75,12.75		minecraft:custom/flasks/mixed_bottles_7	legacy_custom
+decor/flasks/mixed_bottles_8	prop	1,0,0.5,14.5,11.5,13		minecraft:custom/flasks/mixed_bottles_8	legacy_custom
+decor/food/bread1	prop	0.5,0,0.25,13.75,7.75,15		minecraft:custom/food/bread1	legacy_custom
+decor/food/breakfast	prop	1.75,0,1.25,14.25,4.25,14.25		minecraft:custom/food/breakfast	legacy_custom
+decor/food/cake	prop	3,0,3,13,16,13		minecraft:custom/food/cake	legacy_custom
+decor/food/cheese1	prop	0.75,0,0.25,14,4.75,15		minecraft:custom/food/cheese1	legacy_custom
+decor/food/fruitbowl	prop	0,0,0,16,6.75,16		minecraft:custom/food/fruitbowl	legacy_custom
+decor/food/ice_cream	prop	4.75,0,5,11,15.25,11.25		minecraft:custom/food/ice_cream	legacy_custom
+decor/food/pancake1	prop	1.75,0,1.75,14.25,4.5,14.25		minecraft:custom/food/pancake1	legacy_custom
+decor/food/pie	prop	1.5,0,1.5,14.5,2,14.5		minecraft:custom/food/pie	legacy_custom
+decor/food/potatoes_meat_corn_plate	prop	1.75,0,1.75,14.25,3.5,14.25		minecraft:custom/food/potatoes_meat_corn_plate	legacy_custom
+decor/food/roastedchicken	prop	1.75,0,1,14.25,5.5,14.25		minecraft:custom/food/roastedchicken	legacy_custom
+decor/food/wine_cheese	prop	1,0,1,16,8.5,13		minecraft:custom/food/wine_cheese	legacy_custom
+decor/ford_anglia/ford_anglia_back	prop	0,0,0,16,8.25,16		minecraft:custom/ford_anglia/ford_anglia_back	legacy_custom
+decor/ford_anglia/ford_anglia_front	prop	0,0,0,16,1.75,16		minecraft:custom/ford_anglia/ford_anglia_front	legacy_custom
+decor/goblet/goblet	prop	6.5,0,6.25,10.5,8.75,10.25		minecraft:custom/goblet/goblet	legacy_custom
+decor/goblet/goblet_blue	prop	6.5,0,6.25,10.5,8.75,10.25		minecraft:custom/goblet/goblet_blue	legacy_custom
+decor/goblet/goblet_green	prop	6.5,0,6.25,10.5,8.75,10.25		minecraft:custom/goblet/goblet_green	legacy_custom
+decor/goblet/goblet_red	prop	6.5,0,6.25,10.5,8.75,10.25		minecraft:custom/goblet/goblet_red	legacy_custom
+decor/goblet/goblet_silver	prop	6.5,0,6.25,10.5,8.75,10.25		minecraft:custom/goblet/goblet_silver	legacy_custom
+decor/goblet/goblet_yellow	prop	6.5,0,6.25,10.5,8.75,10.25		minecraft:custom/goblet/goblet_yellow	legacy_custom
+decor/gold_weight/gold_weight_1	prop	1.5,0,5,14.75,15.5,10.5		minecraft:custom/gold_weight/gold_weight_1	legacy_custom
+decor/gold_weight/gold_weight_2	prop	2,0,4.5,14.5,15.75,10		minecraft:custom/gold_weight/gold_weight_2	legacy_custom
+decor/gold_weight/gold_weight_3	prop	2,0,5.5,14.5,15.75,11		minecraft:custom/gold_weight/gold_weight_3	legacy_custom
+decor/gold_weight/gold_weight_4	prop	2,0,5.5,14.5,15.75,11		minecraft:custom/gold_weight/gold_weight_4	legacy_custom
+decor/gold_weight/gold_weight_5	prop	1.5,0,5.25,14,15.5,10.75		minecraft:custom/gold_weight/gold_weight_5	legacy_custom
+decor/gold_weight/gold_weight_6	prop	1.75,0,4.5,14.25,15.5,10		minecraft:custom/gold_weight/gold_weight_6	legacy_custom
+decor/gold_weight/gold_weight_7	prop	1.75,0,5.5,14.25,15.75,11		minecraft:custom/gold_weight/gold_weight_7	legacy_custom
+decor/grandfather_clock	prop	4,0,10.5,11.75,16,15.5		minecraft:custom/grandfather_clock	legacy_custom
+decor/green_fire	prop	0,0,0,16,10.25,16		minecraft:custom/green_fire	legacy_custom
+decor/griffin_statue	wood	0,0,0,16,16,16	3.25,1,3,12.75,12.5,12;3.75,0,0,12.25,4.25,11.25;10.5,4.75,1,16,15.25,4.75;0,4.75,0.75,5,15.25,4.75;4.25,1.5,10.75,11.75,10.75,13;4,12.25,3.5,12,14.75,10.75;0.75,0,0.25,4,2.25,11.25;12,0,0.25,15.25,2.25,11.25	minecraft:custom/griffin_statue	legacy_custom
+decor/hats/blue_pointed_hat	prop	0,0,0,16,16,16		minecraft:custom/hats/blue_pointed_hat	legacy_custom;legacy_floo;legacy_profile
+decor/hats/death_eater_mask	prop	0,0,0,12.5,12.75,12.5		minecraft:custom/hats/death_eater_mask	legacy_custom;legacy_floo;legacy_profile
+decor/hats/diadem_pickup	prop	0,3.5,1.75,7,15.5,7.75		minecraft:custom/hats/diadem_pickup	legacy_custom;legacy_floo;legacy_profile
+decor/hats/green_pointed_hat	prop	0,0,0,16,16,16		minecraft:custom/hats/green_pointed_hat	legacy_custom;legacy_floo;legacy_profile
+decor/hats/hogwarts_student_hat	prop	2,0,2.25,14,16,14.5		minecraft:custom/hats/hogwarts_student_hat	legacy_custom;legacy_floo;legacy_profile
+decor/hats/lion_mask	prop	0,8.75,0,16,16,1.75		minecraft:custom/hats/lion_mask	legacy_custom;legacy_floo;legacy_profile
+decor/hats/owl_mask	prop	1.5,3,1.75,14.5,14.25,13		minecraft:custom/hats/owl_mask	legacy_custom;legacy_floo;legacy_profile
+decor/hats/skull	prop	0,0,0,16,16,16		minecraft:custom/hats/skull	legacy_custom;legacy_floo;legacy_profile
+decor/hats/spectrespecs	prop	0.5,6,0,15.5,11.75,8.25		minecraft:custom/hats/spectrespecs	legacy_custom;legacy_floo;legacy_profile
+decor/hats/weasley_mask	prop	0,0,0,12,16,12		minecraft:custom/hats/weasley_mask	legacy_custom;legacy_floo;legacy_profile
+decor/hospital_bed/bed1	wood	0,0,0,11.5,7.25,16	0,0,0,11.5,7.25,16	minecraft:custom/hospital_bed/bed1	legacy_custom
+decor/hospital_bed/bed2	wood	0,0,0,11.25,7.5,16	0,0,0,11.25,7.5,16	minecraft:custom/hospital_bed/bed2	legacy_custom
+decor/hospital_curtain/curtain1	prop	4,0,0,12,16,16		minecraft:custom/hospital_curtain/curtain1	legacy_custom
+decor/hour_glass	prop	4.75,0,4.75,11.75,10.5,11.75		minecraft:custom/hour_glass	legacy_custom
+decor/icicles1	prop	0.5,1.25,0.75,14.25,16,13.75		minecraft:custom/icicles1	legacy_custom
+decor/icicles2	prop	0.5,5.5,1,14,16,13.5		minecraft:custom/icicles2	legacy_custom
+decor/instrument1	prop	5.75,0,5.75,10.25,15.75,10.25		minecraft:custom/instrument1	legacy_custom
+decor/instrument2	prop	5.75,0,5.75,10.25,14.5,10.25		minecraft:custom/instrument2	legacy_custom
+decor/iron_fence/corner1	wood	0,0,0,8.5,16,8.5	7.25,0,1,8.5,16,2.25;7.25,0,4.25,8.5,16,5.5;1,0,7.5,2.25,16,8.5;7.25,0,7.5,8.5,16,8.5;4.25,0,7.5,5.25,16,8.5;0,0.75,7.75,8.25,2,8.25;0,12.5,7.75,8.25,13.75,8.25;7.75,0.75,0,8.25,2,8.25	minecraft:custom/iron_fence/corner1	legacy_custom
+decor/iron_fence/corner2	wood	7.25,0,0,16,16,8.75	7.25,0,1,8.5,16,2.25;7.25,0,4.25,8.5,16,5.5;13.75,0,7.5,15,16,8.75;7.25,0,7.5,8.5,16,8.5;10.75,0,7.5,11.75,16,8.75;7.75,0.75,0,8.25,2,8.25;7.75,0.75,7.75,16,2,8.25;7.75,12.5,0,8.25,13.75,8.25	minecraft:custom/iron_fence/corner2	legacy_custom
+decor/iron_fence/corner3	wood	7.25,0,0,16,16,8.75	7.25,0,1,8.5,16,2.25;7.25,0,4.25,8.5,16,5.5;13.75,0,7.5,15,16,8.75;7.25,0,7.5,8.5,16,8.5;10.75,0,7.5,11.75,16,8.75;7.75,0.75,0,8.25,2,8.25;7.75,0.75,7.75,16,2,8.25;7.75,12.5,0,8.25,13.75,8.25	minecraft:custom/iron_fence/corner3,minecraft:custom/iron_fence/corner4	legacy_custom
+decor/iron_fence/cross	wood	0,0,0,16,16,16	7.25,0,1,8.5,16,2.25;7.25,0,4.25,8.5,16,5.5;7.25,0,10.5,8.5,16,11.75;7.25,0,13.75,8.5,16,15;13.75,0,7.5,15,16,8.75;1,0,7.5,2.25,16,8.5;4.25,0,7.5,5.5,16,8.5;7.25,0,7.5,8.5,16,8.5	minecraft:custom/iron_fence/cross	legacy_custom
+decor/iron_fence/pillar	wood	7.25,0,7.5,8.5,16,8.5	7.25,0,7.5,8.5,16,8.5	minecraft:custom/iron_fence/pillar	legacy_custom
+decor/iron_fence/side	wood	7.25,0,0,8.5,16,16	7.25,0,1,8.5,16,2.25;7.25,0,4.25,8.5,16,5.5;7.25,0,10.5,8.5,16,11.75;7.25,0,13.75,8.5,16,15;7.25,0,7.5,8.5,16,8.5;7.75,0.75,0,8.25,2,8.25;7.75,0.75,7.75,8.25,2,16;7.75,12.5,0,8.25,13.75,8.25	minecraft:custom/iron_fence/side	legacy_custom
+decor/iron_fence/stop	wood	7.25,0,0,8.5,16,8.5	7.25,0,1,8.5,16,2.25;7.25,0,4.25,8.5,16,5.5;7.25,0,7.5,8.5,16,8.5;7.75,0.75,0,8.25,2,8.25;7.75,12.5,0,8.25,13.75,8.25	minecraft:custom/iron_fence/stop	legacy_custom
+decor/iron_fence/t1	wood	0,0,7.5,16,16,16	7.25,0,10.5,8.5,16,11.75;7.25,0,13.75,8.5,16,15;13.75,0,7.5,15,16,8.75;1,0,7.5,2.25,16,8.5;4.25,0,7.5,5.5,16,8.5;7.25,0,7.5,8.5,16,8.5;10.75,0,7.5,11.75,16,8.75;0,0.75,7.75,8.25,2,8.25	minecraft:custom/iron_fence/t1	legacy_custom
+decor/iron_fence/t2	wood	0,0,0,16,16,8.75	7.25,0,1,8.5,16,2.25;7.25,0,4.25,8.5,16,5.5;13.75,0,7.5,15,16,8.75;1,0,7.5,2.25,16,8.5;4.25,0,7.5,5.5,16,8.5;7.25,0,7.5,8.5,16,8.5;10.75,0,7.5,11.75,16,8.75;0,0.75,7.75,8.25,2,8.25	minecraft:custom/iron_fence/t2	legacy_custom
+decor/iron_torch	prop	2,0,0,12,16,16		minecraft:custom/iron_torch	legacy_custom
+decor/lamp	prop	3,0,3,13,16,13		minecraft:custom/lamp	legacy_custom
+decor/lamp/gringotts_lamp	prop	6,0,0,10,4.75,15.75		minecraft:custom/lamp/gringotts_lamp	legacy_custom
+decor/lamp_post_bottom	prop	3.5,0,3.5,12.5,16,12.5		minecraft:custom/lamp_post_bottom	legacy_custom
+decor/lamp_post_top	prop	0,0,4.5,16,16,11.5		minecraft:custom/lamp_post_top	legacy_custom
+decor/message_board	prop	2.25,0,14.5,13.75,15.25,16		minecraft:custom/message_board	legacy_custom
+decor/mirror/mirror_of_erised_bottom	prop	0,0,5,16,16,13		minecraft:custom/mirror/mirror_of_erised_bottom	legacy_custom
+decor/mirror/mirror_of_erised_top	prop	0,0,4.75,16,16,13.5		minecraft:custom/mirror/mirror_of_erised_top	legacy_custom
+decor/mushrooms1	prop	0.5,0,1.25,15,7,15.75		minecraft:custom/mushrooms1	legacy_custom
+decor/mushrooms2	prop	1.75,0,0.75,14.25,7.25,13.75		minecraft:custom/mushrooms2	legacy_custom
+decor/offset_gringotts	prop	0,0,0,12,16,16		minecraft:custom/offset_gringotts	legacy_custom
+decor/old_tv	prop	2.5,0,1.25,14.5,6,14.75		minecraft:custom/old_tv	legacy_custom
+decor/paintings/button_paintings/painting_1	wall	0.25,0,14.25,15.25,16,15.75		minecraft:custom/paintings/button_paintings/painting_1	legacy_custom
+decor/paintings/button_paintings/painting_10	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_10	legacy_custom
+decor/paintings/button_paintings/painting_11	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_11	legacy_custom
+decor/paintings/button_paintings/painting_12	wall	1.75,0,14.75,14.5,16,16		minecraft:custom/paintings/button_paintings/painting_12	legacy_custom
+decor/paintings/button_paintings/painting_13	wall	0,0,14.75,16,14.75,16		minecraft:custom/paintings/button_paintings/painting_13	legacy_custom
+decor/paintings/button_paintings/painting_14	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_14	legacy_custom
+decor/paintings/button_paintings/painting_15	wall	0,0,14.25,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_15	legacy_custom
+decor/paintings/button_paintings/painting_16	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_16	legacy_custom
+decor/paintings/button_paintings/painting_17	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_17	legacy_custom
+decor/paintings/button_paintings/painting_18	wall	0,0,14.25,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_18	legacy_custom
+decor/paintings/button_paintings/painting_19	wall	0,0,14.25,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_19	legacy_custom
+decor/paintings/button_paintings/painting_2	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_2	legacy_custom
+decor/paintings/button_paintings/painting_20	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_20	legacy_custom
+decor/paintings/button_paintings/painting_21	wall	1.75,0,14.5,14.5,16,15.75		minecraft:custom/paintings/button_paintings/painting_21	legacy_custom
+decor/paintings/button_paintings/painting_22	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_22	legacy_custom
+decor/paintings/button_paintings/painting_23	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_23	legacy_custom
+decor/paintings/button_paintings/painting_24	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_24	legacy_custom
+decor/paintings/button_paintings/painting_25	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_25	legacy_custom
+decor/paintings/button_paintings/painting_26	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_26	legacy_custom
+decor/paintings/button_paintings/painting_27	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_27	legacy_custom
+decor/paintings/button_paintings/painting_28	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_28	legacy_custom
+decor/paintings/button_paintings/painting_29	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_29	legacy_custom
+decor/paintings/button_paintings/painting_3	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_3	legacy_custom
+decor/paintings/button_paintings/painting_30	wall	0.75,0,14.25,15.75,16,15.75		minecraft:custom/paintings/button_paintings/painting_30	legacy_custom
+decor/paintings/button_paintings/painting_31	wall	0.25,0,14.25,15.25,16,15.75		minecraft:custom/paintings/button_paintings/painting_31	legacy_custom
+decor/paintings/button_paintings/painting_32	wall	0,0,14.75,16,14.75,16		minecraft:custom/paintings/button_paintings/painting_32	legacy_custom
+decor/paintings/button_paintings/painting_33	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_33	legacy_custom
+decor/paintings/button_paintings/painting_34	wall	0,0,14.75,16,14.75,16		minecraft:custom/paintings/button_paintings/painting_34	legacy_custom
+decor/paintings/button_paintings/painting_35	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_35	legacy_custom
+decor/paintings/button_paintings/painting_36	wall	0,0,14.75,16,14.75,16		minecraft:custom/paintings/button_paintings/painting_36	legacy_custom
+decor/paintings/button_paintings/painting_37	wall	0,0,14.75,16,14.75,16		minecraft:custom/paintings/button_paintings/painting_37	legacy_custom
+decor/paintings/button_paintings/painting_38	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_38	legacy_custom
+decor/paintings/button_paintings/painting_39	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_39	legacy_custom
+decor/paintings/button_paintings/painting_4	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_4	legacy_custom
+decor/paintings/button_paintings/painting_40	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_40	legacy_custom
+decor/paintings/button_paintings/painting_41	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_41	legacy_custom
+decor/paintings/button_paintings/painting_42	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_42	legacy_custom
+decor/paintings/button_paintings/painting_43	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_43	legacy_custom
+decor/paintings/button_paintings/painting_44	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_44	legacy_custom
+decor/paintings/button_paintings/painting_45	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_45	legacy_custom
+decor/paintings/button_paintings/painting_46	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_46,minecraft:custom/paintings/button_paintings/painting_84	legacy_custom
+decor/paintings/button_paintings/painting_47	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_47	legacy_custom
+decor/paintings/button_paintings/painting_48	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_48	legacy_custom
+decor/paintings/button_paintings/painting_49	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_49	legacy_custom
+decor/paintings/button_paintings/painting_5	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_5	legacy_custom
+decor/paintings/button_paintings/painting_50	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_50	legacy_custom
+decor/paintings/button_paintings/painting_51	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_51	legacy_custom
+decor/paintings/button_paintings/painting_52	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_52	legacy_custom
+decor/paintings/button_paintings/painting_53	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_53	legacy_custom
+decor/paintings/button_paintings/painting_54	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_54	legacy_custom
+decor/paintings/button_paintings/painting_55	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_55	legacy_custom
+decor/paintings/button_paintings/painting_56	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_56	legacy_custom
+decor/paintings/button_paintings/painting_57	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_57	legacy_custom
+decor/paintings/button_paintings/painting_58	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_58	legacy_custom
+decor/paintings/button_paintings/painting_59	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_59	legacy_custom
+decor/paintings/button_paintings/painting_6	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_6	legacy_custom
+decor/paintings/button_paintings/painting_60	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_60	legacy_custom
+decor/paintings/button_paintings/painting_61	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_61	legacy_custom
+decor/paintings/button_paintings/painting_62	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_62	legacy_custom
+decor/paintings/button_paintings/painting_63	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_63	legacy_custom
+decor/paintings/button_paintings/painting_64	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_64	legacy_custom
+decor/paintings/button_paintings/painting_65	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_65	legacy_custom
+decor/paintings/button_paintings/painting_66	wall	0,0,14.25,16,15,15.75		minecraft:custom/paintings/button_paintings/painting_66	legacy_custom
+decor/paintings/button_paintings/painting_67	wall	0,0.75,14.25,16,15.75,15.75		minecraft:custom/paintings/button_paintings/painting_67	legacy_custom
+decor/paintings/button_paintings/painting_68	wall	0,0.5,14.25,16,15.5,15.75		minecraft:custom/paintings/button_paintings/painting_68	legacy_custom
+decor/paintings/button_paintings/painting_69	wall	0,0,14.25,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_69	legacy_custom
+decor/paintings/button_paintings/painting_7	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_7	legacy_custom
+decor/paintings/button_paintings/painting_70	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_70	legacy_custom
+decor/paintings/button_paintings/painting_71	wall	0,0.25,14.25,16,15.25,15.75		minecraft:custom/paintings/button_paintings/painting_71	legacy_custom
+decor/paintings/button_paintings/painting_72	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_72	legacy_custom
+decor/paintings/button_paintings/painting_73	wall	0,0,14.75,16,16,16		minecraft:custom/paintings/button_paintings/painting_73	legacy_custom
+decor/paintings/button_paintings/painting_74	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_74	legacy_custom
+decor/paintings/button_paintings/painting_75	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_75	legacy_custom
+decor/paintings/button_paintings/painting_76	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_76	legacy_custom
+decor/paintings/button_paintings/painting_77	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_77	legacy_custom
+decor/paintings/button_paintings/painting_78	wall	0,0,14.5,16,16,15.5		minecraft:custom/paintings/button_paintings/painting_78	legacy_custom
+decor/paintings/button_paintings/painting_79	wall	0,0,14.25,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_79	legacy_custom
+decor/paintings/button_paintings/painting_8	wall	1.75,0,14.75,14.5,16,16		minecraft:custom/paintings/button_paintings/painting_8	legacy_custom
+decor/paintings/button_paintings/painting_80	wall	0,0,14.25,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_80	legacy_custom
+decor/paintings/button_paintings/painting_81	wall	0,0,14.25,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_81	legacy_custom
+decor/paintings/button_paintings/painting_82	wall	0,0,14.25,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_82	legacy_custom
+decor/paintings/button_paintings/painting_83	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_83	legacy_custom
+decor/paintings/button_paintings/painting_85	wall	0,0,14.25,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_85	legacy_custom
+decor/paintings/button_paintings/painting_86	wall	0,0,14.5,16,16,15.75		minecraft:custom/paintings/button_paintings/painting_86	legacy_custom
+decor/paintings/button_paintings/painting_9	wall	0,0,14.75,16,14.75,16		minecraft:custom/paintings/button_paintings/painting_9	legacy_custom
+decor/paintings/ps1_hagrid	wall	0,2.5,14.25,16,16,15.5		minecraft:custom/paintings/ps1_hagrid	legacy_custom
+decor/paper/papers1	prop	0,0,0,16,8.75,15.5		minecraft:custom/paper/papers1	legacy_custom
+decor/paper/papers2	prop	0,0,0,14.75,7.25,15.5		minecraft:custom/paper/papers2	legacy_custom
+decor/paper/papers3	prop	0,0,0.25,14.25,6,16		minecraft:custom/paper/papers3	legacy_custom
+decor/paper/papers4	prop	0,0,0,16,1.75,16		minecraft:custom/paper/papers4	legacy_custom
+decor/paper/papers5	prop	0,0,1,16,3.25,16		minecraft:custom/paper/papers5	legacy_custom
+decor/piano	prop	0,0,1,16,16,14.5		minecraft:custom/piano	legacy_custom
+decor/pipe/blown_up_pipe	prop	0,0,0,16,16,16		minecraft:custom/pipe/blown_up_pipe	legacy_custom
+decor/pipe/furnace_pipe_extension	prop	5,0,5,11,6,11		minecraft:custom/pipe/furnace_pipe_extension	legacy_custom
+decor/pipe/rusty_pipe	prop	0,0,0,16,16,16		minecraft:custom/pipe/rusty_pipe	legacy_custom
+decor/pipe/rusty_pipe_cracked	prop	0,0,0,16,16,16		minecraft:custom/pipe/rusty_pipe_cracked	legacy_custom
+decor/plants/bonsai_1	prop	3,0,0,16,16,16		minecraft:custom/plants/bonsai_1	legacy_custom
+decor/plants/mimbulus_mimbletonia	prop	2.25,0,3.25,12.75,16,13.75		minecraft:custom/plants/mimbulus_mimbletonia	legacy_custom
+decor/plants/plant_tentacula	prop	0.5,0,1,16,16,13.75		minecraft:custom/plants/plant_tentacula	legacy_custom
+decor/plants/potted_1	prop	0,0,0,16,16,16		minecraft:custom/plants/potted_1	legacy_custom
+decor/plate/plate1	prop	1,0,1,14.5,5.25,14.75		minecraft:custom/plate/plate1	legacy_custom
+decor/plate/plate2	prop	0.5,0,0.75,14.5,8,14.75		minecraft:custom/plate/plate2	legacy_custom
+decor/plate/plate3	prop	0,0,1.75,16,1.25,14.25		minecraft:custom/plate/plate3	legacy_custom
+decor/railing/thin_railing	wood	0,0,13.5,16,16,15.5	0,2,13.5,16,3,15.5;0,15,13.5,16,16,15.5;0.5,2,14,1.5,15,15;2.5,2,14,3.5,15,15;4.5,2,14,5.5,15,15;6.5,2,14,7.5,15,15;8.5,2,14,9.5,15,15;10.5,2,14,11.5,15,15	minecraft:custom/railing/thin_railing	legacy_custom
+decor/rainwaterpipe3x	prop	0,0,3.25,6.5,16,12.75		minecraft:custom/rainwaterpipe3x	legacy_custom
+decor/rainwaterpipe_t	prop	2,0,6,16,16,10		minecraft:custom/rainwaterpipe_t	legacy_custom
+decor/rising_water	prop	0,0,0,16,0.75,16		minecraft:custom/rising_water	legacy_custom;legacy_floo;legacy_profile
+decor/scarecrow	prop	0,0,0,16,16,15		minecraft:custom/scarecrow	legacy_custom
+decor/signs/2nd_hand_books_1	wall	0,0,7.5,16,16,8.75		minecraft:custom/signs/2nd_hand_books_1	legacy_custom
+decor/signs/2nd_hand_books_2	wall	0,0,7.5,16,16,8.75		minecraft:custom/signs/2nd_hand_books_2	legacy_custom
+decor/signs/2nd_hand_books_3	wall	0,0,7.5,16,16,8.75		minecraft:custom/signs/2nd_hand_books_3	legacy_custom
+decor/signs/2nd_hand_brooms	wall	0,0,7.5,13.5,16,8.75		minecraft:custom/signs/2nd_hand_brooms	legacy_custom
+decor/signs/2nd_hand_robes	wall	15,0,0,16,16,16		minecraft:custom/signs/2nd_hand_robes	legacy_custom
+decor/signs/9_3_4	wall	0,0,6.25,16,16,10		minecraft:custom/signs/9_3_4	legacy_custom
+decor/signs/amuensis_quills_1	wall	7,10.25,0,8.25,16,16		minecraft:custom/signs/amuensis_quills_1	legacy_custom
+decor/signs/amuensis_quills_2	wall	7,10.25,0,8.25,16,16		minecraft:custom/signs/amuensis_quills_2	legacy_custom
+decor/signs/b	wall	0,0,7.5,9.5,15.75,8.75		minecraft:custom/signs/b	legacy_custom
+decor/signs/beard	wall	0,0,7.75,11.25,16,9		minecraft:custom/signs/beard	legacy_custom
+decor/signs/beautifying_potions_1	wall	15,0,0,16,16,16		minecraft:custom/signs/beautifying_potions_1	legacy_custom
+decor/signs/beautifying_potions_2	wall	15,0,0,16,16,16		minecraft:custom/signs/beautifying_potions_2	legacy_custom
+decor/signs/borgin_and_burkes	wall	7.5,0,0,8.75,16,15.75		minecraft:custom/signs/borgin_and_burkes	legacy_custom
+decor/signs/borgin_and_burkes_2	wall	14.75,0,0,16,16,16		minecraft:custom/signs/borgin_and_burkes_2	legacy_custom
+decor/signs/brews_and_stews_1	wall	0,12,7.75,16,16,9		minecraft:custom/signs/brews_and_stews_1	legacy_custom
+decor/signs/brews_and_stews_2	wall	0,6,0,1.25,16,16		minecraft:custom/signs/brews_and_stews_2	legacy_custom
+decor/signs/broomstix	wall	0,0,0,1.25,16,16		minecraft:custom/signs/broomstix	legacy_custom
+decor/signs/cube	wall	7.5,0,2,8.75,16,16		minecraft:custom/signs/cube	legacy_custom
+decor/signs/daily_prophet_1	wall	7.5,0,0,8.75,16,16		minecraft:custom/signs/daily_prophet_1	legacy_custom
+decor/signs/daily_prophet_2	wall	0,0,14.75,16,16,16		minecraft:custom/signs/daily_prophet_2	legacy_custom
+decor/signs/danger_sign	wall	5.75,0,1.25,12.25,10,15.75		minecraft:custom/signs/danger_sign	legacy_custom
+decor/signs/direction_signs/astronomy_tower_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/astronomy_tower_left	legacy_custom
+decor/signs/direction_signs/boathouse_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/boathouse_left	legacy_custom
+decor/signs/direction_signs/caretakers_office_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/caretakers_office_left	legacy_custom
+decor/signs/direction_signs/charms_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/charms_left	legacy_custom
+decor/signs/direction_signs/charms_left_down	prop	0,1.75,0,16,11.5,0.75		minecraft:custom/signs/direction_signs/charms_left_down	legacy_custom
+decor/signs/direction_signs/charms_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/charms_right	legacy_custom
+decor/signs/direction_signs/charms_right_up	prop	0,3,0,16,13.25,0.75		minecraft:custom/signs/direction_signs/charms_right_up	legacy_custom
+decor/signs/direction_signs/dada_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/dada_left	legacy_custom
+decor/signs/direction_signs/dada_left_up	prop	0,2.75,0,16,13.25,0.75		minecraft:custom/signs/direction_signs/dada_left_up	legacy_custom
+decor/signs/direction_signs/dada_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/dada_right	legacy_custom
+decor/signs/direction_signs/dada_right_up	prop	0,3,0,16,13.25,0.75		minecraft:custom/signs/direction_signs/dada_right_up	legacy_custom
+decor/signs/direction_signs/divination_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/divination_left	legacy_custom
+decor/signs/direction_signs/divination_left_up	prop	0,2.75,0,16,13.25,0.75		minecraft:custom/signs/direction_signs/divination_left_up	legacy_custom
+decor/signs/direction_signs/divination_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/divination_right	legacy_custom
+decor/signs/direction_signs/dungeons_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/dungeons_left	legacy_custom
+decor/signs/direction_signs/dungeons_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/dungeons_right	legacy_custom
+decor/signs/direction_signs/empty	prop	0,0,0,0.75,0.75,0.75		minecraft:custom/signs/direction_signs/empty	legacy_custom
+decor/signs/direction_signs/forbidden_forest_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/forbidden_forest_left	legacy_custom
+decor/signs/direction_signs/forbidden_forest_left_up	prop	0,2.75,0,16,13.25,0.75		minecraft:custom/signs/direction_signs/forbidden_forest_left_up	legacy_custom
+decor/signs/direction_signs/forbidden_forest_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/forbidden_forest_right	legacy_custom
+decor/signs/direction_signs/girls_lavatory_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/girls_lavatory_left	legacy_custom
+decor/signs/direction_signs/girls_lavatory_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/girls_lavatory_right	legacy_custom
+decor/signs/direction_signs/grand_staircase_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/grand_staircase_left	legacy_custom
+decor/signs/direction_signs/grand_staircase_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/grand_staircase_right	legacy_custom
+decor/signs/direction_signs/great_hall_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/great_hall_left	legacy_custom
+decor/signs/direction_signs/great_hall_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/great_hall_right	legacy_custom
+decor/signs/direction_signs/greenhouses_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/greenhouses_left	legacy_custom
+decor/signs/direction_signs/greenhouses_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/greenhouses_right	legacy_custom
+decor/signs/direction_signs/gryffindor_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/gryffindor_left	legacy_custom
+decor/signs/direction_signs/gryffindor_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/gryffindor_right	legacy_custom
+decor/signs/direction_signs/headmaster_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/headmaster_left	legacy_custom
+decor/signs/direction_signs/headmaster_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/headmaster_right	legacy_custom
+decor/signs/direction_signs/hogsmeade_hogwarts_sign	prop	0.25,0,0,11.5,16,16		minecraft:custom/signs/direction_signs/hogsmeade_hogwarts_sign	legacy_custom
+decor/signs/direction_signs/hogsmeade_hogwarts_sign_2	prop	0.25,0,0,11.5,16,16		minecraft:custom/signs/direction_signs/hogsmeade_hogwarts_sign_2	legacy_custom
+decor/signs/direction_signs/hospital_wing_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/hospital_wing_left	legacy_custom
+decor/signs/direction_signs/hospital_wing_left_up	prop	0,2.75,0,16,13.25,0.75		minecraft:custom/signs/direction_signs/hospital_wing_left_up	legacy_custom
+decor/signs/direction_signs/hospital_wing_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/hospital_wing_right	legacy_custom
+decor/signs/direction_signs/hufflepuff_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/hufflepuff_left	legacy_custom
+decor/signs/direction_signs/hufflepuff_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/hufflepuff_right	legacy_custom
+decor/signs/direction_signs/hufflepuff_right_down	prop	0,3,0,16,12.75,0.75		minecraft:custom/signs/direction_signs/hufflepuff_right_down	legacy_custom
+decor/signs/direction_signs/kitchens_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/kitchens_left	legacy_custom
+decor/signs/direction_signs/kitchens_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/kitchens_right	legacy_custom
+decor/signs/direction_signs/library_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/library_left	legacy_custom
+decor/signs/direction_signs/library_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/library_right	legacy_custom
+decor/signs/direction_signs/owlery_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/owlery_left	legacy_custom
+decor/signs/direction_signs/owlery_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/owlery_right	legacy_custom
+decor/signs/direction_signs/potions_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/potions_left	legacy_custom
+decor/signs/direction_signs/potions_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/potions_right	legacy_custom
+decor/signs/direction_signs/quidditch_pitch_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/quidditch_pitch_left	legacy_custom
+decor/signs/direction_signs/quidditch_pitch_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/quidditch_pitch_right	legacy_custom
+decor/signs/direction_signs/ravenclaw_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/ravenclaw_left	legacy_custom
+decor/signs/direction_signs/ravenclaw_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/ravenclaw_right	legacy_custom
+decor/signs/direction_signs/ravenclaw_right_up	prop	0,3,0,16,13.25,0.75		minecraft:custom/signs/direction_signs/ravenclaw_right_up	legacy_custom
+decor/signs/direction_signs/slytherin_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/slytherin_left	legacy_custom
+decor/signs/direction_signs/slytherin_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/slytherin_right	legacy_custom
+decor/signs/direction_signs/third_floor_corridor_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/third_floor_corridor_left	legacy_custom
+decor/signs/direction_signs/third_floor_corridor_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/third_floor_corridor_right	legacy_custom
+decor/signs/direction_signs/transfiguration_left	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/transfiguration_left	legacy_custom
+decor/signs/direction_signs/transfiguration_right	prop	0,6,0,16,10,0.75		minecraft:custom/signs/direction_signs/transfiguration_right	legacy_custom
+decor/signs/ee	wall	0,4.25,4,1,11.5,11.75		minecraft:custom/signs/ee	legacy_custom
+decor/signs/eeylops	wall	0,0,7,13.75,16,8.25		minecraft:custom/signs/eeylops	legacy_custom
+decor/signs/elemental_herbology_1	wall	0,0,7.5,16,16,8.75		minecraft:custom/signs/elemental_herbology_1	legacy_custom
+decor/signs/elemental_herbology_2	wall	0,0,0,1.25,16,16		minecraft:custom/signs/elemental_herbology_2	legacy_custom
+decor/signs/eliks_elixers_1	wall	0.25,0,0,1.5,16,16		minecraft:custom/signs/eliks_elixers_1	legacy_custom
+decor/signs/eliks_elixers_2	wall	0.25,0,0,1.5,16,16		minecraft:custom/signs/eliks_elixers_2	legacy_custom
+decor/signs/florean_fortescue	wall	0,7,0,1.25,16,16		minecraft:custom/signs/florean_fortescue	legacy_custom
+decor/signs/flourish_and_blotts2	wall	4,0,7.75,16,16,9		minecraft:custom/signs/flourish_and_blotts2	legacy_custom
+decor/signs/flourish_and_blotts_1	wall	0,8,0,1,16,16		minecraft:custom/signs/flourish_and_blotts_1	legacy_custom
+decor/signs/flourish_and_blotts_2	wall	0,8,0,1,16,16		minecraft:custom/signs/flourish_and_blotts_2	legacy_custom
+decor/signs/for_rent	wall	0,2.25,7.75,11.75,16,9		minecraft:custom/signs/for_rent	legacy_custom
+decor/signs/gambol_and_japes	wall	0.5,4.5,0,1.75,16,16		minecraft:custom/signs/gambol_and_japes	legacy_custom
+decor/signs/general_store	wall	0,3,7.75,10,16,9		minecraft:custom/signs/general_store	legacy_custom
+decor/signs/gillyweed_sign	wall	5.75,0,1.25,12.25,10,15.75		minecraft:custom/signs/gillyweed_sign	legacy_custom
+decor/signs/globus_mundi	wall	0,0,7.5,15.5,16,8.75		minecraft:custom/signs/globus_mundi	legacy_custom
+decor/signs/gold_sphere	wall	0,0,0,16,16,16		minecraft:custom/signs/gold_sphere	legacy_custom
+decor/signs/green_leaf	wall	0,0,7.5,15.5,16,8.75		minecraft:custom/signs/green_leaf	legacy_custom
+decor/signs/hogsmeade/ceridwens_cauldrons	wall	0,0,15.25,16,11.75,16		minecraft:custom/signs/hogsmeade/ceridwens_cauldrons	legacy_custom
+decor/signs/hogsmeade/dervish_and_banges	wall	0,0,14.75,15.25,16,16		minecraft:custom/signs/hogsmeade/dervish_and_banges	legacy_custom
+decor/signs/hogsmeade/dogweed_and_deathcap	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/dogweed_and_deathcap	legacy_custom
+decor/signs/hogsmeade/dogweed_and_deathcap_2	wall	0,0,7.75,16,16,8.75		minecraft:custom/signs/hogsmeade/dogweed_and_deathcap_2	legacy_custom
+decor/signs/hogsmeade/ernest_potts	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/ernest_potts	legacy_custom
+decor/signs/hogsmeade/flying_apron	wall	0,0,7.25,12.75,16,8.5		minecraft:custom/signs/hogsmeade/flying_apron	legacy_custom
+decor/signs/hogsmeade/gladrags_wizardwear	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/gladrags_wizardwear	legacy_custom
+decor/signs/hogsmeade/hats	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/hats	legacy_custom
+decor/signs/hogsmeade/hogs_head	wall	0,0,7.25,16,16,8.5		minecraft:custom/signs/hogsmeade/hogs_head	legacy_custom
+decor/signs/hogsmeade/hogsmeade_hanging_sign	wall	0,0,6.75,16,16,8.5		minecraft:custom/signs/hogsmeade/hogsmeade_hanging_sign	legacy_custom
+decor/signs/hogsmeade/hogsmeade_standing_sign	wall	0,0,5.5,16,11.75,9.75		minecraft:custom/signs/hogsmeade/hogsmeade_standing_sign	legacy_custom
+decor/signs/hogsmeade/honeydukes_1	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/honeydukes_1	legacy_custom
+decor/signs/hogsmeade/honeydukes_2	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/honeydukes_2	legacy_custom
+decor/signs/hogsmeade/honeydukes_3	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/honeydukes_3	legacy_custom
+decor/signs/hogsmeade/honeydukes_4	wall	0,3.75,7.5,15.75,16,8.75		minecraft:custom/signs/hogsmeade/honeydukes_4	legacy_custom
+decor/signs/hogsmeade/joke_shop	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/joke_shop	legacy_custom
+decor/signs/hogsmeade/magic_neep	wall	7.5,2.5,0,8.75,16,11		minecraft:custom/signs/hogsmeade/magic_neep	legacy_custom
+decor/signs/hogsmeade/musical_shop	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/musical_shop	legacy_custom
+decor/signs/hogsmeade/owl_post	wall	15.25,3.5,0,16,16,16		minecraft:custom/signs/hogsmeade/owl_post	legacy_custom
+decor/signs/hogsmeade/pippins_potions	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/pippins_potions	legacy_custom
+decor/signs/hogsmeade/post_office	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/post_office	legacy_custom
+decor/signs/hogsmeade/puddifoots_1	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/puddifoots_1	legacy_custom
+decor/signs/hogsmeade/puddifoots_2	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/puddifoots_2	legacy_custom
+decor/signs/hogsmeade/quill_shop	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/quill_shop	legacy_custom
+decor/signs/hogsmeade/slugs_and_jiggers_hogsmeade	wall	5,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/slugs_and_jiggers_hogsmeade	legacy_custom
+decor/signs/hogsmeade/spinwitches_and_sporting_needs	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/spinwitches_and_sporting_needs	legacy_custom
+decor/signs/hogsmeade/three_broomsticks	wall	5,0,5,11,6,11		minecraft:custom/signs/hogsmeade/three_broomsticks	legacy_custom
+decor/signs/hogsmeade/three_broomsticks_inn	wall	0,0,4.25,16,16,9.5		minecraft:custom/signs/hogsmeade/three_broomsticks_inn	legacy_custom
+decor/signs/hogsmeade/tomes_and_scrolls	wall	0,0,15,16,16,16		minecraft:custom/signs/hogsmeade/tomes_and_scrolls	legacy_custom
+decor/signs/hogsmeade/wizarding_wireless_network	wall	0.5,0,15.25,15.5,16,16		minecraft:custom/signs/hogsmeade/wizarding_wireless_network	legacy_custom
+decor/signs/hogsmeade/zonkos	wall	0,0,15.25,16,16,16		minecraft:custom/signs/hogsmeade/zonkos	legacy_custom
+decor/signs/holder/sign_chains	wall	7.5,0,0,8.75,16,9.5		minecraft:custom/signs/holder/sign_chains	legacy_custom
+decor/signs/holder/sign_holder_1	wall	2,0,0,14,16,16		minecraft:custom/signs/holder/sign_holder_1	legacy_custom
+decor/signs/holder/sign_holder_2	wall	2,0,0,14,16,16		minecraft:custom/signs/holder/sign_holder_2	legacy_custom
+decor/signs/holder/sign_holder_3	wall	2,0,0,14,16,16		minecraft:custom/signs/holder/sign_holder_3	legacy_custom
+decor/signs/holder/sign_holder_5	wall	2,0,0,14,16,16		minecraft:custom/signs/holder/sign_holder_5	legacy_custom
+decor/signs/holder/sign_holder_extension	wall	6.75,0,0,9,1.5,7.25		minecraft:custom/signs/holder/sign_holder_extension	legacy_custom
+decor/signs/jellied_eel_1	wall	0,3.25,7,16,16,8.25		minecraft:custom/signs/jellied_eel_1	legacy_custom
+decor/signs/jellied_eel_2	wall	0,0,7,16,16,8.25		minecraft:custom/signs/jellied_eel_2	legacy_custom
+decor/signs/ladies_gents	wall	0,9.75,0.5,16,15.25,15.5		minecraft:custom/signs/ladies_gents	legacy_custom
+decor/signs/leaky_cauldron	wall	0,0,7.25,13.25,16,8.5		minecraft:custom/signs/leaky_cauldron	legacy_custom
+decor/signs/locally_globally	wall	0,3,7.5,14.75,16,8.75		minecraft:custom/signs/locally_globally	legacy_custom
+decor/signs/locksmith1	wall	0,0,7.75,15.5,16,9		minecraft:custom/signs/locksmith1	legacy_custom
+decor/signs/locksmith2	wall	7.5,0,0,8.75,16,16		minecraft:custom/signs/locksmith2	legacy_custom
+decor/signs/locksmith3	wall	7.25,0,3,8.5,16,16		minecraft:custom/signs/locksmith3	legacy_custom
+decor/signs/london_direction_signs/sign_post_bottom	prop	4.5,0,4.5,11.5,2.5,11.5		minecraft:custom/signs/london_direction_signs/sign_post_bottom	legacy_custom
+decor/signs/london_direction_signs/sign_post_top	prop	4.5,0,4.5,11.5,16,11.5		minecraft:custom/signs/london_direction_signs/sign_post_top	legacy_custom
+decor/signs/madam_malkins	wall	15,0,0,16,16,16		minecraft:custom/signs/madam_malkins	legacy_custom
+decor/signs/magical_menagery	wall	0,3,0,1,16,16		minecraft:custom/signs/magical_menagery	legacy_custom
+decor/signs/makers_of_fine_wands	wall	0,0,0,1.25,16,16		minecraft:custom/signs/makers_of_fine_wands	legacy_custom
+decor/signs/meat_pies	wall	0,0,7.75,8,16,9		minecraft:custom/signs/meat_pies	legacy_custom
+decor/signs/ministry_press	wall	14.5,0,0,15.75,16,16		minecraft:custom/signs/ministry_press	legacy_custom
+decor/signs/mulpeppers	wall	14.75,0,0,16,16,16		minecraft:custom/signs/mulpeppers	legacy_custom
+decor/signs/obscurus_books	wall	6.75,0,6.5,16,16,9.75		minecraft:custom/signs/obscurus_books	legacy_custom
+decor/signs/offices	wall	0,0,7.5,11.25,16,8.75		minecraft:custom/signs/offices	legacy_custom
+decor/signs/offices_2	wall	0,0,0,16,16,1		minecraft:custom/signs/offices_2	legacy_custom
+decor/signs/ollivanders	wall	5,0,5,11,6,11		minecraft:custom/signs/ollivanders	legacy_custom
+decor/signs/ollivanders_logo	wall	0,0.5,7.75,15.5,16,9		minecraft:custom/signs/ollivanders_logo	legacy_custom
+decor/signs/owl_post	wall	15,0,0,16,16,16		minecraft:custom/signs/owl_post	legacy_custom
+decor/signs/peter_boat	wall	7.5,2.5,0,8.75,16,11		minecraft:custom/signs/peter_boat	legacy_custom
+decor/signs/platform_10	wall	0,0,6.5,16,15.5,8.5		minecraft:custom/signs/platform_10	legacy_custom
+decor/signs/platform_9	wall	0,0,6.5,16,15.5,8.5		minecraft:custom/signs/platform_9	legacy_custom
+decor/signs/potages	wall	0,0,7.25,14,16,8.5		minecraft:custom/signs/potages	legacy_custom
+decor/signs/privet_drive	wall	8,0,0,9.75,16,16		minecraft:custom/signs/privet_drive	legacy_custom
+decor/signs/quality_style_ease_value_variety	wall	0,0,1,16,16,6.25		minecraft:custom/signs/quality_style_ease_value_variety	legacy_custom
+decor/signs/quidditch	wall	7,0,7.25,16,16,8.5		minecraft:custom/signs/quidditch	legacy_custom
+decor/signs/qwc	wall	0.5,0,7.75,16,16,9		minecraft:custom/signs/qwc	legacy_custom
+decor/signs/school_and_formal_wear	wall	14.75,0,0,16,16,16		minecraft:custom/signs/school_and_formal_wear	legacy_custom
+decor/signs/school_books_sold_here	wall	0,0,7.5,16,16,8.75		minecraft:custom/signs/school_books_sold_here	legacy_custom
+decor/signs/scissor	wall	9.25,0,1,16,6,16		minecraft:custom/signs/scissor	legacy_custom
+decor/signs/scribulus	wall	0,0,0,1,16,16		minecraft:custom/signs/scribulus	legacy_custom
+decor/signs/shield_1	wall	0,0,7.25,10.25,16,8.5		minecraft:custom/signs/shield_1	legacy_custom
+decor/signs/shield_2	wall	0,0,7.25,10.25,16,8.5		minecraft:custom/signs/shield_2	legacy_custom
+decor/signs/shield_3	wall	0,0,7.25,10.25,16,8.5		minecraft:custom/signs/shield_3	legacy_custom
+decor/signs/shield_4	wall	0,0,7.25,10.25,16,8.5		minecraft:custom/signs/shield_4	legacy_custom
+decor/signs/shield_5	wall	0,0,7.25,10.25,16,8.5		minecraft:custom/signs/shield_5	legacy_custom
+decor/signs/shield_6	wall	0,0,7.25,10.25,16,8.5		minecraft:custom/signs/shield_6	legacy_custom
+decor/signs/shield_7	wall	0,0,7.25,10.25,16,8.5		minecraft:custom/signs/shield_7	legacy_custom
+decor/signs/shield_8	wall	0,0,7.25,10.25,16,8.5		minecraft:custom/signs/shield_8	legacy_custom
+decor/signs/slugs_and_jiggers	wall	0,0,7.5,16,16,8.75		minecraft:custom/signs/slugs_and_jiggers	legacy_custom
+decor/signs/society	wall	0,0,7.5,16,16,8.75		minecraft:custom/signs/society	legacy_custom
+decor/signs/spell_books	wall	0,0,7.5,16,16,8.75		minecraft:custom/signs/spell_books	legacy_custom
+decor/signs/standard_book_of_spells	wall	0,0,7.25,16,16,8.5		minecraft:custom/signs/standard_book_of_spells	legacy_custom
+decor/signs/sweet_shop	wall	0,0,0,1.25,16,16		minecraft:custom/signs/sweet_shop	legacy_custom
+decor/signs/todds_parlour	wall	0,0,7.75,8,16,9		minecraft:custom/signs/todds_parlour	legacy_custom
+decor/signs/toilets	wall	5,0,5,11,6,11	5,0,5,11,6,11	minecraft:custom/signs/toilets	legacy_custom
+decor/signs/twilitt_and_tattings	wall	0,0,7.5,16,16,8.75		minecraft:custom/signs/twilitt_and_tattings	legacy_custom
+decor/signs/weasley	wall	0,0,0,16,16,16		minecraft:custom/signs/weasley	legacy_custom
+decor/signs/weasley_1	wall	0,0,0,16,16,16		minecraft:custom/signs/weasley_1	legacy_custom
+decor/signs/weasley_2	wall	0,0,0,16,16,16		minecraft:custom/signs/weasley_2	legacy_custom
+decor/signs/weasley_3	wall	0,0,0,16,16,16		minecraft:custom/signs/weasley_3	legacy_custom
+decor/signs/weasley_4	wall	0,0,0,16,16,16		minecraft:custom/signs/weasley_4	legacy_custom
+decor/signs/weasley_5	wall	0,0,0,16,16,16		minecraft:custom/signs/weasley_5	legacy_custom
+decor/signs/wiseacres	wall	0,0,0,1.25,16,16		minecraft:custom/signs/wiseacres	legacy_custom
+decor/skeleton_stand	prop	3.25,0,5.25,12.5,16,13.25		minecraft:custom/skeleton_stand	legacy_custom;legacy_floo;legacy_profile
+decor/snow_man/snow_man_1	prop	0,0,0,16,16,16		minecraft:custom/snow_man/snow_man_1	legacy_custom
+decor/snow_man/snow_man_2	prop	0,0,0,16,12.25,16		minecraft:custom/snow_man/snow_man_2	legacy_custom
+decor/snow_man/snow_man_3	prop	0,0,0,15.75,16,16		minecraft:custom/snow_man/snow_man_3	legacy_custom
+decor/standing_chandelier	prop	1.5,0,1.5,14.5,16,14.5		minecraft:custom/standing_chandelier	legacy_custom
+decor/statues/repeater_knight	wood	0,0,0.75,16,16,12.75	3.5,6.25,6.5,13,16,12.5;1.5,2.25,6.5,15.25,7.75,12.75;3.5,0,6.75,8,6.5,11.25;8.75,0,6.75,13,6.5,11.25;0,10.25,7.5,5.25,16,11.5;11.5,10.25,7.5,16,16,11.5;1,8.25,2.5,6.25,11.75,7.75;1,14.75,7,15.75,16,12	minecraft:custom/statues/repeater_knight	legacy_custom
+decor/stool	prop	0.75,0,0.75,15.25,10.5,15.25		minecraft:custom/stool	legacy_custom
+decor/tablet	wood	0,0,13.5,16,16,16	1,0.25,14.75,15,16,16;0.5,0,14.25,15.5,0.5,16	minecraft:custom/tablet	legacy_custom
+decor/thread_box1	prop	3,0,2.5,13.5,11.5,9.75		minecraft:custom/thread_box1	legacy_custom
+decor/thread_box2	prop	1,0,2,14.5,10.5,9.25		minecraft:custom/thread_box2	legacy_custom
+decor/thread_box3	prop	1.5,0,1,15.25,9.25,11		minecraft:custom/thread_box3	legacy_custom
+decor/thread_pile1	prop	4,0,4.75,11.25,2.5,9.5		minecraft:custom/thread_pile1	legacy_custom
+decor/thread_pile2	prop	4,0,5.25,11.75,2.75,10.75		minecraft:custom/thread_pile2	legacy_custom
+decor/trollsumbrellaholder	prop	4.5,0,2.75,13.5,16,15		minecraft:custom/trollsumbrellaholder	legacy_custom
+decor/underground_library_map	prop	2.5,0.5,0.25,13.5,2.25,13.75		minecraft:custom/underground_library_map	legacy_custom;legacy_floo;legacy_profile
+decor/vegetation/autumn_bush	prop	0,0,0,16,16,16		minecraft:custom/vegetation/autumn_bush	legacy_custom
+decor/vegetation/autumn_bush_2	prop	0,0,0,16,16,16		minecraft:custom/vegetation/autumn_bush_2	legacy_custom
+decor/vegetation/autumn_bush_3	prop	0,0,0,16,16,16		minecraft:custom/vegetation/autumn_bush_3	legacy_custom
+decor/vegetation/bush1	prop	0,0,0,16,16,16		minecraft:custom/vegetation/bush1	legacy_custom
+decor/vegetation/bush2	prop	0,0,0,16,16,16		minecraft:custom/vegetation/bush2	legacy_custom
+decor/vegetation/bush3	prop	0,0,0,16,16,16		minecraft:custom/vegetation/bush3	legacy_custom
+decor/vegetation/fern	prop	0,0,0,16,10.75,16		minecraft:custom/vegetation/fern	legacy_custom
+decor/vegetation/flower1	prop	1.5,0,1,16,16,16		minecraft:custom/vegetation/flower1	legacy_custom
+decor/vegetation/flower2	prop	0,0,0,16,16,16		minecraft:custom/vegetation/flower2	legacy_custom
+decor/vegetation/flower3	prop	0,0,0,16,16,16		minecraft:custom/vegetation/flower3	legacy_custom
+decor/vegetation/grass1	prop	0,0,0,16,16,16		minecraft:custom/vegetation/grass1	legacy_custom
+decor/vegetation/grass2	prop	1.5,0,1,16,16,16		minecraft:custom/vegetation/grass2	legacy_custom
+decor/vegetation/grass3	prop	0,0,0,16,16,16		minecraft:custom/vegetation/grass3	legacy_custom
+decor/vegetation/grassy_vegetation	prop	1.5,0,1,16,16,16		minecraft:custom/vegetation/grassy_vegetation	legacy_custom
+decor/vegetation/grassy_vegetation_2	prop	0,0,0,16,16,16		minecraft:custom/vegetation/grassy_vegetation_2,minecraft:custom/vegetation/grassy_vegetation_3	legacy_custom
+decor/vegetation/orange_fern	prop	0,0,0,16,10.75,16		minecraft:custom/vegetation/orange_fern	legacy_custom
+decor/vegetation/red_flower	prop	0,0,0,16,16,16		minecraft:custom/vegetation/red_flower	legacy_custom
+decor/vegetation/red_flower_2	prop	0,0,0,16,16,16		minecraft:custom/vegetation/red_flower_2	legacy_custom
+decor/vegetation/small_bushes_1	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_1	legacy_custom
+decor/vegetation/small_bushes_10	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_10	legacy_custom
+decor/vegetation/small_bushes_11	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_11	legacy_custom
+decor/vegetation/small_bushes_2	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_2	legacy_custom
+decor/vegetation/small_bushes_3	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_3	legacy_custom
+decor/vegetation/small_bushes_4	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_4	legacy_custom
+decor/vegetation/small_bushes_5	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_5	legacy_custom
+decor/vegetation/small_bushes_6	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_6	legacy_custom
+decor/vegetation/small_bushes_7	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_7	legacy_custom
+decor/vegetation/small_bushes_8	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_8	legacy_custom
+decor/vegetation/small_bushes_9	prop	0,0,0,16,16,16		minecraft:custom/vegetation/small_bushes_9	legacy_custom
+decor/vegetation/tall_bush	prop	0,0,0,16,16,16		minecraft:custom/vegetation/tall_bush	legacy_custom
+decor/vegetation/tall_bush_top	prop	4.5,0,11.5,6,0.75,13		minecraft:custom/vegetation/tall_bush_top	legacy_custom
+decor/vegetation/ugly_bush	prop	0,0,0,16,16,16		minecraft:custom/vegetation/ugly_bush	legacy_custom
+decor/vegetation/wheat1	prop	0,0,0,16,16,16		minecraft:custom/vegetation/wheat1	legacy_custom
+decor/vegetation/wheat2	prop	0,0,0,16,16,16		minecraft:custom/vegetation/wheat2	legacy_custom
+decor/vegetation/wheat3	prop	0,0,0,16,16,16		minecraft:custom/vegetation/wheat3	legacy_custom
+decor/vegetation/wheat_green1	prop	0,0,0,16,16,16		minecraft:custom/vegetation/wheat_green1	legacy_custom
+decor/vegetation/wheat_green2	prop	0,0,0,16,16,16		minecraft:custom/vegetation/wheat_green2	legacy_custom
+decor/vegetation/wheat_green3	prop	0,0,0,16,16,16		minecraft:custom/vegetation/wheat_green3	legacy_custom
+decor/vegetation/white_flower	prop	0,0,0,16,16,16		minecraft:custom/vegetation/white_flower	legacy_custom
+decor/vegetation/white_flower_2	prop	0,0,0,16,16,16		minecraft:custom/vegetation/white_flower_2	legacy_custom
+decor/wand_shelf/wandboxcase	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,6.5,0,15,7.5,16;15,1,0,16,15,16;1,1,15,15,15,16;1,10.5,0,4,13,11;7.75,1,0.25,10.5,3.5,11.5	minecraft:custom/wand_shelf/wandboxcase	legacy_custom
+decor/wand_shelf/wandboxcase2	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;1,1,15,15,15,16;7.75,9,0.25,10.5,11.75,11.5;1,4.25,0,4,6.5,11	minecraft:custom/wand_shelf/wandboxcase2	legacy_custom
+decor/wand_shelf/wandboxcase3	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;1,1,15,15,15,16;7.75,9,0.25,10.5,11.75,11.5;2,2,0,5,4.5,11	minecraft:custom/wand_shelf/wandboxcase3	legacy_custom
+decor/wand_shelf/wandboxcase4	wood	0,0,0,16,16,16	0.25,1.25,0,15.25,8.25,16;0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;15,1,0,16,15,16;1,1,15,15,15,16;2.5,10,0,5.25,12.75,11.25;1.25,6.75,0,4.25,9.25,11.25	minecraft:custom/wand_shelf/wandboxcase4	legacy_custom
+decor/wand_shelf/wandboxcase5	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,6.5,0,15,7.5,16;15,1,0,16,15,16;1,1,15,15,15,16;1,10.5,0,4,13,11;7.75,1,0.25,10.5,3.5,11.5	minecraft:custom/wand_shelf/wandboxcase5	legacy_custom
+decor/wand_shelf/wandboxcase6	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,6.5,0,15,7.5,16;15,1,0,16,15,16;1,1,15,15,15,16;1,10.5,0,4,13,11;7.75,1,0.25,10.5,3.5,11.5	minecraft:custom/wand_shelf/wandboxcase6	legacy_custom
+decor/wand_shelf/wandboxcase7	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,6.5,0,15,7.5,16;15,1,0,16,15,16;1,1,15,15,15,16;1,10.5,0,4,13,11;7.75,1,0.25,10.5,3.5,11.5	minecraft:custom/wand_shelf/wandboxcase7	legacy_custom
+decor/wand_shelf/wandboxcase8	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,6.5,0,15,7.5,16;15,1,0,16,15,16;1,1,15,15,15,16;1,10.5,0,4,13,11;7.75,1,0.25,10.5,3.5,11.5	minecraft:custom/wand_shelf/wandboxcase8	legacy_custom
+decor/wand_shelf/wandboxcase9	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;1,1,15,15,15,16;7.75,9,0.25,10.5,11.75,11.5;2,2,0,5,4.5,11	minecraft:custom/wand_shelf/wandboxcase9	legacy_custom
+decor/wand_shelf/wandboxcase_open	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;7.75,9,1.75,10.5,11.75,13;2,2,1.25,5,4.5,12.5;9,11,1.25,12,13.25,12.5	minecraft:custom/wand_shelf/wandboxcase_open	legacy_custom
+decor/wand_shelf/wandboxcase_open10	wood	0,0,0,16,16,16	0.25,1.25,0,15.25,8.25,16;0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;15,1,0,16,15,16;2.5,10,2,5.25,12.75,13.25;1.25,6.75,2,4.25,9.25,13.25;6.25,8.25,2,9.25,10.75,13.25	minecraft:custom/wand_shelf/wandboxcase_open10	legacy_custom
+decor/wand_shelf/wandboxcase_open2	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;7.75,9,1.75,10.5,11.75,13;2,2,1.25,5,4.5,12.5;9,11,1.25,12,13.25,12.5	minecraft:custom/wand_shelf/wandboxcase_open2	legacy_custom
+decor/wand_shelf/wandboxcase_open3	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;7.75,9,1.75,10.5,11.75,13;2,2,1.25,5,4.5,12.5;9,11,1.25,12,13.25,12.5	minecraft:custom/wand_shelf/wandboxcase_open3	legacy_custom
+decor/wand_shelf/wandboxcase_open4	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;7.75,9,1.75,10.5,11.75,13;2,2,1.25,5,4.5,12.5;9,11,1.25,12,13.25,12.5	minecraft:custom/wand_shelf/wandboxcase_open4	legacy_custom
+decor/wand_shelf/wandboxcase_open5	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;7.75,9,2.75,10.5,11.75,14;2.5,10.75,2.25,5.5,13.25,13.5;1,4.25,2.25,4,6.5,13.5	minecraft:custom/wand_shelf/wandboxcase_open5	legacy_custom
+decor/wand_shelf/wandboxcase_open6	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;7.75,9,2.75,10.5,11.75,14;2.5,10.75,2.25,5.5,13.25,13.5;1,4.25,2.25,4,6.5,13.5	minecraft:custom/wand_shelf/wandboxcase_open6	legacy_custom
+decor/wand_shelf/wandboxcase_open7	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,8.25,0,15,9.25,16;15,1,0,16,15,16;7.75,9,2.75,10.5,11.75,14;2.5,10.75,2.25,5.5,13.25,13.5;1,4.25,2.25,4,6.5,13.5	minecraft:custom/wand_shelf/wandboxcase_open7	legacy_custom
+decor/wand_shelf/wandboxcase_open8	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,6.5,0,15,7.5,16;15,1,0,16,15,16;1,10.5,2.25,4,13,13.5;7.25,9,2.25,10,11.5,13.5;7.75,1,2.75,10.5,3.5,14	minecraft:custom/wand_shelf/wandboxcase_open8	legacy_custom
+decor/wand_shelf/wandboxcase_open9	wood	0,0,0,16,16,16	0,0,0,16,1,16;0,15,0,16,16,16;0,1,0,1,15,16;1,6.5,0,15,7.5,16;15,1,0,16,15,16;1,10.5,2.25,4,13,13.5;7.25,9,2.25,10,11.5,13.5;7.75,1,2.75,10.5,3.5,14	minecraft:custom/wand_shelf/wandboxcase_open9	legacy_custom
+decor/water_pump	prop	3.5,0,0,12.5,16,16		minecraft:custom/water_pump	legacy_custom
+decor/wine_bottle_1	prop	5,0,3,14.75,2.5,8.5		minecraft:custom/wine_bottle_1	legacy_custom
+decor/wine_bottle_2	prop	1.5,0,5,11.25,2.5,10.25		minecraft:custom/wine_bottle_2	legacy_custom
+decor/wine_bottle_3	prop	3.5,0,3.5,6,9.75,6		minecraft:custom/wine_bottle_3	legacy_custom
+decor/wine_bottle_4	prop	4.5,0,3,7,9.75,5.75		minecraft:custom/wine_bottle_4	legacy_custom
+decor/wine_bottles_1	prop	6,0,2.25,12.5,9.75,14.75		minecraft:custom/wine_bottles_1	legacy_custom
+decor/wine_bottles_2	prop	0.75,0,2.25,15.75,9.75,15.75		minecraft:custom/wine_bottles_2	legacy_custom
+decor/wine_bottles_3	prop	0.5,0,2.25,15.5,7.25,13.75		minecraft:custom/wine_bottles_3	legacy_custom
+decor/wine_bottles_4	prop	0.5,0,0.25,16,9.5,15.75		minecraft:custom/wine_bottles_4	legacy_custom
+decor/wine_bottles_5	prop	1.25,0,0.25,15.25,9.5,13		minecraft:custom/wine_bottles_5	legacy_custom
+decor/wine_bottles_6	prop	3.5,0,3.5,10.25,9.75,7.25		minecraft:custom/wine_bottles_6	legacy_custom
+decor/writing/transfiguration	prop	5,0,5,11,6,11		minecraft:custom/writing/transfiguration	legacy_custom
+decor/gameplay_element/apparate_indicator_bottom	prop	0,0,0,16,1,16		minecraft:gameplay_element/apparate_indicator_bottom	legacy_floo;legacy_profile
+decor/gameplay_element/apparate_indicator_top	prop	6,0,0,10.25,16,16		minecraft:gameplay_element/apparate_indicator_top	legacy_floo;legacy_profile
+decor/gameplay_element/basic_broom	prop	5.25,5.25,0,10.75,10.75,16		minecraft:gameplay_element/basic_broom	legacy_floo;legacy_profile
+decor/gameplay_element/bookshelf_door	wood	0,0,0,16,16,16	1,1,1,15,15,15;0,0,0,16,1,16;0,15,0,16,16,16;0.25,7.5,0.25,15.75,8.5,15.75;0,1,0,1,15,1;0,1,15,1,15,16;15,1,0,16,15,1;15,1,15,16,15,16	minecraft:gameplay_element/bookshelf_door	legacy_floo;legacy_profile
+decor/gameplay_element/firebolt	prop	2,3.25,0,14.25,12.75,16		minecraft:gameplay_element/firebolt	legacy_floo;legacy_profile
+decor/gameplay_element/nimbus2000	prop	0,4,3.5,16,12.25,12.5		minecraft:gameplay_element/nimbus2000	legacy_floo;legacy_profile
+decor/gameplay_element/nimbus2001	prop	0,4,3,16,12.25,13		minecraft:gameplay_element/nimbus2001	legacy_floo;legacy_profile
+decor/gameplay_element/wand_box	prop	7,0,1.5,9,1.5,14.5		minecraft:gameplay_element/wand_box	legacy_floo;legacy_profile

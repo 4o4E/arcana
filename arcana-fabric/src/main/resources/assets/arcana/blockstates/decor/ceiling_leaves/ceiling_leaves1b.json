@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/ceiling_leaves/ceiling_leaves1b",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/ceiling_leaves/ceiling_leaves1b"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/ceiling_leaves/ceiling_leaves1b",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/ceiling_leaves/ceiling_leaves1b",
+      "y": 270
+    }
+  }
+}

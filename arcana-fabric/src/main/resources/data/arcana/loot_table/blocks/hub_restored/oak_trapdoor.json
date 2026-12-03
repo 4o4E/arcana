@@ -1,0 +1,1 @@
+{"pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"name":"arcana:hub_restored/oak_trapdoor","type":"minecraft:item"}],"rolls":1}],"random_sequence":"minecraft:blocks/oak_trapdoor","type":"minecraft:block"}

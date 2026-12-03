@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/gameplay_element/spring_pad_plant",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/gameplay_element/spring_pad_plant"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/gameplay_element/spring_pad_plant",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/gameplay_element/spring_pad_plant",
+      "y": 270
+    }
+  }
+}

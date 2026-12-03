@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/diagon_alley/bbrick03_interaction",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/diagon_alley/bbrick03_interaction"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/diagon_alley/bbrick03_interaction",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/diagon_alley/bbrick03_interaction",
+      "y": 270
+    }
+  }
+}

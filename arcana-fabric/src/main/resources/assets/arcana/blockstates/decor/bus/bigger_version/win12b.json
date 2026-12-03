@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/bus/bigger_version/win12b",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/bus/bigger_version/win12b"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/bus/bigger_version/win12b",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/bus/bigger_version/win12b",
+      "y": 270
+    }
+  }
+}

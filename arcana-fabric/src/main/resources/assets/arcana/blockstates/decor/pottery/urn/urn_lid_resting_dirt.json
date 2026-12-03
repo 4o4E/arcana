@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/pottery/urn/urn_lid_resting_dirt",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/pottery/urn/urn_lid_resting_dirt"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/pottery/urn/urn_lid_resting_dirt",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/pottery/urn/urn_lid_resting_dirt",
+      "y": 270
+    }
+  }
+}

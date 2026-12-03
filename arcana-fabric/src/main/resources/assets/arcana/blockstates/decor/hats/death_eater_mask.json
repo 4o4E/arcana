@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/hats/death_eater_mask",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/hats/death_eater_mask"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/hats/death_eater_mask",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/hats/death_eater_mask",
+      "y": 270
+    }
+  }
+}

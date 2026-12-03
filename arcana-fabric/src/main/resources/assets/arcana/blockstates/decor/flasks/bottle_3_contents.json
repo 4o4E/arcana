@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/flasks/bottle_3_contents",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/flasks/bottle_3_contents"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/flasks/bottle_3_contents",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/flasks/bottle_3_contents",
+      "y": 270
+    }
+  }
+}

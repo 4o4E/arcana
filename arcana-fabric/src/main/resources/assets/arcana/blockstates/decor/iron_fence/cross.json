@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/iron_fence/cross",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/iron_fence/cross"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/iron_fence/cross",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/iron_fence/cross",
+      "y": 270
+    }
+  }
+}

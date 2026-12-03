@@ -1,0 +1,98 @@
+import javax.inject.Inject
+
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFile
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.provider.Provider
+import org.gradle.api.services.BuildService
+import org.gradle.api.services.BuildServiceParameters
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.TaskAction
+import org.gradle.api.tasks.UntrackedTask
+import org.gradle.api.tasks.bundling.Jar
+import org.gradle.process.ExecOperations
+
+abstract class ClientInstallChecks implements BuildService<BuildServiceParameters.None> {
+    // This service is registered separately for each project, and reset each build.
+    volatile boolean checked
+    volatile boolean assembled
+}
+
+@UntrackedTask(because = 'A local Minecraft instance is not a Gradle output')
+abstract class InstallClientMod extends DefaultTask {
+    @InputFile abstract RegularFileProperty getArchive()
+    @InputFile abstract RegularFileProperty getInstaller()
+    @Internal abstract DirectoryProperty getModsDirectory()
+    @Input abstract Property<String> getModId()
+    @Input abstract Property<String> getPythonExecutable()
+    @Internal abstract Property<Boolean> getOptOut()
+    @Internal abstract Property<ClientInstallChecks> getChecks()
+    @Inject abstract ExecOperations getExecOperations()
+
+    InstallClientMod() {
+        onlyIf('local client installation is enabled and mods already exists') { InstallClientMod task ->
+            !task.optOut.get() && task.modsDirectory.get().asFile.isDirectory()
+        }
+        onlyIf('check and assemble both ran successfully') { InstallClientMod task ->
+            def completion = task.checks.get()
+            completion.checked && completion.assembled
+        }
+    }
+
+    @TaskAction
+    void install() {
+        String executable = pythonExecutable.get()
+        List<String> arguments = [
+            '-I', installer.get().asFile.absolutePath,
+            '--jar', archive.get().asFile.absolutePath,
+            '--mod-id', modId.get(),
+            '--mods-dir', modsDirectory.get().asFile.absolutePath
+        ]
+        execOperations.exec { spec -> spec.commandLine([executable] + arguments) }
+    }
+}
+
+// Set ext.clientInstallModId before applying this script. In Loom's Minecraft 26.3
+// non-remapping mode, the production artifact is the Java plugin's typed `jar` task.
+String expectedId = clientInstallModId
+Provider<RegularFile> productionJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
+Provider<String> target = providers.gradleProperty('clientModsDir').filter { !it.isBlank() }
+File installerSource = new File(buildscript.sourceFile.parentFile, '../tools/install_client_mod.py')
+boolean ci = providers.environmentVariable('CI').map { value ->
+    !['', 'false', '0', 'no', 'off'].contains(value.trim().toLowerCase(Locale.ROOT))
+}.getOrElse(false)
+boolean disabled = !target.isPresent() || ci || providers.gradleProperty('skipClientInstall').isPresent() ||
+    !gradle.startParameter.excludedTaskNames.isEmpty()
+
+// Gradle considers a skipped lifecycle task a satisfied dependency. Track completion
+// explicitly so a disabled check/assemble cannot install an old or unverified archive.
+Provider<ClientInstallChecks> completion = gradle.sharedServices.registerIfAbsent(
+    "clientInstallChecks:${path}", ClientInstallChecks) {}
+def checkedTask = tasks.named('check') {
+    usesService(completion)
+    doLast { completion.get().checked = true }
+}
+def assembledTask = tasks.named('assemble') {
+    usesService(completion)
+    doLast { completion.get().assembled = true }
+}
+
+def installTask = tasks.register('installClientMod', InstallClientMod) {
+    description = 'Install the verified Minecraft 26.3 Fabric JAR into the local client instance.'
+    group = 'build'
+    dependsOn(checkedTask, assembledTask)
+    archive.set(productionJar)
+    installer.fileValue(installerSource)
+    modsDirectory.fileProvider(target.map { file(it) })
+    modId.set(expectedId)
+    pythonExecutable.set(providers.gradleProperty('clientInstallPython').orElse('python'))
+    optOut.set(disabled)
+    checks.set(completion)
+    usesService(completion)
+}
+
+tasks.named('build') { dependsOn(installTask) }

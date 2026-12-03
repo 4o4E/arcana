@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/plaque/plaque_animal_skull",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/plaque/plaque_animal_skull"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/plaque/plaque_animal_skull",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/plaque/plaque_animal_skull",
+      "y": 270
+    }
+  }
+}

@@ -1,39 +1,20 @@
-# Arcana 玩法复刻
+# Arcana Fabric 1.5.0
 
-把 **Arcana 0.3.13** 的玩法移到独立的 **Minecraft 1.21.1 / NeoForge 21.1.268** Mod。先在普通世界玩通，不把旧地图或 Iron’s 成长系统带入默认玩法。
+Arcana 魔杖、法术、对波、扫帚和装饰模组。当前主线为 **Minecraft Java 26.3 / Fabric / Java 25**，不依赖 Paper 或旧资源包。客户端与服务端安装同一份 Arcana Jar 和 **Fabric API 0.167.0+26.3**；构建所用的 Loader 为 **0.20.1**，版本由 [`gradle.properties`](arcana-fabric/gradle.properties) 统一定义。
 
-## 现在能玩什么
+- [游戏操作、安装和开发说明](arcana-fabric/README.md)
+- [GitHub Actions：构建与检查](https://github.com/4o4E/arcana/actions)
+- [场景故事书](https://4o4e.github.io/arcana/) · [录像规则与保留策略](storybook/README.md)
+- [Paper 原插件行为基线](BEHAVIOR.md)：仅作旧行为对照，不覆盖 Fabric 版玩法。
 
-客户端整合包和配套专服包由 [GitHub Actions](https://github.com/4o4E/arcana/actions) 的 `arcana-distributions` 产物提供；按同一次运行下载两端。
+## 构建
 
-**0.1.0 是战斗原型，不是完整移植。** 空背包开局。由管理员执行 `/arcana give 玩家`、`/arcana skill 玩家 all 20`、`/arcana pages 玩家 4`。`all` 在本版只授予已经开放的 13 个法术；普攻单独提供。要试借杖，`/arcana give 使用者 归属者`。发放、授予、改页数是不同操作，不会把玩家的背包换成测试装备。
+进入 `arcana-fabric`，使用 Java 25：
 
-- 主手持杖，按 **B** 配置：先选技能，再点上方槽位；右键清空，顶端箭头浏览其他预设页。编辑其他页不切换战斗中正在使用的页。
-- 按住 **R** 开轮盘，移向一个图标，松开选择；轮盘内滚轮翻页。按 **Z** 释放选中法术。每页 8 格，1–4 页。8 个槽都可在 Minecraft「选项 → 按键控制 → 按键绑定」分别绑定为直放键，默认未占任何键。普通热栏不替换，数字键照常换物品。
-- 左键普攻；除普攻外，本版开放的 13 项均吟唱 1 秒。对波时按住右键维持、连续左键推进。钻心剜骨可在飞弹发出后按住右键，命中后续伤；漂浮咒锁定目标后按住右键操控、滚轮改距离。普通持杖右键仍可操作原版物品。
-- 已开放：昏昏倒地、盔甲护身、钻心剜骨、羽加迪姆 勒维奥萨、阿瓦达索命、四分五裂、障碍重重、倒挂金钟、咧嘴呼啦啦、全速击退、金钟落地、清理一新、恢复如初。**开放 ≠ 所有效果与等级均已验收。**
-- 玩家档案记住技能、预设与蓝量。已实测重启专服和客户端后，原玩家仍持杖，已授予技能和配置的两页保留。除玩家对 NPC 外，另用两个离线玩家客户端互打、第三个客户端旁观，验证了两弹相吸、松手判负与追击、平局、墙体遮挡及中途退服。
-- 未完成：其余 31 项（含扫帚飞来）、全套装备/扫帚/扫帚架/三球、完整管理与保护对接。旧地图和旧档后置。不要把本版当作正式服替换包。
+```powershell
+.\gradlew.bat build -PskipClientInstall
+```
 
-## 导出 0.1.0
+Linux / macOS 用 `bash ./gradlew build -PskipClientInstall`。成品在 `arcana-fabric/build/libs/`，构建不需要旧地图、Paper 服务器或本地客户端。不指定 `clientModsDir` 时不会安装至本机实例。
 
-| 给谁 | 交付什么 |
-|---|---|
-| 玩家用 HMCL 导入 | `modpack/dist/Arcana-Native-0.1.0.mrpack`。包内只有 Arcana 玩法 Mod；清单指定 Minecraft 1.21.1 和 NeoForge 21.1.268。 |
-| 服主从零开服 | `modpack/dist/Arcana-Native-0.1.0-server.zip`。含相同的 Arcana Jar、NeoForge 安装器、安装脚本与说明；需要 Java 21，默认只监听本机并启用正版验证。 |
-| 已经有同版本 NeoForge 客户端和专服 | 两端的 `mods/` 各放一份 `arcana-0.1.0.jar`，不需要另装原资源包。 |
-
-轮盘、施法、战斗结算与玩家档案属于自研 Mod；魔杖模型和贴图、图标、音效及配平复用原 Arcana，已包含在 Jar 内。实拍可另附；不要导出整个 HMCL 实例、测试存档、测试工具 Blockpilot 或 `Arcana-Trial-*` 对照包。
-
-## 开发与验收
-
-安装 Java 21 和 Python 3.13。在 `arcana-mod/` 运行 `bash ./gradlew check jar`（Windows PowerShell 用 `.\gradlew.bat check jar`），再运行 `python package.py`。不需要旧插件、地图或预先存在的构建目录。
-
-| 位置 | 用途 |
-|---|---|
-| `arcana-mod/` | Mod 源码、Gradle Wrapper、法术配平、必要的模型／图标／法术音效。 |
-| [`modpack/native/pack.json`](modpack/native/pack.json) | 正式版版本和双端文件清单；当前正式玩法只装 Arcana，两端使用同一份自研 Jar。新增外部 Mod 时，在 `files` 中固定具体文件、下载地址、哈希和客户端／服务端适用范围。`server.properties` 只是新安装默认值。 |
-| [`storybook/`](storybook/README.md) | 关键场景、录像交接格式和静态预览生成；发布后在 [场景故事书](https://4o4e.github.io/arcana/) 浏览。录制工具不进入玩家或专服包。 |
-| [原插件行为基线](BEHAVIOR.md) | 用于对照现有和未迁移玩法，不是 0.1.0 已完成清单。 |
-
-协作以一个 Issue 记录一项玩法或场景，写清目标、负责人和验收条件。PR 关联 Issue，CI 构建并上传双端包；有实机录像时附场景对照，确认后再合并。运行资料、旧地图、账号、日志和原始媒体与源码分开管理。
+旧版 1.21.1 NeoForge 原型保留在 Git 历史，不是当前客户端或服务端的依赖。运行服、玩家存档、迁移输入、原始录像与发行构建输出留在源码仓库之外。

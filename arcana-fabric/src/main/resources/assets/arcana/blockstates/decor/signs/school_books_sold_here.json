@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/signs/school_books_sold_here",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/signs/school_books_sold_here"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/signs/school_books_sold_here",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/signs/school_books_sold_here",
+      "y": 270
+    }
+  }
+}

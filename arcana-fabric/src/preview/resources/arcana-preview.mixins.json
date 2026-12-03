@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.preview.capture.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "PreviewGlBackendMixin",
+    "PreviewGlStabilityMixin",
+    "PreviewWindowMixin",
+    "PreviewMinecraftMixin",
+    "PreviewGraphicsApiMixin",
+    "PreviewInputConstantsMixin",
+    "PreviewMessageBoxMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

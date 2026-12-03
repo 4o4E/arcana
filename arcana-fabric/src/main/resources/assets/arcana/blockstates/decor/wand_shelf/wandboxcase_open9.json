@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/wand_shelf/wandboxcase_open9",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/wand_shelf/wandboxcase_open9"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/wand_shelf/wandboxcase_open9",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/wand_shelf/wandboxcase_open9",
+      "y": 270
+    }
+  }
+}

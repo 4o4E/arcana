@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/arcana/floo/item/bone",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/arcana/floo/item/bone"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/arcana/floo/item/bone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/arcana/floo/item/bone",
+      "y": 270
+    }
+  }
+}

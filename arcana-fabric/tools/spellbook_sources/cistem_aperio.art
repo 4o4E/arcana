@@ -1,0 +1,17 @@
+@ reel Open treasure chest with levitating coins and sprung latch
+P d M 10 34 L 28 23 L 50 32 L 55 46 L 37 55 L 14 49 Z
+P b M 12 37 L 27 31 L 50 35 L 52 46 L 37 53 L 14 47 Z
+P g M 12 36 L 27 31 L 49 35 L 38 41 L 15 40 Z
+P k M 14 35 L 28 26 L 46 33 L 38 39 L 17 38 Z
+P b M 12 34 Q 11 24 19 20 L 31 15 L 44 19 L 48 29 L 46 33 L 28 26 Z
+P g M 13 32 Q 16 24 21 23 L 31 19 L 42 22 L 44 28 L 28 24 Z
+P n M 15 39 L 18 39 L 20 48 L 17 48 Z
+P g M 37 40 L 40 39 L 41 51 L 37 53 Z
+P g M 25 42 L 32 43 L 34 47 L 30 49 L 25 47 Z
+E h 35 32 5 3
+E g 49 19 3.9 3.5
+E n 41 11 3 2.6
+L c 1 M 18 28 L 28 22 L 38 22
+L h 1 M 42 44 L 48 41
+S w 30 30 4.5 5
+S h 24 13 2.5 4

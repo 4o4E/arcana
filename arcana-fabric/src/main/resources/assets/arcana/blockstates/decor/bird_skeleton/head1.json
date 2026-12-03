@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/bird_skeleton/head1",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/bird_skeleton/head1"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/bird_skeleton/head1",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/bird_skeleton/head1",
+      "y": 270
+    }
+  }
+}

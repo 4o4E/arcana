@@ -1,0 +1,141 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "arcana:item/vfx/pulse",
+      "tints": [
+        {
+          "type": "minecraft:custom_model_data",
+          "index": 0,
+          "default": [
+            0.28,
+            0.66,
+            1.0
+          ]
+        },
+        {
+          "type": "minecraft:custom_model_data",
+          "index": 1,
+          "default": [
+            0.92,
+            0.97,
+            1.0
+          ]
+        }
+      ]
+    },
+    "entries": [
+      {
+        "threshold": 4100,
+        "model": {
+          "type": "minecraft:model",
+          "model": "arcana:item/vfx/pulse",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": [
+                0.28,
+                0.66,
+                1.0
+              ]
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 1,
+              "default": [
+                0.92,
+                0.97,
+                1.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 4101,
+        "model": {
+          "type": "minecraft:model",
+          "model": "arcana:item/vfx/strand",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": [
+                0.28,
+                0.66,
+                1.0
+              ]
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 1,
+              "default": [
+                0.92,
+                0.97,
+                1.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 4102,
+        "model": {
+          "type": "minecraft:model",
+          "model": "arcana:item/vfx/arc",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": [
+                0.28,
+                0.66,
+                1.0
+              ]
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 1,
+              "default": [
+                0.92,
+                0.97,
+                1.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 4103,
+        "model": {
+          "type": "minecraft:model",
+          "model": "arcana:item/vfx/branch",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": [
+                0.28,
+                0.66,
+                1.0
+              ]
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 1,
+              "default": [
+                0.92,
+                0.97,
+                1.0
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

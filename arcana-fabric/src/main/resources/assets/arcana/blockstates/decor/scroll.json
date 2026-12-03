@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/scroll",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/scroll"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/scroll",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/scroll",
+      "y": 270
+    }
+  }
+}

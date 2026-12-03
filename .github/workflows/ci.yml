@@ -12,40 +12,38 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - id: pack
-        name: Read Java version
-        run: echo "java=$(jq -er .java modpack/native/pack.json)" >> "$GITHUB_OUTPUT"
+      - id: version
+        name: Read Fabric Mod version
+        run: echo "arcana=$(sed -n 's/^version=//p' arcana-fabric/gradle.properties)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: ${{ steps.pack.outputs.java }}
+          java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - name: Build Arcana and check duel rules
-        run: bash arcana-mod/gradlew -p arcana-mod --no-daemon check jar
-      - name: Package matching client and server
-        run: python arcana-mod/package.py
+      - name: Build Fabric Mod and run regressions
+        run: bash arcana-fabric/gradlew -p arcana-fabric --no-daemon build -PskipClientInstall
+      - name: Verify install helper and release resources
+        run: |
+          python -m unittest discover -s tools/tests
+          python arcana-fabric/tools/verify_jar.py "arcana-fabric/build/libs/arcana-${ARCANA_VERSION}.jar" \
+            --migration-map arcana-fabric/src/main/resources/arcana/hub-decoration-map.json \
+            --physical-map arcana-fabric/src/main/resources/arcana/hub-physical-map.json \
+            --restored-map arcana-fabric/src/main/resources/arcana/hub-restored-map.json
+        env:
+          ARCANA_VERSION: ${{ steps.version.outputs.arcana }}
       - name: Build the scene catalog
         run: python storybook/site.py --output storybook/build/catalog
       - uses: actions/upload-artifact@v4
         with:
-          name: arcana-distributions
-          path: |
-            arcana-mod/build/libs/arcana-*.jar
-            modpack/dist/Arcana-Native-*.mrpack
-            modpack/dist/Arcana-Native-*-server.zip
-          if-no-files-found: error
-          retention-days: 14
-      - uses: actions/upload-artifact@v4
-        with:
-          name: storybook-catalog
-          path: storybook/build/catalog
+          name: arcana-fabric
+          path: arcana-fabric/build/libs/arcana-${{ steps.version.outputs.arcana }}.jar
           if-no-files-found: error
           retention-days: 14

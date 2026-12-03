@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "arcana",
+  "version": "${version}",
+  "name": "Arcana",
+  "description": "Magic wands, spell casting, duels and world decorations",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.mcharry.arcana.Arcana"],
+    "client": ["dev.mcharry.arcana.client.ArcanaClient"]
+  },
+  "mixins": [
+    "arcana.effects.mixins.json",
+    "arcana.visual.mixins.json",
+    {"config": "arcana.client.mixins.json", "environment": "client"}
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.167.0"
+  }
+}

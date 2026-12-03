@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/signs/general_store",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/signs/general_store"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/signs/general_store",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/signs/general_store",
+      "y": 270
+    }
+  }
+}

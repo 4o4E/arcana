@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.preview.director.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "PreviewArcanaStateMixin",
+    "PreviewBasicCancelTapMixin",
+    "PreviewMotionTapMixin",
+    "PreviewFinisherTapMixin",
+    "PreviewFinisherDecisionTapMixin",
+    "PreviewBookEquipTapMixin",
+    "PreviewIllustrationTapMixin",
+    "PreviewClashTapMixin",
+    "PreviewCameraMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "KeyboardHandlerMixin",
+    "MouseHandlerMixin",
+    "AvatarRenderStateMixin",
+    "AvatarRendererMixin",
+    "HumanoidModelMixin",
+    "FirstPersonWandMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

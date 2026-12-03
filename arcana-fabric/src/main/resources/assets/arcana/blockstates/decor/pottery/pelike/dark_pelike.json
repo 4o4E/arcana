@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/pottery/pelike/dark_pelike",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/pottery/pelike/dark_pelike"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/pottery/pelike/dark_pelike",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/pottery/pelike/dark_pelike",
+      "y": 270
+    }
+  }
+}

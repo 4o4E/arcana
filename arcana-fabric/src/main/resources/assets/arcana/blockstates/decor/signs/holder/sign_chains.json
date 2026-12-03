@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/signs/holder/sign_chains",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/signs/holder/sign_chains"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/signs/holder/sign_chains",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/signs/holder/sign_chains",
+      "y": 270
+    }
+  }
+}

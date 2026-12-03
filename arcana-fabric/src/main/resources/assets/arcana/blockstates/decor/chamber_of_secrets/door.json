@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/chamber_of_secrets/door",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/chamber_of_secrets/door"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/chamber_of_secrets/door",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/chamber_of_secrets/door",
+      "y": 270
+    }
+  }
+}

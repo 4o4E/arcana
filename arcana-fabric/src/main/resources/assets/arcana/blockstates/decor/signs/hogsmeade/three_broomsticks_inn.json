@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/signs/hogsmeade/three_broomsticks_inn",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/signs/hogsmeade/three_broomsticks_inn"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/signs/hogsmeade/three_broomsticks_inn",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/signs/hogsmeade/three_broomsticks_inn",
+      "y": 270
+    }
+  }
+}

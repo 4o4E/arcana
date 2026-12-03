@@ -1,0 +1,127 @@
+"""Check the Arcana release archive and the models used by its registries."""
+import argparse
+import json
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZipFile
+
+
+def verify_hub(jar, names, applied_map):
+    installed = json.loads(jar.read('arcana/hub-decoration-map.json'))
+    for entry in ('decor/HubDecorations', 'client/decor/HubDecorClient', 'entity/DecorationInteraction'):
+        assert f'dev/mcharry/arcana/{entry}.class' in names, entry
+    for source, row in applied_map['items'].items():
+        current = installed['items'][source]
+        assert (current['id'], current['model']) == (row['id'], row['model']), source
+        for identifier in (current['id'], current['model']):
+            namespace, path = identifier.split(':', 1)
+            assert f'assets/{namespace}/items/{path}.json' in names, identifier
+    blocks = set()
+    for source, row in applied_map['blocks'].items():
+        current = installed['blocks'][source]
+        assert current['name'] == row['name'] and current.get('properties', {}) == row.get('properties', {}), source
+        blocks.add(current['name'])
+    for identifier in blocks:
+        namespace, path = identifier.split(':', 1)
+        assert f'assets/{namespace}/blockstates/{path}.json' in names, identifier
+    print(f'ARCANA_HUB_JAR_OK: {len(applied_map["items"])} item mappings and {len(blocks)} distinct proxy blocks agree with the applied mapping')
+
+
+def verify_physical(jar, names, expected_map):
+    actual = json.loads(jar.read('arcana/hub-physical-map.json'))
+    assert actual == expected_map, 'physical block mapping differs from the verified plan'
+    assert 'dev/mcharry/arcana/decor/physical/HubPhysicalDecorations.class' in names
+    blocks = set(row['name'] for row in actual['blocks'].values())
+    for block in blocks:
+        assert block.startswith('arcana:'), block
+        path = block.split(':', 1)[1]
+        assert f'assets/arcana/blockstates/{path}.json' in names, block
+        assert f'assets/arcana/items/{path}.json' in names, block
+        if path.startswith('hub_block/'):
+            assert f'data/arcana/loot_table/blocks/{path}.json' in names, block
+    print(f'ARCANA_PHYSICAL_JAR_OK: {len(actual["blocks"])} old states, {len(blocks)} placeable block IDs')
+
+
+def verify_restored(jar, names, restored_map):
+    packaged = json.loads(jar.read('arcana/hub-restored-map.json'))
+    assert packaged == restored_map, 'restored block mapping differs from the verified plan'
+    assert 'dev/mcharry/arcana/decor/restored/HubRestoredBlocks.class' in names
+    sources = restored_map['sources']
+    assert len(sources) == 20 and sum(name.endswith('_trapdoor') for name in sources) == 7, sources.keys()
+    for source, block in sources.items():
+        assert source.startswith('minecraft:') and block == 'arcana:hub_restored/' + source.split(':', 1)[1], block
+        resource = block.split(':', 1)[1]
+        assert f'assets/arcana/blockstates/{resource}.json' in names, block
+        assert f'assets/arcana/items/{resource}.json' in names, block
+        assert f'data/arcana/loot_table/blocks/{resource}.json' in names, block
+    print(f'ARCANA_RESTORED_JAR_OK: {len(sources)} native blocks, including seven stateful trapdoors')
+
+
+def verify(path, migration_map=None, physical_map=None, restored_map=None):
+    verified_restored = json.loads(restored_map.read_text(encoding='utf-8')) if restored_map else None
+    restored_ids = set(verified_restored['sources'].values()) if verified_restored else set()
+    with ZipFile(path) as jar:
+        members = jar.namelist()
+        names = set(members)
+        assert len(members) == len(names), 'duplicate archive entries'
+        assert jar.testzip() is None, 'archive CRC mismatch'
+        assert not any(name.startswith('assets/minecraft/') for name in names), 'vanilla asset override'
+        for name in names:
+            if name.startswith('data/minecraft/') and not name.endswith('/'):
+                block_tag = name.startswith('data/minecraft/tags/block/')
+                item_tag = bool(restored_ids) and name.startswith('data/minecraft/tags/item/')
+                assert (block_tag or item_tag) and name.endswith('.json'), name
+                tag = json.loads(jar.read(name))
+                assert tag.get('replace') is False and isinstance(tag['values'], list), name
+                assert all(isinstance(v, str) and (v in restored_ids or block_tag and v.startswith('arcana:hub_block/'))
+                           for v in tag['values']), name
+        metadata = json.loads(jar.read('fabric.mod.json'))
+        assert metadata['id'] == 'arcana' and metadata['depends']['minecraft'] == '26.3'
+        for entrypoints in metadata['entrypoints'].values():
+            for entrypoint in entrypoints:
+                assert entrypoint.replace('.', '/') + '.class' in names, entrypoint
+        for entry in metadata['mixins']:
+            name = entry if isinstance(entry, str) else entry['config']
+            mixin = json.loads(jar.read(name))
+            for side in ('mixins', 'client', 'server'):
+                for target in mixin.get(side, []):
+                    assert (mixin['package'] + '.' + target).replace('.', '/') + '.class' in names, target
+        spells = json.loads(jar.read('arcana/spells.json'))
+        assert len(spells['spells']) == 44 and 'basic' not in spells['spells'] and 'basic' in spells
+        for spell in spells['spells']:
+            assert f'assets/arcana/items/scroll_{spell}.json' in names, spell
+
+        def catalog(which):
+            rows = jar.read(f'data/arcana/native_catalog/{which}.tsv').decode().splitlines()
+            return [row.split('\t') for row in rows if row and not row.startswith('#')]
+
+        gear, decorations = catalog('items'), catalog('decorations')
+        for entry in ('wand', 'training_dummy_spawn_egg', 'spell_beam'):
+            assert f'assets/arcana/items/{entry}.json' in names, entry
+        for row in gear:
+            assert f'assets/arcana/items/{row[1]}.json' in names, row[1]
+        for row in decorations:
+            decor = row[0]
+            for entry in ('items', 'blockstates'):
+                assert f'assets/arcana/{entry}/{decor}.json' in names, (entry, decor)
+            assert f'data/arcana/loot_table/blocks/{decor}.json' in names, decor
+        audio = sum(name.endswith('.ogg') for name in names if name.startswith('assets/arcana/sounds/'))
+        assert audio >= 9, audio
+        if migration_map:
+            verify_hub(jar, names, json.loads(migration_map.read_text(encoding='utf-8')))
+        if physical_map:
+            verify_physical(jar, names, json.loads(physical_map.read_text(encoding='utf-8')))
+        if verified_restored:
+            verify_restored(jar, names, verified_restored)
+        print(f'ARCANA_JAR_OK: 44 spells, {len(gear)} catalog rows, {len(decorations)} decoration blocks, {audio} sound files')
+        print('SHA-256:', sha256(path.read_bytes()).hexdigest())
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('jar', type=Path)
+    p.add_argument('--migration-map', type=Path, help='Registry/model mapping used to write a converted Paper copy')
+    p.add_argument('--physical-map', type=Path, help='Mapping used for the native terrain block conversion')
+    p.add_argument('--restored-map', type=Path, help='Mapping for stateful restored Hub blocks')
+    args = p.parse_args()
+    verify(args.jar, args.migration_map, args.physical_map, args.restored_map)

@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"elements":[{"faces":{"north":{"texture":"#surface"},"south":{"texture":"#surface"}},"from":[2,2,8],"to":[14,14,8.125]}],"textures":{"particle":"#surface","surface":"arcana:block/legacy/b8ed8930a8c1a7ceef8707ab"}}

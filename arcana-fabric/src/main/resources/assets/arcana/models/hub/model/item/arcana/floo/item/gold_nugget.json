@@ -1,0 +1,1 @@
+{"display":{"thirdperson_lefthand":{"rotation":[0,0,0],"scale":[0.285,0.285,1],"translation":[0,-8,1.85]},"thirdperson_righthand":{"rotation":[0,0,0],"scale":[0.285,0.285,1],"translation":[-12,-8,5]}},"parent":"arcana:hub/model/item/minecraft/item/generated","textures":{"layer0":"arcana:item/hub/b8ed8930a8c1a7ceef8707ab"}}

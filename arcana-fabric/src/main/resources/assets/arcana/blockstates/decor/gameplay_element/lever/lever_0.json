@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/gameplay_element/lever/lever_0",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/gameplay_element/lever/lever_0"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/gameplay_element/lever/lever_0",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/gameplay_element/lever/lever_0",
+      "y": 270
+    }
+  }
+}

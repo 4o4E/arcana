@@ -1,9 +1,0 @@
-{
-  "name": "Arcana Native",
-  "version": "0.1.0",
-  "minecraft": "1.21.1",
-  "neoforge": "21.1.268",
-  "java": 21,
-  "installerSha1": "616fbe33217edd12e7a74b0264176efa831a1cdd",
-  "files": []
-}

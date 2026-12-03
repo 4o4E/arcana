@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/cabinet/boggart_cabinet",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/cabinet/boggart_cabinet"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/cabinet/boggart_cabinet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/cabinet/boggart_cabinet",
+      "y": 270
+    }
+  }
+}

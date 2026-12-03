@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "arcana:legacy/house/slytherin"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "arcana:legacy/house/slytherin"
+      }
+    ]
+  }
+}

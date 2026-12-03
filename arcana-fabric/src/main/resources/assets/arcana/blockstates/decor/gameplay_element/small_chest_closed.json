@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/gameplay_element/small_chest_closed",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/gameplay_element/small_chest_closed"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/gameplay_element/small_chest_closed",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/gameplay_element/small_chest_closed",
+      "y": 270
+    }
+  }
+}

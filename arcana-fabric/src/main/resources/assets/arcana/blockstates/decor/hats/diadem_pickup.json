@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/hats/diadem_pickup",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/hats/diadem_pickup"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/hats/diadem_pickup",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/hats/diadem_pickup",
+      "y": 270
+    }
+  }
+}

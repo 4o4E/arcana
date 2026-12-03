@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/ford_anglia/ford_anglia_front",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/ford_anglia/ford_anglia_front"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/ford_anglia/ford_anglia_front",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/ford_anglia/ford_anglia_front",
+      "y": 270
+    }
+  }
+}

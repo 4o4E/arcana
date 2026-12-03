@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/arcana/floo/item/turtle_spawn_egg",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/arcana/floo/item/turtle_spawn_egg"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/arcana/floo/item/turtle_spawn_egg",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/arcana/floo/item/turtle_spawn_egg",
+      "y": 270
+    }
+  }
+}

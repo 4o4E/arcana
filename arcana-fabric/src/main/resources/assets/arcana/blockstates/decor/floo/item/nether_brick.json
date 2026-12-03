@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/arcana/floo/item/nether_brick",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/arcana/floo/item/nether_brick"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/arcana/floo/item/nether_brick",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/arcana/floo/item/nether_brick",
+      "y": 270
+    }
+  }
+}

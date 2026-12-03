@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/paintings/button_paintings/painting_66",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/paintings/button_paintings/painting_66"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/paintings/button_paintings/painting_66",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/paintings/button_paintings/painting_66",
+      "y": 270
+    }
+  }
+}

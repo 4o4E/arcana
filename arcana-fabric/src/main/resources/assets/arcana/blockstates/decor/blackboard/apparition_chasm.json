@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/blackboard/apparition_chasm",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/blackboard/apparition_chasm"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/blackboard/apparition_chasm",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/blackboard/apparition_chasm",
+      "y": 270
+    }
+  }
+}

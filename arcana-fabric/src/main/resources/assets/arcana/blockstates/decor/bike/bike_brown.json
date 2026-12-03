@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/bike/bike_brown",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/bike/bike_brown"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/bike/bike_brown",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/bike/bike_brown",
+      "y": 270
+    }
+  }
+}

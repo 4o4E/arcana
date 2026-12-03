@@ -1,75 +1,92 @@
-"""Publish scene contracts and render an optional approved pair of recording bundles."""
+"""Render the scene catalog from approved, stable media URLs."""
 
 import argparse
 from html import escape
 import json
 from pathlib import Path
 import re
-import shutil
-import subprocess
+from urllib.parse import urlsplit
 
-SCENES = Path(__file__).with_name('scenes.json')
+ROOT = Path(__file__).resolve().parent
 VIEWS = (('first-person', '第一人称'), ('third-person', '第三人称'))
-MAX_CLIP = 24 * 1024 * 1024
+KEEP_RECENT = 3
 
 
-def manifest(root, sha):
-    if root is None:
-        return None
-    entries = json.loads((root / 'run.json').read_bytes())
-    if entries['commit'] != sha or not re.fullmatch('[0-9a-f]{40}', sha):
-        raise ValueError(f'Recording commit does not match its Actions run: {root}')
-    return entries['scenes']
+def retained_versions(versions):
+    by_version = {}
+    for release in versions:
+        version = release['version']
+        if not re.fullmatch(r'(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}', version) or version in by_version:
+            raise ValueError(f'Invalid or duplicate version: {version}')
+        by_version[version] = release
+        if not re.fullmatch('[0-9a-f]{40}', release['commit']) or type(release['milestone']) is not bool:
+            raise ValueError(f'Missing commit or milestone flag for {version}')
+    ordinary = 0
+    for version in sorted(by_version, key=lambda v: tuple(map(int, v.split('.'))), reverse=True):
+        release = by_version[version]
+        if release['milestone']:
+            yield release
+        elif ordinary < KEEP_RECENT:
+            ordinary += 1
+            yield release
 
 
-def render(scene, role, bundle, out):
-    label, root, sha, entries = bundle
-    name = scene['id']
-    result = entries.get(name) if entries else None
-    if result is None:
-        return f'<section><h3>{label}</h3><p>未发布录像</p></section>'
-    if result['revision'] != scene['revision']:
-        raise ValueError(f'{role}/{name}: scene revision does not match')
-    if result['passed'] is not True or result['thirdPerson'] not in {'replay', 'observer'}:
-        raise ValueError(f'{role}/{name}: expected an accepted run and the actual third-person capture method')
-    if not result['result'].strip():
-        raise ValueError(f'{role}/{name}: missing observed result')
-    dest = out / role / name
-    dest.mkdir(parents=True)
-    pieces = [f'<section><h3>{label}</h3><p><code>{sha[:12]}</code> · {escape(result["result"])}</p>']
-    for view, title in VIEWS:
-        raw = root / name / f'{view}.mp4'
-        if not raw.is_file() or raw.is_symlink() or not 0 < raw.stat().st_size <= MAX_CLIP:
-            raise ValueError(f'{role}/{name}: missing or oversized {view}.mp4 (max 24 MiB)')
-        mp4 = dest / raw.name
-        gif = mp4.with_suffix('.gif')
-        shutil.copyfile(raw, mp4)
-        subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-t', '6', '-i', str(mp4), '-vf',
-                        'fps=12,scale=480:-2:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse',
-                        '-loop', '0', str(gif)], check=True)
-        title += {'observer': ' · 旁观实录', 'replay': ' · Replay 导出'}[result['thirdPerson']] if view == 'third-person' else ''
-        url = mp4.relative_to(out).as_posix()
-        pieces.append(f'<figure><figcaption>{title}</figcaption><img src="{gif.relative_to(out).as_posix()}" alt="{title}动图" loading="lazy"><details><summary>完整视频</summary><video controls preload="none" src="{url}"></video></details></figure>')
-    return ''.join(pieces) + '</section>'
+def media_url(value):
+    url = urlsplit(value)
+    host = url.hostname or ''
+    if (url.scheme != 'https' or not host or url.username or url.query or url.fragment
+            or host in {'api.github.com', 'actions.githubusercontent.com'}
+            or host.endswith('.actions.githubusercontent.com')
+            or host in {'github.com', 'www.github.com'} and any(part in url.path for part in ('/actions/', '/suites/'))):
+        raise ValueError('Use a stable public HTTPS media URL, not a signed or Actions URL')
+    return escape(value, quote=True)
 
 
-def build(out, baseline, baseline_sha, candidate, candidate_sha):
-    scenes = json.loads(SCENES.read_bytes())
+def render_scene(scene, takes):
+    if not takes:
+        return '<p>未发布录像</p>'
+    controls = ['<div><strong>对比版本：</strong>']
+    cards = ['<div class="pair">']
+    for index, (release, take) in enumerate(takes):
+        version = release['version']
+        label = version + (' · 里程碑' if release['milestone'] else '')
+        checked = ' checked' if index < 2 else ''
+        hidden = '' if checked else ' hidden'
+        controls.append(f'<label><input type="checkbox" value="{version}"{checked}>{label}</label>')
+        cards.append(f'<section data-version="{version}"{hidden}><h3>{label}</h3>')
+        comparable = take['revision'] == scene['revision']
+        revision = take['revision']
+        if type(revision) is not int or revision < 1 or take['thirdPerson'] not in {'observer', 'replay'}:
+            raise ValueError(f'{version}/{scene["id"]}: invalid revision or third-person method')
+        hint = '' if comparable else ' · 与当前场景版本不同'
+        cards.append(f'<p><code>{release["commit"][:12]}</code> · 场景 r{revision}{hint}</p><p>{escape(take["result"])}</p>')
+        for view, title in VIEWS:
+            media = take[view]
+            if view == 'third-person':
+                title += ' · ' + {'observer': '旁观实录', 'replay': 'Replay 导出'}[take['thirdPerson']]
+            preview, video = media_url(media['preview']), media_url(media['mp4'])
+            cards.append(f'<figure data-view="{view}"><figcaption>{title}</figcaption><img src="{preview}" alt="{title}动图" loading="lazy"><details><summary>完整视频</summary><video controls preload="none" src="{video}"></video></details></figure>')
+        cards.append('</section>')
+    return ''.join(controls) + '</div>' + ''.join(cards) + '</div>'
+
+
+def build(out, catalog):
+    scenes = json.loads((ROOT / 'scenes.json').read_bytes())
     ids = {s['id'] for s in scenes}
-    if len(ids) != len(scenes) or not all(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*', s) for s in ids):
+    if len(ids) != len(scenes) or not all(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*', scene) for scene in ids):
         raise ValueError('Invalid or duplicate scene ID')
-    bundles = {
-        'baseline': ('已批准基线', baseline, baseline_sha, manifest(baseline, baseline_sha)),
-        'candidate': ('本次对照', candidate, candidate_sha, manifest(candidate, candidate_sha)),
-    }
-    for _, _, _, entries in bundles.values():
-        if entries is not None and (not entries or not entries.keys() <= ids):
-            raise ValueError('Recording bundle has no scenes or an unknown scene ID')
+    takes = {scene: [] for scene in ids}
+    for release in retained_versions(json.loads(catalog.read_bytes())):
+        recordings = release['scenes']
+        if not recordings or not recordings.keys() <= ids:
+            raise ValueError(f'{release["version"]}: empty recording set or unknown scene ID')
+        for scene, take in recordings.items():
+            takes[scene].append((release, take))
     out.mkdir(parents=True, exist_ok=True)
     pages = [
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-        '<title>Arcana 场景故事书</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:72rem;margin:auto;padding:1rem;background:#121319;color:#eee}a{color:#b7cfff}article{padding:1rem;margin:1rem 0;background:#20222c;border-radius:.65rem}h2,h3{margin:.25rem 0}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}figure{margin:0 0 1rem}img,video{max-width:100%;display:block}summary{cursor:pointer}</style>',
-        '<main><h1>Arcana 场景故事书</h1><p>每张卡的动作与预期来自玩法契约。未发布录像不代表已通过实机验收。</p><nav><ul>',
+        '<title>Arcana 场景故事书</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:72rem;margin:auto;padding:1rem;background:#121319;color:#eee}a{color:#b7cfff}article{padding:1rem;margin:1rem 0;background:#20222c;border-radius:.65rem}h2,h3{margin:.25rem 0}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}figure{margin:0 0 1rem}label{margin-right:1rem}img,video{max-width:100%;display:block}summary{cursor:pointer}main[data-perspective="first-person"] figure[data-view="third-person"],main[data-perspective="third-person"] figure[data-view="first-person"]{display:none}</style>',
+        '<main data-perspective="first-person"><h1>Arcana 场景故事书</h1><p>每张卡可对比任意已保留版本。未发布录像不代表通过实机验收。</p><label>查看视角 <select id="perspective"><option value="first-person">第一人称</option><option value="third-person">第三人称</option></select></label><nav><ul>',
     ]
     pages.extend(f'<li><a href="#{s["id"]}">{escape(s["title"])}</a></li>' for s in scenes)
     pages.append('</ul></nav>')
@@ -77,17 +94,24 @@ def build(out, baseline, baseline_sha, candidate, candidate_sha):
         pages.append(f'<article id="{scene["id"]}"><h2>{escape(scene["title"])}</h2>')
         for key, title in (('setup', '准备'), ('actions', '玩家动作'), ('expected', '预期')):
             pages.append(f'<p><strong>{title}：</strong>{escape(scene[key])}</p>')
-        pages.append('<div class="pair">')
-        pages.extend(render(scene, role, data, out) for role, data in bundles.items())
-        pages.append('</div></article>')
-    pages.append('</main></html>')
+        pages.append(render_scene(scene, takes[scene['id']]))
+        pages.append('</article>')
+    pages.append('''</main><script>
+document.querySelector('#perspective').addEventListener('change', (event) => {
+  document.querySelector('main').dataset.perspective = event.target.value;
+});
+for (const article of document.querySelectorAll('article')) {
+  const cards = new Map(Array.from(article.querySelectorAll('[data-version]'), card => [card.dataset.version, card]));
+  for (const checkbox of article.querySelectorAll('input[type=checkbox]')) {
+    checkbox.addEventListener('change', () => { cards.get(checkbox.value).hidden = !checkbox.checked; });
+  }
+}
+</script></html>''')
     (out / 'index.html').write_text('\n'.join(pages), encoding='utf-8')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', dest='out', required=True, type=Path, help='use a fresh directory for each export')
-    for role in ('baseline', 'candidate'):
-        parser.add_argument(f'--{role}', type=Path)
-        parser.add_argument(f'--{role}-sha', default='')
+    parser.add_argument('--catalog', type=Path, default=ROOT / 'catalog.json')
     build(**vars(parser.parse_args()))

@@ -1,0 +1,138 @@
+# type	id	detail	optional slot
+wand	wand_harry_holly	harry_holly
+wand	wand_harry_blackthorn	harry_blackthorn
+wand	wand_draco	draco
+wand	wand_elder	elder
+wand	wand_voldemort	voldemort
+wand	wand_hermione	hermione
+wand	wand_bellatrix	bellatrix
+wand	wand_ron_ash	ron_ash
+wand	wand_ron_willow	ron_willow
+wand	wand_mcgonagall	mcgonagall
+wand	wand_snape	snape
+wand	wand_hagrid	hagrid
+wand	wand_trelawney	trelawney
+wand	wand_umbridge	umbridge
+wand	wand_quirrell	quirrell
+wand	wand_lockhart	lockhart
+wand	wand_slughorn	slughorn
+wand	wand_sirius	sirius
+wand	wand_lupin	lupin
+wand	wand_james	james
+wand	wand_lily	lily
+wand	wand_pettigrew	pettigrew
+wand	wand_lucius	lucius
+wand	wand_cedric	cedric
+wand	wand_fleur	fleur
+wand	wand_krum	krum
+wand	wand_neville	neville
+wand	wand_ginny	ginny
+wand	wand_cho	cho
+wand	wand_newt	newt
+scroll	scroll_avada_kedavra	avada_kedavra
+scroll	scroll_crucio	crucio
+scroll	scroll_imperio	imperio
+scroll	scroll_stupefy	stupefy
+scroll	scroll_petrificus_totalus	petrificus_totalus
+scroll	scroll_reducto	reducto
+scroll	scroll_diffindo	diffindo
+scroll	scroll_confringo	confringo
+scroll	scroll_levicorpus	levicorpus
+scroll	scroll_liberacorpus	liberacorpus
+scroll	scroll_sectumsempra	sectumsempra
+scroll	scroll_rictusempra	rictusempra
+scroll	scroll_expelliarmus	expelliarmus
+scroll	scroll_protego	protego
+scroll	scroll_expecto_patronum	expecto_patronum
+scroll	scroll_impedimenta	impedimenta
+scroll	scroll_fidelius_charm	fidelius_charm
+scroll	scroll_protego_totalum	protego_totalum
+scroll	scroll_alohomora	alohomora
+scroll	scroll_lumos	lumos
+scroll	scroll_nox	nox
+scroll	scroll_accio	accio
+scroll	scroll_wingardium_leviosa	wingardium_leviosa
+scroll	scroll_reparo	reparo
+scroll	scroll_scourgify	scourgify
+scroll	scroll_aguamenti	aguamenti
+scroll	scroll_incendio	incendio
+scroll	scroll_legilimens	legilimens
+scroll	scroll_occlumency	occlumency
+scroll	scroll_obliviate	obliviate
+scroll	scroll_homenum_revelio	homenum_revelio
+scroll	scroll_specialis_revelio	specialis_revelio
+scroll	scroll_engorgio	engorgio
+scroll	scroll_reducio	reducio
+scroll	scroll_diminuendo	diminuendo
+scroll	scroll_avifors	avifors
+scroll	scroll_draconifors	draconifors
+scroll	scroll_ducklifors	ducklifors
+scroll	scroll_animagus	animagus
+scroll	scroll_arania_exumai	arania_exumai
+scroll	scroll_cistem_aperio	cistem_aperio
+scroll	scroll_periculum	periculum
+scroll	scroll_flipendo	flipendo
+scroll	scroll_accio_broom	accio_broom
+uniform	gryffindor_hat	gryffindor	hat
+uniform	gryffindor_robe	gryffindor	robe
+uniform	gryffindor_trousers	gryffindor	trousers
+uniform	gryffindor_boots	gryffindor	boots
+uniform	slytherin_hat	slytherin	hat
+uniform	slytherin_robe	slytherin	robe
+uniform	slytherin_trousers	slytherin	trousers
+uniform	slytherin_boots	slytherin	boots
+uniform	ravenclaw_hat	ravenclaw	hat
+uniform	ravenclaw_robe	ravenclaw	robe
+uniform	ravenclaw_trousers	ravenclaw	trousers
+uniform	ravenclaw_boots	ravenclaw	boots
+uniform	hufflepuff_hat	hufflepuff	hat
+uniform	hufflepuff_robe	hufflepuff	robe
+uniform	hufflepuff_trousers	hufflepuff	trousers
+uniform	hufflepuff_boots	hufflepuff	boots
+broom	nimbus_1000	0.93
+broom	nimbus_1500	1.01
+broom	nimbus_1700	1.1
+broom	nimbus_2000	1.25
+broom	nimbus_2001	1.36
+broom	firebolt	1.51
+broom	firebolt_supreme	1.62
+broom	comet_120	0.66
+broom	comet_140	0.73
+broom	comet_180	0.77
+broom	comet_220	0.81
+broom	comet_260	0.89
+broom	comet_290	1
+broom	cleansweep_1	0.68
+broom	cleansweep_2	0.71
+broom	cleansweep_3	0.76
+broom	cleansweep_4	0.8
+broom	cleansweep_5	0.85
+broom	cleansweep_6	0.92
+broom	cleansweep_7	1.19
+broom	cleansweep_11	1.28
+broom	oakshaft_79	0.75
+broom	moontrimmer	0.92
+broom	silver_arrow	1.03
+broom	shooting_star	0.62
+broom	bluebottle	0.78
+broom	tinderblast	0.84
+broom	swiftstick	0.94
+broom	twigger_90	1.08
+broom	australian_flyabout_50	0.87
+broom	siberian_arrow	1.03
+broom	transylvanian_barb	1
+broom	air_wave_gold	1.3
+broom	turbo_xxx	1.2
+broom	thunderbolt_vii	1.4
+broom	starsweeper_xxi	1.32
+gear	quaffle	
+gear	bludger	
+gear	golden_snitch	
+library	library_divider	
+library	library_empty_preset	
+library	library_next_preset	
+library	library_previous_library	
+library	library_next_library	
+library	library_library_index	
+library	library_spell_fallback	
+library	library_empty_cast	

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/arcana/floo/item/sugar_cane",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/arcana/floo/item/sugar_cane"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/arcana/floo/item/sugar_cane",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/arcana/floo/item/sugar_cane",
+      "y": 270
+    }
+  }
+}

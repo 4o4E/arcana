@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/gold_weight/gold_weight_4",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/gold_weight/gold_weight_4"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/gold_weight/gold_weight_4",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/gold_weight/gold_weight_4",
+      "y": 270
+    }
+  }
+}

@@ -1,29 +1,21 @@
 # Arcana 场景故事书
 
-场景以 [`scenes.json`](scenes.json) 为准。每张卡有固定 ID 和版本、起始状态、真实玩家动作与预期结算；更改起始条件、关键动作或机位时增加场景版本。没有实机录像的卡会明确显示「未发布录像」。
+场景以 [`scenes.json`](scenes.json) 为准。每张卡记录起始状态、真实输入与预期结算。更改起始条件、关键动作或机位时增加场景版本；旧录制可回看，页面标注它与当前场景版本是否一致。
 
 ```sh
 python storybook/site.py --output storybook/build/catalog
 ```
 
-打开输出的 `index.html` 即可浏览目录。处理录像的机器另需 FFmpeg。
+打开输出的 `index.html` 即可浏览目录。使用 [Publish scene catalog](../.github/workflows/storybook.yml) 发布；Pages 发布包只含 HTML，不含录像。
 
-## 录制入口与产物契约
+## 录像与保留
 
-GitHub 的普通 CI 构建客户端／专服并运行对波规则检查。自动**实机录制**需另配可启动 Minecraft 图形客户端的隔离运行机，工具不随正式发行。推荐先验证 `duel-release`：Blockpilot 在玩家端直接录制带 HUD 的第一人称 MP4；同局第三人称从旁观客户端直录或经 NeoReplayMod 导出。Replay 必须实测能保存 Arcana 的光束和追击，不能把纯人物回放标成已通过。未部署自动游戏录制步骤。
+- 正式项目为 Minecraft 26.3 / Fabric。自动实机录制仍需单独的图形运行机；第一人称应保留实际 HUD。第三人称用同局旁观实录，或实测能还原 Arcana 光束和 QTE 结算后使用 Replay。仓库已有 Fabric 本机维护用录制脚本，不等同于已部署双视角 CI。
+- 录像不保存在 Git 或普通 Actions Artifact，也不从 Actions 下载地址播放。待录制和长期媒体托管就绪后，只把批准公开的稳定 HTTPS 地址写入 [`catalog.json`](catalog.json)。当前没有已批准媒体，不上传历史录像。
+- 用 `milestone: true` 标记要长期保留的大版本，其余只展示最新 3 个，按发行版本号排序。每个被保留的版本都可以在场景卡里勾选，同屏切换第一人称和第三人称。超出范围的版本不进入页面；目前没有接外部存储，也不自动删除任何文件。
 
-录制任务把通过后的双视角 MP4 和结果上传为常规 Actions artifact `storybook-media`。只应使用无真实账号和生产存档的测试环境。上传目录如下：
+索引每条记录含 `version`、`commit`（完整 SHA）、`milestone` 和 `scenes`。`scenes` 以场景 ID 为键，记录 `revision`、`result`、`thirdPerson`（`observer` 或 `replay`），以及 `first-person`、`third-person` 两个对象各自的 `mp4` 和 `preview` 地址。短循环推荐 WebP；两个视角取同一局，剪到同一事件窗口。没录过的版本不拿其他版本代替。
 
-```text
-run.json
-duel-release/first-person.mp4
-duel-release/third-person.mp4
-```
+## 容量预算
 
-`run.json` 的 `commit` 是本次 Actions run 的完整提交号；`scenes` 以场景 ID 为键，每项包含 `revision`（场景版本）、`passed`（实测结论）、`result`（实际观察结果）及 `thirdPerson`（`observer` 或 `replay`）。两个 MP4 必须来自同一局，剪辑用同一事件窗口开始，单个文件最多 24 MiB。缺视角、未通过或版本不匹配时拒绝发布。`site.py` 从 MP4 的开头生成最多 6 秒的循环 GIF，并附完整 MP4；原始回放、日志和其他录像不跟着发布。
-
-## 发布到 GitHub Pages
-
-在 `main` 手动运行 [Publish scene catalog](../.github/workflows/storybook.yml)。不填 run ID 时发布纯目录；有录像时可分别填已批准基线和本次对照的 run ID。发布前先在 Actions 检查素材；选择意味着允许公开，没有自动批准。发布任务只接受本仓库 `main` 上成功的运行，核对录像提交号和场景版本。每次部署发布一份完整站点：要保留上一次的基线，重新选择该基线，不能只填新的对照。需要长期保留的基线应在 Actions 临时产物到期前另行存档。
-
-普通 Actions artifact 是有访问限制和到期时间的下载包，**不是网页的媒体地址**。Pages 工作流下载选定的录像，生成静态目录并打包为 Pages artifact，再部署；页面相对引用部署目录内的 GIF/MP4，不依赖 Actions 下载链接。Pages 面向公众，不发布未经审阅的 PR 或历史素材。
+按 4 张场景 × 双视角，每条保留 6 秒、960×540 / 24 fps H.264（2–4 Mbit/s 预算）加一份 480 px 的循环 WebP：**约 13–26 MB / 版本**。最近 3 个小版本约 **39–78 MB**，每增加一个大版本另加 **13–26 MB**。旧实拍样本转码测得单条 1.4–2.7 秒 MP4 为 141–186 KiB、WebP 为 37–125 KiB；这不是 Fabric 原片大小，预算留有余量。如果双视角对波从 6 秒片段改为 30 秒整局，每个版本再预留约 **12–24 MB**。原始 Replay 和无损帧不计入此预算。

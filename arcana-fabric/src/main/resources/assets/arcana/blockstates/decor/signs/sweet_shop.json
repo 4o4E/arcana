@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/minecraft/custom/signs/sweet_shop",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/minecraft/custom/signs/sweet_shop"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/minecraft/custom/signs/sweet_shop",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/minecraft/custom/signs/sweet_shop",
+      "y": 270
+    }
+  }
+}

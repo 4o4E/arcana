@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "arcana:legacy/placed/decor/floo/item/gold_nugget",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "arcana:legacy/placed/decor/floo/item/gold_nugget"
+    },
+    "facing=south": {
+      "model": "arcana:legacy/placed/decor/floo/item/gold_nugget",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arcana:legacy/placed/decor/floo/item/gold_nugget",
+      "y": 270
+    }
+  }
+}
