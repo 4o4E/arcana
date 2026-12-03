@@ -1,0 +1,88 @@
+name: Publish scene catalog
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline_run:
+        description: 'Approved baseline Actions run ID (optional)'
+        type: string
+      candidate_run:
+        description: 'Approved comparison Actions run ID (optional)'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check selected recording runs
+        id: recordings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE: ${{ inputs.baseline_run }}
+          CANDIDATE: ${{ inputs.candidate_run }}
+        shell: bash
+        run: |
+          for role in BASELINE CANDIDATE; do
+            id=${!role}
+            [[ -n "$id" ]] || continue
+            [[ "$id" =~ ^[0-9]+$ ]] || { echo "Invalid $role run ID" >&2; exit 1; }
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq \
+              'select(.conclusion == "success" and .head_branch == "main" and .head_repository.full_name == .repository.full_name) | .head_sha')
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "$role must be a successful run from this repository's main branch" >&2; exit 1; }
+            printf '%s_sha=%s\n' "${role,,}" "$sha" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/download-artifact@v4
+        if: inputs.baseline_run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.baseline_run }}
+          name: storybook-media
+          path: ${{ runner.temp }}/baseline
+      - uses: actions/download-artifact@v4
+        if: inputs.candidate_run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.candidate_run }}
+          name: storybook-media
+          path: ${{ runner.temp }}/candidate
+      - name: Build public catalog
+        env:
+          BASELINE_SHA: ${{ steps.recordings.outputs.baseline_sha }}
+          CANDIDATE_SHA: ${{ steps.recordings.outputs.candidate_sha }}
+        shell: bash
+        run: |
+          args=()
+          if [[ -n "$BASELINE_SHA" ]]; then args+=(--baseline "$RUNNER_TEMP/baseline" --baseline-sha "$BASELINE_SHA"); fi
+          if [[ -n "$CANDIDATE_SHA" ]]; then args+=(--candidate "$RUNNER_TEMP/candidate" --candidate-sha "$CANDIDATE_SHA"); fi
+          python3 storybook/site.py --output "$RUNNER_TEMP/site" "${args[@]}"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

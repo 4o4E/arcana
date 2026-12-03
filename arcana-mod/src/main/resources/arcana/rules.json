@@ -1,0 +1,66 @@
+{
+  "mana": {
+    "max": 100.0,
+    "regen-per-second": 5.0,
+    "regen-delay-ticks": 60
+  },
+  "clash": {
+    "radius": 2.0,
+    "attraction-ticks": 20,
+    "pulse-ticks": 2,
+    "mana-per-pulse": 1.0,
+    "multiplier": 1.0,
+    "owned-wand": 1.0,
+    "borrowed-wand": 1.3,
+    "loss-damage-multiplier": 2.0,
+    "npc-mana": 100.0
+  },
+  "focus": {
+    "activation-window-ticks": 40,
+    "crucio": {
+      "damage-factor": 0.35
+    },
+    "levitation": {
+      "base-range": 9,
+      "range-per-level": 0.65,
+      "scroll-step": 1.1
+    }
+  },
+  "progression": {
+    "damage-per-level": 0.06,
+    "duration-per-level": 0.055,
+    "cooldown-reduction-per-level": 0.027
+  },
+  "projectiles": {
+    "max-per-caster": 6,
+    "max-active": 256
+  },
+  "obliviate": {
+    "mana-fraction": 0.12,
+    "mana-fraction-per-level": 0.0045
+  },
+  "terrain": {
+    "enabled": true,
+    "duration-ticks": 100,
+    "maximum-changes-per-spell": 22,
+    "maximum-active-changes": 512,
+    "blast-materials": [
+      "DIRT",
+      "GRASS_BLOCK",
+      "COARSE_DIRT",
+      "ROOTED_DIRT",
+      "SAND",
+      "RED_SAND",
+      "GRAVEL",
+      "SNOW",
+      "SNOW_BLOCK",
+      "OAK_LEAVES",
+      "BIRCH_LEAVES",
+      "SPRUCE_LEAVES"
+    ]
+  },
+  "special": {
+    "accio-level": 12,
+    "disarm-level": 14
+  }
+}
