@@ -60,6 +60,11 @@ jobs:
           run-id: ${{ inputs.candidate_run }}
           name: storybook-media
           path: ${{ runner.temp }}/candidate
+      - name: Install FFmpeg for video bundles
+        if: inputs.baseline_run != '' || inputs.candidate_run != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Build public catalog
         env:
           BASELINE_SHA: ${{ steps.recordings.outputs.baseline_sha }}
