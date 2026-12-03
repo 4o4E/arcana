@@ -1,1 +1,61 @@
-[]
+[
+  {
+    "version": "0.0.1",
+    "commit": "6033eb61124f37219877e9b455461bf9a65ec19d",
+    "milestone": false,
+    "scenes": {
+      "wheel-cast": {
+        "revision": 2,
+        "result": "J 翻到第二页，松开 R 施放一次昏昏倒地；再次打开轮盘，在中心松开未施法，热栏和背包不变。",
+        "thirdPerson": "observer",
+        "first-person": {
+          "mp4": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-wheel-cast-first-person.mp4",
+          "preview": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-wheel-cast-first-person.webp"
+        },
+        "third-person": {
+          "mp4": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-wheel-cast-third-person.mp4",
+          "preview": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-wheel-cast-third-person.webp"
+        }
+      },
+      "duel-practice-qte": {
+        "revision": 1,
+        "result": "两枚飞弹相遇，玩家收到 4 轮方向键提示，反复按下并松开后取胜。对手是训练木桩，未验证双玩家的提示同步和长按计分。",
+        "thirdPerson": "observer",
+        "first-person": {
+          "mp4": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-duel-practice-qte-first-person.mp4",
+          "preview": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-duel-practice-qte-first-person.webp"
+        },
+        "third-person": {
+          "mp4": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-duel-practice-qte-third-person.mp4",
+          "preview": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-duel-practice-qte-third-person.webp"
+        }
+      },
+      "wall-block": {
+        "revision": 2,
+        "result": "玩家和训练木桩的飞弹分别撞上石墙两面，未开始对波。",
+        "thirdPerson": "observer",
+        "first-person": {
+          "mp4": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-wall-block-first-person.mp4",
+          "preview": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-wall-block-first-person.webp"
+        },
+        "third-person": {
+          "mp4": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-wall-block-third-person.mp4",
+          "preview": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-wall-block-third-person.webp"
+        }
+      },
+      "levitation-depth": {
+        "revision": 1,
+        "result": "锁定铁傀儡后按住右键，目标跟随抬高的准星；滚轮先推远再拉近，松手后落地，热栏槽不变。",
+        "thirdPerson": "observer",
+        "first-person": {
+          "mp4": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-levitation-depth-first-person.mp4",
+          "preview": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-levitation-depth-first-person.webp"
+        },
+        "third-person": {
+          "mp4": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-levitation-depth-third-person.mp4",
+          "preview": "https://github.com/4o4E/arcana/releases/download/v0.0.1/storybook-0.0.1-levitation-depth-third-person.webp"
+        }
+      }
+    }
+  }
+]

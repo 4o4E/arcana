@@ -10,9 +10,9 @@ python storybook/site.py --output storybook/build/catalog
 
 ## 录像与保留
 
-- 正式项目为 Minecraft 26.3 / Fabric。自动实机录制仍需单独的图形运行机；第一人称应保留实际 HUD。第三人称用同局旁观实录，或实测能还原 Arcana 光束和 QTE 结算后使用 Replay。仓库已有 Fabric 本机维护用录制脚本，不等同于已部署双视角 CI。
-- 录像不保存在 Git 或普通 Actions Artifact，也不从 Actions 下载地址播放。待录制和长期媒体托管就绪后，只把批准公开的稳定 HTTPS 地址写入 [`catalog.json`](catalog.json)。当前没有已批准媒体，不上传历史录像。
-- 用 `milestone: true` 标记要长期保留的大版本，其余只展示最新 3 个，按发行版本号排序。每个被保留的版本都可以在场景卡里勾选，同屏切换第一人称和第三人称。超出范围的版本不进入页面；目前没有接外部存储，也不自动删除任何文件。
+- 正式项目为 Minecraft 26.3 / Fabric。录制需要图形运行机；第一人称保留实际 HUD，第三人称用同局独立机位，或使用实测能还原 Arcana 光束和 QTE 结算的 Replay。录像由本地实际运行采集；Pages 的 CI 只发布页面，不录制游戏。
+- 审核过的 MP4 和循环 WebP 作为对应版本的 GitHub Release 附件发布，页面从 [`catalog.json`](catalog.json) 中的公开 HTTPS 地址加载。原始帧、录像和存档不进 Git；录像不用普通 Actions Artifact。
+- 用 `milestone: true` 标记要长期保留的大版本，其余只展示最新 3 个，按发行版本号排序。每个被保留的版本都可以在场景卡里勾选，同屏切换第一人称和第三人称。超出范围的版本不进入页面，但 GitHub Release 附件不会自动删除。
 
 索引每条记录含 `version`、`commit`（完整 SHA）、`milestone` 和 `scenes`。`scenes` 以场景 ID 为键，记录 `revision`、`result`、`thirdPerson`（`observer` 或 `replay`），以及 `first-person`、`third-person` 两个对象各自的 `mp4` 和 `preview` 地址。短循环推荐 WebP；两个视角取同一局，剪到同一事件窗口。没录过的版本不拿其他版本代替。
 

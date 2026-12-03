@@ -63,7 +63,7 @@ def render_scene(scene, takes):
         for view, title in VIEWS:
             media = take[view]
             if view == 'third-person':
-                title += ' · ' + {'observer': '旁观实录', 'replay': 'Replay 导出'}[take['thirdPerson']]
+                title += ' · ' + {'observer': '同局机位实录', 'replay': 'Replay 导出'}[take['thirdPerson']]
             preview, video = media_url(media['preview']), media_url(media['mp4'])
             cards.append(f'<figure data-view="{view}"><figcaption>{title}</figcaption><img src="{preview}" alt="{title}动图" loading="lazy"><details><summary>完整视频</summary><video controls preload="none" src="{video}"></video></details></figure>')
         cards.append('</section>')
