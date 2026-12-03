@@ -27,7 +27,7 @@
 
 ## 开发与验收
 
-安装 Java 21 和 Python 3.13。在 `arcana-mod/` 运行 `./gradlew check jar`（Windows 用 `gradlew.bat check jar`），再运行 `python package.py`。不需要旧插件、地图或预先存在的构建目录。
+安装 Java 21 和 Python 3.13。在 `arcana-mod/` 运行 `bash ./gradlew check jar`（Windows PowerShell 用 `.\gradlew.bat check jar`），再运行 `python package.py`。不需要旧插件、地图或预先存在的构建目录。
 
 | 位置 | 用途 |
 |---|---|
