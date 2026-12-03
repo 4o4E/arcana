@@ -3,6 +3,7 @@ name: Arcana CI
 on:
   push:
     branches: [main]
+    tags: ['v[0-9]*']
   pull_request:
   workflow_dispatch:
 
@@ -20,6 +21,13 @@ jobs:
       - id: version
         name: Read Fabric Mod version
         run: echo "arcana=$(sed -n 's/^version=//p' arcana-fabric/gradle.properties)" >> "$GITHUB_OUTPUT"
+      - name: Verify release tag
+        if: github.ref_type == 'tag'
+        env:
+          ARCANA_VERSION: ${{ steps.version.outputs.arcana }}
+        run: |
+          [[ "$ARCANA_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "v$ARCANA_VERSION"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -41,9 +49,35 @@ jobs:
           ARCANA_VERSION: ${{ steps.version.outputs.arcana }}
       - name: Build the scene catalog
         run: python storybook/site.py --output storybook/build/catalog
+      - name: Export client and server packages
+        run: python tools/package_release.py
       - uses: actions/upload-artifact@v4
         with:
-          name: arcana-fabric
-          path: arcana-fabric/build/libs/arcana-${{ steps.version.outputs.arcana }}.jar
+          name: arcana-distributions
+          path: |
+            arcana-fabric/build/release/arcana-client-${{ steps.version.outputs.arcana }}.mrpack
+            arcana-fabric/build/release/arcana-server-${{ steps.version.outputs.arcana }}.zip
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: arcana-distributions
+          path: dist
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/arcana-client-$version.mrpack" "dist/arcana-server-$version.zip" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Arcana $version" \
+            --notes "Minecraft Java 26.3 / Fabric / Java 25。客户端导入 .mrpack；服务端解压 ZIP，按包内 README.md 配置并启动。场景与历史对照：https://4o4e.github.io/arcana/"

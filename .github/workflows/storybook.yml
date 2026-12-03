@@ -2,6 +2,12 @@ name: Publish scene catalog
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['storybook/**', '.github/workflows/storybook.yml']
+  workflow_run:
+    workflows: [Arcana CI]
+    types: [completed]
 
 permissions:
   contents: read
@@ -12,7 +18,13 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        startsWith(github.event.workflow_run.head_branch, 'v')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

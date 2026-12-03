@@ -86,7 +86,7 @@ def build(out, catalog):
     pages = [
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
         '<title>Arcana 场景故事书</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:72rem;margin:auto;padding:1rem;background:#121319;color:#eee}a{color:#b7cfff}article{padding:1rem;margin:1rem 0;background:#20222c;border-radius:.65rem}h2,h3{margin:.25rem 0}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}figure{margin:0 0 1rem}label{margin-right:1rem}img,video{max-width:100%;display:block}summary{cursor:pointer}main[data-perspective="first-person"] figure[data-view="third-person"],main[data-perspective="third-person"] figure[data-view="first-person"]{display:none}</style>',
-        '<main data-perspective="first-person"><h1>Arcana 场景故事书</h1><p>每张卡可对比任意已保留版本。未发布录像不代表通过实机验收。</p><label>查看视角 <select id="perspective"><option value="first-person">第一人称</option><option value="third-person">第三人称</option></select></label><nav><ul>',
+        '<main data-perspective="first-person"><h1>Arcana 场景故事书</h1><p><a href="https://github.com/4o4E/arcana/releases/latest">下载最新客户端与服务端</a> · <a href="https://github.com/4o4E/arcana/releases">所有发布版本</a></p><p>每张卡可对比任意已保留版本。未发布录像不代表通过实机验收。</p><label>查看视角 <select id="perspective"><option value="first-person">第一人称</option><option value="third-person">第三人称</option></select></label><nav><ul>',
     ]
     pages.extend(f'<li><a href="#{s["id"]}">{escape(s["title"])}</a></li>' for s in scenes)
     pages.append('</ul></nav>')

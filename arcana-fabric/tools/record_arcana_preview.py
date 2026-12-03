@@ -27,7 +27,8 @@ OLD_FLATS = tuple(BUILD / name / 'smoke-world' for name in ('server-smoke-2bf6o0
 INSTALL = Path('D:/game/MC/26.3')
 JDK = ROOT.parent / 'runtime/java25/bin'
 FFMPEG = ROOT.parent / 'paper/.setup-floo/pylibs/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe'
-ARCANA_VERSION = '1.5.0'
+ARCANA_VERSION = next(line.removeprefix('version=') for line in
+                      (ROOT / 'gradle.properties').read_text().splitlines() if line.startswith('version='))
 ARCANA_JAR = BUILD / 'libs' / f'arcana-{ARCANA_VERSION}.jar'
 DEFAULT_OUTPUT = ROOT / 'previews' / f'arcana-{ARCANA_VERSION}-preview.mp4'
 LEGACY_OUTPUTS = tuple(ROOT / 'previews' / f'arcana-{version}-preview.mp4' for version in ('1.3.0', '1.4.0'))

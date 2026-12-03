@@ -6,7 +6,7 @@
 python storybook/site.py --output storybook/build/catalog
 ```
 
-打开输出的 `index.html` 即可浏览目录。使用 [Publish scene catalog](../.github/workflows/storybook.yml) 发布；Pages 发布包只含 HTML，不含录像。
+打开输出的 `index.html` 即可浏览目录。`main` 的场景变更和成功的版本发布会触发 [Publish scene catalog](../.github/workflows/storybook.yml)，也可手动重建。Pages 上可进入 GitHub Releases 下载双端包；Pages 发布包只含 HTML，不含录像或游戏包。发版不会新增没有实机证据的录像条目。
 
 ## 录像与保留
 

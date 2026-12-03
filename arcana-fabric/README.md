@@ -5,7 +5,7 @@ Arcana 的魔杖和法术系统从 Paper 0.3.13 迁移到 Minecraft Java **26.3 
 ## 安装
 
 - 客户端及 Fabric 服务端均使用 **Java 25**、Minecraft **26.3**、Fabric Loader **0.20.1** 或同版本游戏可用的更新 Loader。
-- 将同版本 Arcana（`arcana-1.5.0.jar`）和 `fabric-api-0.167.0+26.3.jar` 放到双方的 `mods/`。不要把模组放到 Paper 的 `plugins/`，也不需要同时加载旧 Paper 资源包。
+- 从 [GitHub Releases](https://github.com/4o4E/arcana/releases) 下载客户端 `.mrpack` 或服务端 ZIP。客户端用支持 Modrinth 整合包的启动器导入；服务端解压后按包内 `README.md` 启动。不要把模组放到 Paper 的 `plugins/`，也不需要同时加载旧 Paper 资源包。
 - 两个创造栏分别是 **Arcana**（魔杖、法术卷轴、学院装备、扫帚及练习木桩生成蛋等）和 **Arcana 装饰**（桌、椅、长凳、公告板、广告牌等）。装饰可用独立 `arcana:` ID 放置，不会替换原版道具。Paper 主城的装饰可在离线世界副本中迁移为原生装饰实体，原存档和 Paper 的玩家技能数据不改动。
 
 ## 操作
