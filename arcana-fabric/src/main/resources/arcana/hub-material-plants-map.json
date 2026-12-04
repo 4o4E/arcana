@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "minecraft:lilac": "arcana:hub_material/lilac",
+    "minecraft:orange_tulip": "arcana:hub_material/orange_tulip",
+    "minecraft:peony": "arcana:hub_material/peony",
+    "minecraft:potted_allium": "arcana:hub_material/potted_allium",
+    "minecraft:potted_azure_bluet": "arcana:hub_material/potted_azure_bluet",
+    "minecraft:potted_blue_orchid": "arcana:hub_material/potted_blue_orchid",
+    "minecraft:potted_dandelion": "arcana:hub_material/potted_dandelion",
+    "minecraft:potted_dead_bush": "arcana:hub_material/potted_dead_bush",
+    "minecraft:potted_fern": "arcana:hub_material/potted_fern",
+    "minecraft:potted_orange_tulip": "arcana:hub_material/potted_orange_tulip",
+    "minecraft:potted_oxeye_daisy": "arcana:hub_material/potted_oxeye_daisy",
+    "minecraft:potted_pink_tulip": "arcana:hub_material/potted_pink_tulip",
+    "minecraft:potted_poppy": "arcana:hub_material/potted_poppy",
+    "minecraft:potted_red_tulip": "arcana:hub_material/potted_red_tulip",
+    "minecraft:potted_white_tulip": "arcana:hub_material/potted_white_tulip",
+    "minecraft:rose_bush": "arcana:hub_material/rose_bush"
+  }
+}

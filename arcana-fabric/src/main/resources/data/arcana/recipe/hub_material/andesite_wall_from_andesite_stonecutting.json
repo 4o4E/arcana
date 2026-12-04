@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/andesite",
+  "result": {
+    "id": "minecraft:andesite_wall"
+  },
+  "type": "minecraft:stonecutting"
+}

@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "minecraft:black_carpet": "arcana:hub_material/black_carpet",
+    "minecraft:blue_carpet": "arcana:hub_material/blue_carpet",
+    "minecraft:brown_carpet": "arcana:hub_material/brown_carpet",
+    "minecraft:cobweb": "arcana:hub_material/cobweb",
+    "minecraft:cyan_carpet": "arcana:hub_material/cyan_carpet",
+    "minecraft:gray_carpet": "arcana:hub_material/gray_carpet",
+    "minecraft:green_carpet": "arcana:hub_material/green_carpet",
+    "minecraft:lantern": "arcana:hub_material/lantern",
+    "minecraft:light_blue_carpet": "arcana:hub_material/light_blue_carpet",
+    "minecraft:light_gray_carpet": "arcana:hub_material/light_gray_carpet",
+    "minecraft:lime_carpet": "arcana:hub_material/lime_carpet",
+    "minecraft:magenta_carpet": "arcana:hub_material/magenta_carpet",
+    "minecraft:orange_carpet": "arcana:hub_material/orange_carpet",
+    "minecraft:pink_carpet": "arcana:hub_material/pink_carpet",
+    "minecraft:purple_carpet": "arcana:hub_material/purple_carpet",
+    "minecraft:red_carpet": "arcana:hub_material/red_carpet",
+    "minecraft:torch": "arcana:hub_material/torch",
+    "minecraft:wall_torch": "arcana:hub_material/wall_torch",
+    "minecraft:white_carpet": "arcana:hub_material/white_carpet"
+  }
+}

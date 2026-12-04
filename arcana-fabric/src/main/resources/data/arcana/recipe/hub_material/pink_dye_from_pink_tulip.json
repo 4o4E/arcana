@@ -1,0 +1,10 @@
+{
+  "group": "pink_dye",
+  "ingredients": [
+    "arcana:hub_material/pink_tulip"
+  ],
+  "result": {
+    "id": "minecraft:pink_dye"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

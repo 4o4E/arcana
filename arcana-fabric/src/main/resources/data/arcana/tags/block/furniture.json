@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "arcana:decor/chair",
+    "arcana:decor/large_table_end",
+    "arcana:decor/large_table_middle",
+    "arcana:decor/large_table_middle_leg",
+    "arcana:decor/small_table",
+    "arcana:decor/small_table_cloth",
+    "arcana:decor/table/45_bench",
+    "arcana:decor/table/45_no_bench",
+    "arcana:decor/table/45_no_bench_wooden_floor",
+    "arcana:furniture/chair/up",
+    "arcana:furniture/table/45_bench/east",
+    "arcana:furniture/table/45_bench/north",
+    "arcana:furniture/table/45_bench/south",
+    "arcana:furniture/table/45_bench/south_east",
+    "arcana:furniture/table/45_bench/south_west",
+    "arcana:furniture/table/45_bench/west",
+    "arcana:furniture/table/45_no_bench/east",
+    "arcana:furniture/table/45_no_bench/north",
+    "arcana:furniture/table/45_no_bench/south",
+    "arcana:furniture/table/45_no_bench/south_east",
+    "arcana:furniture/table/45_no_bench/west",
+    "arcana:furniture/table/45_no_bench_wooden_floor/east",
+    "arcana:furniture/table/45_no_bench_wooden_floor/north",
+    "arcana:furniture/table/45_no_bench_wooden_floor/south",
+    "arcana:furniture/table/45_no_bench_wooden_floor/south_east",
+    "arcana:furniture/table/45_no_bench_wooden_floor/west"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/dark_prismarine",
+  "result": {
+    "id": "arcana:hub_material/dark_prismarine_stairs"
+  },
+  "type": "minecraft:stonecutting"
+}

@@ -1,0 +1,11 @@
+{
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "arcana:hub_material/birch_planks"
+  ],
+  "result": {
+    "id": "minecraft:birch_button"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

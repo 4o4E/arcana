@@ -1,0 +1,14 @@
+{
+  "category": "building",
+  "key": {
+    "#": "arcana:hub_material/dark_prismarine"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "arcana:hub_material/dark_prismarine_slab"
+  },
+  "type": "minecraft:crafting_shaped"
+}

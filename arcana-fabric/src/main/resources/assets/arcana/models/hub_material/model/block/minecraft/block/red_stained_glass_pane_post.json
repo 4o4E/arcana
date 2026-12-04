@@ -1,0 +1,1 @@
+{"parent":"arcana:hub_material/model/block/minecraft/block/template_glass_pane_post","textures":{"edge":{"force_translucent":true,"sprite":"arcana:block/hub_material/f118aeddc7cbadb1e61160432c28d5cd372e04c5e264cf29442730453cde43a8"},"pane":{"force_translucent":true,"sprite":"arcana:block/hub_material/81aecef74573d6662dc61d42f05ed64cd5faf9bdca31b2440f3c71c0bdfafc4f"}}}

@@ -1,0 +1,13 @@
+{
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    "arcana:hub_material/red_sand",
+    "arcana:hub_material/sand"
+  ],
+  "result": {
+    "id": "arcana:hub_material/glass"
+  },
+  "type": "minecraft:smelting"
+}

@@ -1,0 +1,17 @@
+{
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "arcana:hub_material/jungle_log",
+      "arcana:hub_material/jungle_wood",
+      "arcana:hub_material/stripped_jungle_log",
+      "arcana:hub_material/stripped_jungle_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "arcana:hub_extended/jungle_planks"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

@@ -1,0 +1,17 @@
+{
+  "category": "equipment",
+  "group": "harness",
+  "key": {
+    "#": "arcana:hub_material/light_gray_wool",
+    "G": "arcana:hub_material/glass",
+    "L": "minecraft:leather"
+  },
+  "pattern": [
+    "LLL",
+    "G#G"
+  ],
+  "result": {
+    "id": "minecraft:light_gray_harness"
+  },
+  "type": "minecraft:crafting_shaped"
+}

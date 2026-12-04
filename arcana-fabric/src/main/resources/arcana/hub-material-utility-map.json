@@ -1,0 +1,7 @@
+{
+  "sources": {
+    "minecraft:chipped_anvil": "arcana:hub_material/chipped_anvil",
+    "minecraft:ladder": "arcana:hub_material/ladder",
+    "minecraft:rail": "arcana:hub_material/rail"
+  }
+}

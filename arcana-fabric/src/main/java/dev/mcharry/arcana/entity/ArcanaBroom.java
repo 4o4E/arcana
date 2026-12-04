@@ -2,15 +2,22 @@ package dev.mcharry.arcana.entity;
 
 import dev.mcharry.arcana.Arcana;
 import dev.mcharry.arcana.item.ArcanaItems;
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.PositionAndRotation;
 import net.minecraft.core.Registry;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.game.ClientboundBundlePacket;
+import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
+import net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -25,9 +32,13 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.PositionMoveRotation;
+import net.minecraft.world.entity.PositionPath;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -44,6 +55,17 @@ public final class ArcanaBroom extends Entity {
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Arcana.id("broom"))));
     private static final EntityDataAccessor<ItemStack> STACK = SynchedEntityData.defineId(ArcanaBroom.class, EntityDataSerializers.ITEM_STACK);
     private static final Identifier RACK = Arcana.id("broom_rack");
+    // NONE item models at the renderer's +.09: center shaft tops at +.133 to +.147,
+    // and the deepest Firebolt bristles reach -.041 relative to the entity origin.
+    private static final double SEAT_Y = .15;
+    private static final double MODEL_BOTTOM = -.05;
+    private static final double SHAFT_SAMPLE_RADIUS = .205;
+    private static final double[] SHAFT_SAMPLES = {-.93, -.63, -.33, -.03, .27, .57, .87};
+    private static final double MOVE_STEP = .15;
+    private static final float TURN_STEP = 8;
+    private static final double MAX_SPEED = 1.6;
+    private static final double MAX_PLAYBACK_DISTANCE_SQR = Mth.square(3 * MAX_SPEED + .01);
+    private static final byte RECALL_SNAP = -1;
     private UUID owner;
     private BlockPos rack;
     private Vec3 velocity = Vec3.ZERO;
@@ -103,6 +125,12 @@ public final class ArcanaBroom extends Entity {
             broom.snapTo(destination, player.getYRot(), 0);
             broom.rack = null;
             broom.velocity = Vec3.ZERO;
+            // Bundle the marker with a native teleport. The teleport packet does not change the
+            // movement delta codec, whose next baseline still comes from the normal entity tracker.
+            level.getChunkSource().sendToTrackingPlayers(broom, new ClientboundBundlePacket(List.of(
+                    new ClientboundEntityEventPacket(broom, RECALL_SNAP),
+                    ClientboundTeleportEntityPacket.teleport(broom.getId(), PositionMoveRotation.of(broom),
+                            Set.of(), broom.onGround()))));
             return true;
         }
         return false;
@@ -141,16 +169,56 @@ public final class ArcanaBroom extends Entity {
 
     @Override
     protected void positionRider(Entity passenger, MoveFunction mover) {
-        mover.accept(passenger, getX(), getY() + .29, getZ());
+        Vec3 feet = riderFeet(position());
+        mover.accept(passenger, feet.x, feet.y, feet.z);
+    }
+
+    static Vec3 riderFeet(Vec3 broomPosition) {
+        return broomPosition.add(0, SEAT_Y, 0);
+    }
+
+    public double shaftTopRelativeToRiderFeet() {
+        // All flying item models share the same center shaft except the curved Nimbus family.
+        var itemId = BuiltInRegistries.ITEM.getKey(stack().getItem());
+        double shaftTop = itemId.getPath().startsWith("nimbus_") ? .1465 : .1331875;
+        return shaftTop - SEAT_Y;
     }
 
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity rider) {
         for (double offset : new double[]{.85, -.85}) {
             Vec3 side = position().add(Vec3.directionFromRotation(0, getYRot() + 90).scale(offset));
-            if (level().noCollision(rider, rider.getBoundingBox().move(side.subtract(rider.position())))) return side;
+            if (clear(rider, rider.getBoundingBox().move(side.subtract(rider.position())))) return side;
         }
-        return position().add(0, .40, 0);
+        // The seat was already tested for headroom; stepping upward here can put a rider in a ceiling.
+        return riderFeet(position());
+    }
+
+    @Override
+    protected InterpolationHandler createInterpolationHandler() {
+        return level().isClientSide() ? new RideInterpolation(this) : InterpolationHandler.NO_OP;
+    }
+
+    @Override
+    public void snapTo(double x, double y, double z, float yaw, float pitch) {
+        super.snapTo(x, y, z, yaw, pitch);
+        getInterpolation().cancel();
+        if (level().isClientSide()) {
+            for (Entity passenger : getPassengers()) {
+                positionRider(passenger);
+                passenger.setOldPosAndRot();
+            }
+        }
+    }
+
+    @Override
+    public void handleEntityEvent(byte event) {
+        if (event == RECALL_SNAP && getInterpolation() instanceof RideInterpolation riding) {
+            riding.cancel();
+            riding.recallFrom = position();
+        } else {
+            super.handleEntityEvent(event);
+        }
     }
 
     @Override
@@ -196,10 +264,10 @@ public final class ArcanaBroom extends Entity {
         Vec3 wish = Vec3.directionFromRotation(Mth.clamp(rider.getXRot(), -60, 60), yaw).scale(forward)
                 .add(Vec3.directionFromRotation(0, yaw - 90).scale(strafe)).add(0, input.jump() ? .7 : 0, 0);
         if (wish.lengthSqr() > 1) wish = wish.normalize();
-        double speed = Math.clamp(.63 * ArcanaItems.broomSpeed(stack()), .10, 1.6);
+        double speed = Math.clamp(.63 * ArcanaItems.broomSpeed(stack()), .10, MAX_SPEED);
         velocity = velocity.lerp(wish.scale(speed), .36);
         if (velocity.lengthSqr() < 1e-5) velocity = Vec3.ZERO;
-        int steps = Math.max(1, Math.max(Mth.ceil(velocity.length() / .15), Mth.ceil(Math.abs(yaw - getYRot()) / 8)));
+        int steps = flightSteps(velocity.length(), yaw - getYRot());
         Vec3 step = velocity.scale(1d / steps);
         float turn = (yaw - getYRot()) / steps;
         for (int i = 0; i < steps; i++) {
@@ -212,16 +280,145 @@ public final class ArcanaBroom extends Entity {
         rider.fallDistance = 0;
     }
 
-    private boolean fits(LivingEntity rider, Vec3 pos, float yaw) {
+    private static int flightSteps(double distance, float turn) {
+        return Math.max(1, Math.max(Mth.ceil(distance / MOVE_STEP), Mth.ceil(Math.abs(turn) / TURN_STEP)));
+    }
+
+    boolean fits(LivingEntity rider, Vec3 pos, float yaw) {
         Vec3 longAxis = Vec3.directionFromRotation(0, yaw);
-        for (double offset : new double[]{-.83, -.51, -.19, .13, .45, .77}) {
+        for (double offset : SHAFT_SAMPLES) {
             Vec3 sample = pos.add(longAxis.scale(offset));
-            if (!level().hasChunkAt(BlockPos.containing(sample))) return false;
-            if (!level().noCollision(this, new AABB(sample.x - .19, sample.y, sample.z - .19,
-                    sample.x + .19, sample.y + .22, sample.z + .19))) return false;
+            double r = SHAFT_SAMPLE_RADIUS;
+            if (!clear(this, new AABB(sample.x - r, sample.y + MODEL_BOTTOM, sample.z - r,
+                    sample.x + r, sample.y + .22, sample.z + r))) return false;
         }
-        if (rider == null) return true;
-        Vec3 feet = pos.add(0, .29, 0);
-        return level().noCollision(rider, rider.getBoundingBox().move(feet.subtract(rider.position())));
+        return rider == null || clear(rider, rider.getBoundingBox().move(riderFeet(pos).subtract(rider.position())));
+    }
+
+    private boolean clear(Entity entity, AABB box) {
+        Level world = level();
+        return box.minY >= world.getMinY() && box.maxY <= world.getMaxY() + 1
+                && world.getWorldBorder().isWithinBounds(box)
+                && world.hasChunksAt(BlockPos.containing(box.minX, box.minY, box.minZ),
+                        BlockPos.containing(box.maxX, box.maxY, box.maxZ))
+                // Replicated entities are not in lockstep with the broom; the client only guards
+                // world geometry. The server remains the authority for entity collisions.
+                && (world.isClientSide() ? world.noBlockCollision(entity, box) : world.noCollision(entity, box));
+    }
+
+    boolean canReplayFlight(LivingEntity rider, Vec3 target, float targetYaw) {
+        Vec3 from = position();
+        float yaw = getYRot();
+        float turn = Mth.wrapDegrees(targetYaw - yaw);
+        // The rider and camera render between these same endpoints. Check the chord, not just
+        // the destination, when multiple tracked updates arrive before the next client tick.
+        double distanceSqr = from.distanceToSqr(target);
+        if (distanceSqr > MAX_PLAYBACK_DISTANCE_SQR) return false;
+        int steps = flightSteps(Math.sqrt(distanceSqr), turn);
+        for (int i = 1; i <= steps; i++) {
+            double fraction = (double) i / steps;
+            if (!fits(rider, from.lerp(target, fraction), yaw + turn * (float) fraction)) return false;
+        }
+        return true;
+    }
+
+    private static final class RideInterpolation implements InterpolationHandler {
+        private static final int SAVED_TARGETS = 4;
+        private static final int REBASE_AFTER_BLOCKED_TICKS = 8;
+        private final ArcanaBroom broom;
+        private final InterpolationHandler linear;
+        private final List<PositionAndRotation> waypoints = new ArrayList<>(SAVED_TARGETS);
+        private PositionAndRotation scheduledFrom;
+        private Vec3 recallFrom;
+        private int blockedTicks;
+
+        RideInterpolation(ArcanaBroom broom) {
+            this.broom = broom;
+            linear = LinearInterpolationHandler.create(broom, 1);
+        }
+
+        @Override
+        public PositionAndRotation target() { return linear.target(); }
+
+        @Override
+        public boolean interpolateTo(PositionPath path, float yaw, float pitch, boolean hasRotation) {
+            if (path != null && broom.position().equals(recallFrom)) {
+                broom.snapTo(path.endPosition(), hasRotation ? yaw : broom.getYRot(), hasRotation ? pitch : broom.getXRot());
+                return true;
+            }
+            recallFrom = null;
+            PositionAndRotation previous = linear.hasActiveInterpolation() ? linear.target().immutable() : null;
+            schedule(path, yaw, pitch, hasRotation);
+            PositionAndRotation next = linear.target();
+            if (previous != null && !previous.is(next.position(), next.yRot(), next.xRot())) {
+                if (waypoints.size() == SAVED_TARGETS) waypoints.removeFirst();
+                waypoints.add(previous);
+            }
+            return true;
+        }
+
+        private void schedule(PositionPath path, float yaw, float pitch, boolean hasRotation) {
+            scheduledFrom = PositionAndRotation.of(broom.position(), broom.getYRot(), broom.getXRot());
+            linear.interpolateTo(path, yaw, pitch, hasRotation);
+        }
+
+        private void schedule(PositionAndRotation destination) {
+            schedule(PositionPath.of(destination.position()), destination.yRot(), destination.xRot(), true);
+        }
+
+        @Override
+        public void interpolate() {
+            recallFrom = null; // The recall marker only belongs to the teleport in its own bundle.
+            if (!linear.hasActiveInterpolation()) return;
+            if (!scheduledFrom.is(broom.position(), broom.getYRot(), broom.getXRot())) {
+                cancel(); // Native hard position change outside the interpolation handler.
+                return;
+            }
+            PositionAndRotation destination = linear.target();
+            LivingEntity rider = broom.getFirstPassenger() instanceof LivingEntity living ? living : null;
+            if (broom.canReplayFlight(rider, destination.position(), destination.yRot())) {
+                linear.interpolate();
+                waypoints.clear();
+                blockedTicks = 0;
+                return;
+            }
+            // Packet bursts can hide a safe turn behind an unsafe straight chord. Replay the
+            // newest reachable authoritative waypoint, then try the remainder next tick.
+            for (int i = waypoints.size() - 1; i >= 0; i--) {
+                PositionAndRotation waypoint = waypoints.get(i);
+                if (!broom.canReplayFlight(rider, waypoint.position(), waypoint.yRot())) continue;
+                PositionAndRotation latest = destination.immutable();
+                waypoints.subList(0, i + 1).clear();
+                schedule(waypoint);
+                linear.interpolate();
+                schedule(latest);
+                blockedTicks = 0;
+                return;
+            }
+            // Only a distant or sustained discontinuity may rebase; it has no swept render
+            // segment and cannot land in a wall, a low ceiling, or an unloaded chunk.
+            blockedTicks = Math.min(blockedTicks + 1, REBASE_AFTER_BLOCKED_TICKS);
+            double distanceSqr = broom.position().distanceToSqr(destination.position());
+            if ((distanceSqr > MAX_PLAYBACK_DISTANCE_SQR
+                    || blockedTicks >= REBASE_AFTER_BLOCKED_TICKS && distanceSqr > .25 * .25)
+                    && broom.fits(rider, destination.position(), destination.yRot())) {
+                broom.snapTo(destination.position(), destination.yRot(), destination.xRot());
+            }
+        }
+
+        @Override
+        public void applyPredictedMovement(Vec3 movement) { /* This entity has no client movement. */ }
+
+        @Override
+        public boolean hasActiveInterpolation() { return linear.hasActiveInterpolation(); }
+
+        @Override
+        public void cancel() {
+            linear.cancel();
+            waypoints.clear();
+            scheduledFrom = null;
+            recallFrom = null;
+            blockedTicks = 0;
+        }
     }
 }

@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/mossy_cobblestone",
+  "result": {
+    "id": "arcana:hub_material/mossy_cobblestone_wall"
+  },
+  "type": "minecraft:stonecutting"
+}

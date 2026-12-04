@@ -24,6 +24,7 @@ MAP = 'arcana/hub-physical-map.json'
 TINTS = 'assets/arcana/hub_block/tints.json'
 PREFIX = 'arcana:hub_block/'
 RESTORED_PREFIX = 'arcana:hub_restored/'
+EXTENDED_PREFIX = 'arcana:hub_extended/'
 OWNED = ('assets/arcana/blockstates/hub_block', 'assets/arcana/models/hub_block',
          'assets/arcana/items/hub_block', 'assets/arcana/textures/block/hub_block', 'assets/arcana/hub_block',
          'data/arcana/loot_table/blocks/hub_block')
@@ -137,14 +138,15 @@ def explicit_carrier(parts):
     return any(identifier(part['model']).split(':')[1].startswith(('custom/', 'block/firewood/')) for part in models_in(parts))
 
 
-def rgba_png(data):
+def rgba_png(data, *, max_side=4096, max_pixels=4096 * 4096):
     """Normalize noninterlaced Minecraft PNGs to the pixels seen by the game."""
     if not data.startswith(b'\x89PNG\r\n\x1a\n'):
         raise ValueError('Invalid PNG signature')
     png = memoryview(data)
     width, height, depth, kind, compression, filtering, walk = struct.unpack_from('>IIBBBBB', png, 16)
     channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(kind)
-    if (not channels or not (0 < width <= 4096 and 0 < height <= 4096) or compression or filtering or walk
+    if (not channels or not (0 < width <= max_side and 0 < height <= max_side and width * height <= max_pixels)
+            or compression or filtering or walk
             or depth not in (1, 2, 4, 8) or (depth < 8 and kind not in (0, 3))):
         raise ValueError('Unsupported PNG encoding')
     palette, transparency = b'', b''
@@ -502,16 +504,20 @@ def compile_assets(arch, vanilla, states):
     return files
 
 
-def merge_hub_tag(path, values, keep_prefix):
-    """Replace one generator's contributions while preserving the sibling's."""
+def merge_hub_tag(path, values, owned_prefix):
+    """Replace one generator's additive contributions, preserving all sibling contributions."""
+    prefixes = (PREFIX, RESTORED_PREFIX, EXTENDED_PREFIX, 'arcana:hub_material/')
     members = set(values)
+    if owned_prefix not in prefixes or not all(v.startswith(owned_prefix) for v in members):
+        raise ValueError(f'Unexpected Hub tag ownership: {path}')
     if path.exists():
         old = json.loads(path.read_bytes())
+        furniture = path.name == 'blocks_motion_no_leaves.json' and path.parent.name == 'block'
         if (not isinstance(old, dict) or old.keys() != {'replace', 'values'} or old['replace'] is not False or
-                not isinstance(old['values'], list) or not all(isinstance(v, str) and v.startswith((PREFIX, RESTORED_PREFIX))
-                                                              for v in old['values'])):
+                not isinstance(old['values'], list) or not all(isinstance(v, str) and (v.startswith(prefixes) or
+                        furniture and v == '#arcana:furniture') for v in old['values'])):
             raise ValueError(f'Refusing to overwrite a shared Minecraft tag: {path}')
-        members.update(v for v in old['values'] if v.startswith(keep_prefix))
+        members.update(v for v in old['values'] if not v.startswith(owned_prefix))
     return dump({'replace': False, 'values': sorted(members)}) if members else None
 
 
@@ -523,7 +529,7 @@ def sync(resources, files, check):
         if path.exists():
             existing.add(name)
         values = json.loads(files[name])['values'] if name in files else ()
-        if (merged := merge_hub_tag(path, values, RESTORED_PREFIX)) is not None:
+        if (merged := merge_hub_tag(path, values, PREFIX)) is not None:
             files[name] = merged
     stale = existing - files.keys()
     changed = [name for name, data in files.items() if not (path := resources / name).is_file() or path.read_bytes() != data]

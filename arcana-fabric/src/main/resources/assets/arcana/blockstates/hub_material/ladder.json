@@ -1,0 +1,1 @@
+{"variants":{"facing=east":{"model":"arcana:hub_material/model/block/minecraft/block/ladder","y":90},"facing=north":{"model":"arcana:hub_material/model/block/minecraft/block/ladder"},"facing=south":{"model":"arcana:hub_material/model/block/minecraft/block/ladder","y":180},"facing=west":{"model":"arcana:hub_material/model/block/minecraft/block/ladder","y":270}}}

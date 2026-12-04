@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/sandstone",
+  "result": {
+    "id": "minecraft:sandstone_wall"
+  },
+  "type": "minecraft:stonecutting"
+}

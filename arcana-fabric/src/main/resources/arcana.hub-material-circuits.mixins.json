@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.decor.material.circuit.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "HubCircuitItemComponentsMixin",
+    "HubCircuitWireMixins$Wire",
+    "HubCircuitWireMixins$Incoming",
+    "HubCircuitWireMixins$Experimental",
+    "HubCircuitWireMixins$ShapeUpdates",
+    "HubCircuitWireMixins$DiodeInput",
+    "HubCircuitWireMixins$ControlInput"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,8 @@
+{
+  "ingredient": "arcana:hub_material/dark_prismarine",
+  "result": {
+    "count": 2,
+    "id": "arcana:hub_material/dark_prismarine_slab"
+  },
+  "type": "minecraft:stonecutting"
+}

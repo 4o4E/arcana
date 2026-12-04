@@ -1,0 +1,15 @@
+{
+  "category": "building",
+  "key": {
+    "S": "arcana:hub_material/andesite"
+  },
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "arcana:hub_material/polished_andesite"
+  },
+  "type": "minecraft:crafting_shaped"
+}

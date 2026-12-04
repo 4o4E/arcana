@@ -1,0 +1,16 @@
+{
+  "group": "banner",
+  "key": {
+    "#": "arcana:hub_material/brown_wool",
+    "|": "minecraft:stick"
+  },
+  "pattern": [
+    "###",
+    "###",
+    " | "
+  ],
+  "result": {
+    "id": "minecraft:brown_banner"
+  },
+  "type": "minecraft:crafting_shaped"
+}

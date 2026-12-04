@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.decor.material.surface.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "HubSurfaceIdentityMixins$SnowInBiome",
+    "HubSurfaceIdentityMixins$SnowInPrecipitation",
+    "HubSurfaceIdentityMixins$SnowSupport",
+    "HubSurfaceIdentityMixins$MushroomFaces",
+    "HubSurfaceIdentityMixins$FrostNeighbors",
+    "HubSurfaceIdentityMixins$MelonStem",
+    "HubSurfaceItemComponentsMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

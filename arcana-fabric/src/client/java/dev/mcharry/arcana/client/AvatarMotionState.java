@@ -6,4 +6,7 @@ public interface AvatarMotionState {
 
     SpellMotionCatalog.AvatarPose arcana$thirdPose();
     void arcana$setThirdPose(SpellMotionCatalog.AvatarPose pose);
+
+    float arcana$broomRenderY();
+    void arcana$setBroomRenderY(float y);
 }

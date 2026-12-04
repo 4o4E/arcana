@@ -1,0 +1,1 @@
+{"pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"modifier":{"include":["minecraft:custom_name"],"source":"block_entity","type":"minecraft:copy_components"},"name":"arcana:hub_material/chest","type":"minecraft:item"}],"rolls":1}],"random_sequence":"minecraft:blocks/chest","type":"minecraft:block"}

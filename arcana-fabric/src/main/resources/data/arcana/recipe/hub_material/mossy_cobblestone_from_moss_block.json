@@ -1,0 +1,12 @@
+{
+  "category": "building",
+  "group": "mossy_cobblestone",
+  "ingredients": [
+    "arcana:hub_material/cobblestone",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "arcana:hub_material/mossy_cobblestone"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

@@ -1,0 +1,19 @@
+{
+  "category": "redstone",
+  "key": {
+    "#": [
+      "arcana:hub_material/red_sand",
+      "arcana:hub_material/sand"
+    ],
+    "X": "minecraft:gunpowder"
+  },
+  "pattern": [
+    "X#X",
+    "#X#",
+    "X#X"
+  ],
+  "result": {
+    "id": "minecraft:tnt"
+  },
+  "type": "minecraft:crafting_shaped"
+}

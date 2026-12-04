@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/pink_concrete",
+  "result": {
+    "id": "minecraft:pink_concrete_stairs"
+  },
+  "type": "minecraft:stonecutting"
+}

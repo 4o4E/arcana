@@ -1,0 +1,14 @@
+{
+  "category": "building",
+  "key": {
+    "#": "arcana:hub_material/sandstone_slab"
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "id": "arcana:hub_extended/chiseled_sandstone"
+  },
+  "type": "minecraft:crafting_shaped"
+}

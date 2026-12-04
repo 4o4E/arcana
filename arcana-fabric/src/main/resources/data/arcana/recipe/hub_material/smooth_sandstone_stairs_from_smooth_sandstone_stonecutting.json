@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/smooth_sandstone",
+  "result": {
+    "id": "minecraft:smooth_sandstone_stairs"
+  },
+  "type": "minecraft:stonecutting"
+}

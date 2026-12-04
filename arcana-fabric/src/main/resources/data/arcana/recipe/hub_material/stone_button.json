@@ -1,0 +1,10 @@
+{
+  "category": "redstone",
+  "ingredients": [
+    "arcana:hub_material/stone"
+  ],
+  "result": {
+    "id": "minecraft:stone_button"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

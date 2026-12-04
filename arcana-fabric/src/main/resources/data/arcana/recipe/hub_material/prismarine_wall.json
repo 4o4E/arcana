@@ -1,0 +1,14 @@
+{
+  "key": {
+    "#": "arcana:hub_material/prismarine"
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:prismarine_wall"
+  },
+  "type": "minecraft:crafting_shaped"
+}

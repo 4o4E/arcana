@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/sandstone",
+  "result": {
+    "id": "arcana:hub_extended/chiseled_sandstone"
+  },
+  "type": "minecraft:stonecutting"
+}

@@ -1,0 +1,10 @@
+{
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "arcana:hub_material/clay",
+  "result": {
+    "id": "arcana:hub_material/terracotta"
+  },
+  "type": "minecraft:smelting"
+}

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.decor.extension.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "HubSeaPickleMixin",
+    "HubSpongeMixins$Absorption",
+    "HubSpongeMixins$Evaporation",
+    "HubSpongeMixins$Furnace",
+    "HubCrystalBaseMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

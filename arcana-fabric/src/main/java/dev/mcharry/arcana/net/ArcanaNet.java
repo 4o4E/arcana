@@ -31,6 +31,7 @@ public final class ArcanaNet {
         var outgoing = PayloadTypeRegistry.clientboundPlay();
         outgoing.register(State.TYPE, State.CODEC);
         outgoing.register(Qte.TYPE, Qte.CODEC);
+        outgoing.register(QteClock.TYPE, QteClock.CODEC);
         outgoing.register(Motion.TYPE, Motion.CODEC);
         outgoing.register(FinisherMotion.TYPE, FinisherMotion.CODEC);
 
@@ -54,6 +55,10 @@ public final class ArcanaNet {
 
     public static void qte(ServerPlayer player, long match, int round, int key, int window, float progress, boolean active) {
         send(player, new Qte(match, round, key, window, progress, active));
+    }
+
+    public static void qteClock(ServerPlayer player, long match, int round, long remainingNanos) {
+        send(player, new QteClock(match, round, remainingNanos));
     }
 
     public static void motion(LivingEntity caster, String id, int ticks, int combo) {
@@ -153,6 +158,17 @@ public final class ArcanaNet {
             buf.writeBoolean(p.active);
         }, buf -> new Qte(buf.readLong(), buf.readVarInt(), buf.readByte(), buf.readVarInt(), buf.readFloat(), buf.readBoolean()));
         @Override public Type<Qte> type() { return TYPE; }
+    }
+
+    /** Optional companion; never changes the legacy prompt or carries a JVM-specific timestamp. */
+    public record QteClock(long match, int round, long remainingNanos) implements CustomPacketPayload {
+        public static final Type<QteClock> TYPE = ArcanaNet.type("qte_clock");
+        private static final StreamCodec<FriendlyByteBuf, QteClock> CODEC = StreamCodec.of((buf, p) -> {
+            buf.writeLong(p.match);
+            buf.writeVarInt(p.round);
+            buf.writeVarLong(p.remainingNanos);
+        }, buf -> new QteClock(buf.readLong(), buf.readVarInt(), buf.readVarLong()));
+        @Override public Type<QteClock> type() { return TYPE; }
     }
 
     public record Motion(int entity, String id, int ticks, int combo) implements CustomPacketPayload {

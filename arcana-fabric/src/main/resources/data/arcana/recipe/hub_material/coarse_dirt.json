@@ -1,0 +1,16 @@
+{
+  "category": "building",
+  "key": {
+    "D": "arcana:hub_material/dirt",
+    "G": "arcana:hub_material/gravel"
+  },
+  "pattern": [
+    "DG",
+    "GD"
+  ],
+  "result": {
+    "count": 4,
+    "id": "arcana:hub_material/coarse_dirt"
+  },
+  "type": "minecraft:crafting_shaped"
+}

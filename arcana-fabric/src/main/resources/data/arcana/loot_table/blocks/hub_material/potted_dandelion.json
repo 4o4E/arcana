@@ -1,0 +1,1 @@
+{"pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"name":"minecraft:flower_pot","type":"minecraft:item"}],"rolls":1},{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"name":"arcana:hub_material/dandelion","type":"minecraft:item"}],"rolls":1}],"random_sequence":"minecraft:blocks/potted_dandelion","type":"minecraft:block"}

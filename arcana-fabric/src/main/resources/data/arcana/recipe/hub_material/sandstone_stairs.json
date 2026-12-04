@@ -1,0 +1,20 @@
+{
+  "category": "building",
+  "key": {
+    "#": [
+      "arcana:hub_extended/chiseled_sandstone",
+      "arcana:hub_material/cut_sandstone",
+      "arcana:hub_material/sandstone"
+    ]
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "arcana:hub_extended/sandstone_stairs"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,16 @@
+{
+  "category": "redstone",
+  "group": "wooden_trapdoor",
+  "key": {
+    "#": "arcana:hub_material/dark_oak_planks"
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 2,
+    "id": "arcana:hub_restored/dark_oak_trapdoor"
+  },
+  "type": "minecraft:crafting_shaped"
+}

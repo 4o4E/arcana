@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.decor.material.tiles.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "HubChestMixins$Pairing",
+    "HubChestMixins$Combine",
+    "HubTileCommandMixins$Mode",
+    "HubTileCommandMixins$Sequence",
+    "HubTileCommandMixins$Edit",
+    "HubTileInteractionMixins$Menus",
+    "HubTileInteractionMixins$AnalogOutput",
+    "HubTileInteractionMixins$WireSupport",
+    "HubTileInteractionMixins$RecordInsertion",
+    "HubTileInteractionMixins$AllayDance",
+    "HubTileInteractionMixins$ParrotDance",
+    "HubTileInteractionMixins$CatSeats",
+    "HubTileInteractionMixins$GolemStorage",
+    "HubTileInteractionMixins$PiglinRepellent",
+    "HubTileInteractionMixins$SpawnerEvents",
+    "HubTileWorkstationMixins$Lookup",
+    "HubTileWorkstationMixins$Membership"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

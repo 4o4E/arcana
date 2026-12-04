@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/gray_concrete",
+  "result": {
+    "id": "minecraft:gray_concrete_stairs"
+  },
+  "type": "minecraft:stonecutting"
+}

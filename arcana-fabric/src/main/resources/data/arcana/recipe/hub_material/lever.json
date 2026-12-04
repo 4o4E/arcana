@@ -1,0 +1,15 @@
+{
+  "category": "redstone",
+  "key": {
+    "#": "arcana:hub_material/cobblestone",
+    "X": "minecraft:stick"
+  },
+  "pattern": [
+    "X",
+    "#"
+  ],
+  "result": {
+    "id": "minecraft:lever"
+  },
+  "type": "minecraft:crafting_shaped"
+}

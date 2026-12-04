@@ -25,10 +25,12 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.TimeUnit;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
@@ -43,6 +45,7 @@ import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.main.GameConfig;
 import net.minecraft.client.quickplay.QuickPlay;
 import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -60,9 +63,13 @@ public final class PreviewDirector implements ClientModInitializer {
     private static final int SLOTS = BookProfile.SLOTS_PER_PAGE;
     private static final int MAX_BASIC_TRIALS = 16;
     private static final int BINDING_KEY = InputConstants.KEY_K;
+    private static final long CLASH_WINDOW_NANOS = TimeUnit.SECONDS.toNanos(3);
+    private static final long CLASH_FIRST_TAP = TimeUnit.MILLISECONDS.toNanos(320);
+    private static final long CLASH_LAST_TAP = TimeUnit.MILLISECONDS.toNanos(2200);
+    private static final long CLASH_TAP_INTERVAL = TimeUnit.MILLISECONDS.toNanos(90);
     private static volatile PreviewDirector instance;
 
-    private enum Phase { BOOT, SMOKE, WORLD, STAGE, BASIC, CLASH, BOOK_OPEN, BOOK, WHEEL_READY, WHEEL, CANCEL, SPELLS, FLUSH, STOPPED }
+    private enum Phase { BOOT, SMOKE, WORLD, STAGE, FIRST_PERSON, BASIC, CLASH, BOOK_OPEN, BOOK, WHEEL_READY, WHEEL, CANCEL, RIDING, FLUSH, STOPPED }
     private enum BookStep { PAGE, PAGE_ACK, SHORT, SHORT_CHECK, INVALID, VALID, DRAG_MOVE, DRAG_RELEASE,
         INVALID_CHECK, EQUIP_ACK, KEYCAP, KEY_PRESS, KEY_RELEASE, BOUND, CLOSE }
     private record HitTarget(IronGolem entity, float initialHealth) { }
@@ -72,10 +79,38 @@ public final class PreviewDirector implements ClientModInitializer {
     private record FinisherLaunch(FinisherStart start, long tick, Vec3 origin, Vec3 direction, int count) { }
     private record CapturedFinisher(int variant, String section, long delay) { }
     private record Point(double x, double y) { }
+    private record ClashWindow(int round, int next, boolean finished, long nanos) { }
+
+    private static final class ClashRender {
+        int frames;
+        float first, last = 1, pulse;
+        boolean invalid, quietAtStart, quietAfterPulse;
+
+        void sample(int key, int expected, float remaining, float flash, boolean tapped) {
+            if (key != expected || !Float.isFinite(remaining) || remaining < 0 || remaining > 1
+                    || remaining > last + .00001f || !Float.isFinite(flash) || flash < 0 || flash > 1
+                    || !tapped && flash > 0) invalid = true;
+            if (frames++ == 0) first = remaining;
+            last = remaining;
+            quietAtStart |= !tapped && flash == 0;
+            pulse = Math.max(pulse, flash);
+            quietAfterPulse |= tapped && pulse >= .2f && flash == 0;
+        }
+
+        boolean valid() {
+            return !invalid && frames >= 8 && first >= .75f && last <= .23f
+                    && first - last >= .6f && quietAtStart && pulse >= .2f && quietAfterPulse;
+        }
+
+        @Override public String toString() {
+            return "frames=" + frames + " remaining=" + first + "->" + last + " pulse=" + pulse
+                    + " quietAtStart=" + quietAtStart + " quietAfterPulse=" + quietAfterPulse + " invalid=" + invalid;
+        }
+    }
 
     private final boolean smoke = Boolean.getBoolean("arcana.preview.smoke");
-    private final boolean recordSpells = Boolean.getBoolean("arcana.preview.spells");
-    private SpellTakes spellTakes;
+    private final boolean ridingMode = Boolean.getBoolean("arcana.preview.riding");
+    private RidingPreview riding;
     private volatile Phase phase = Phase.BOOT;
     private long phaseStart = System.nanoTime();
     private int age;
@@ -105,10 +140,13 @@ public final class PreviewDirector implements ClientModInitializer {
     private boolean clashStarted, winningMotion;
     private long clashMatch;
     private int round = -1;
-    private int direction;
-    private int promptedAt, tapsThisRound, totalTaps;
+    private int direction, tapsThisRound, totalTaps;
+    private long promptedAtNanos, nextTapNanos;
     private int heldArrow = -1;
     private int clashEnded = -1;
+    private ClashRender clashRender;
+    private final ConcurrentLinkedQueue<ClashWindow> clashWindows = new ConcurrentLinkedQueue<>();
+    private Object serverClashRounds; // Integrated server thread only.
 
     private CompletableFuture<ItemStack> bookOpen;
     private CompletableFuture<Void> wandRestore;
@@ -135,6 +173,7 @@ public final class PreviewDirector implements ClientModInitializer {
     public void onInitializeClient() {
         instance = this;
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+        if (ridingMode) ServerTickEvents.END_SERVER_TICK.register(RidingPreview::observeServerTick);
     }
 
     private void tick(Minecraft client) {
@@ -149,15 +188,16 @@ public final class PreviewDirector implements ClientModInitializer {
                 }
                 case WORLD -> awaitWorld(client);
                 case STAGE -> awaitStage(client);
-                case BASIC -> basics(client);
+                case FIRST_PERSON, BASIC -> basics(client);
                 case CLASH -> clash(client);
                 case BOOK_OPEN -> awaitBook(client);
                 case BOOK -> book(client);
                 case WHEEL_READY -> openWheel(client);
                 case WHEEL -> wheel(client);
                 case CANCEL -> cancel(client);
-                case SPELLS -> {
-                    if (spellTakes.tick(client)) finish(spellTakes.failure());
+                case RIDING -> {
+                    timeout(85, "Isolated chair/broom check did not finish");
+                    if (riding.tick(client)) finish(null);
                 }
                 case FLUSH -> flush(client);
                 case STOPPED -> { }
@@ -188,22 +228,6 @@ public final class PreviewDirector implements ClientModInitializer {
         require(worldId.matches("arcana-preview(?:-[a-zA-Z0-9_-]+)?"), "Not a reserved preview save ID: " + worldId);
         Path saves = client.gameDirectory.toPath().toRealPath().resolve("saves");
         Path world = client.getLevelSource().getLevelPath(worldId);
-        if (recordSpells && !Files.exists(world)) {
-            save = world.toAbsolutePath().normalize();
-            require(save.equals(saves.resolve(worldId)), "The fresh spell fixture must stay in this client's saves");
-            client.options.renderDistance().set(4);
-            client.options.simulationDistance().set(5);
-            begin(Phase.WORLD, null);
-            client.createWorldOpenFlows().createFreshLevel(worldId,
-                    new net.minecraft.world.level.LevelSettings("Arcana Spell Takes", GameType.CREATIVE,
-                            net.minecraft.world.level.LevelSettings.DifficultySettings.DEFAULT, true,
-                            net.minecraft.world.level.WorldDataConfiguration.DEFAULT),
-                    new net.minecraft.world.level.levelgen.WorldOptions(3123, false, false),
-                    lookup -> lookup.lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET)
-                            .getOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.FLAT).value().createWorldDimensions(),
-                    client.gui.screen());
-            return;
-        }
         save = world.toRealPath();
         require(save.equals(saves.resolve(worldId)) && Files.isRegularFile(save.resolve("level.dat"), LinkOption.NOFOLLOW_LINKS),
                 "The copied local preview save is missing or resolves outside this client's saves: " + save);
@@ -244,8 +268,13 @@ public final class PreviewDirector implements ClientModInitializer {
             return;
         }
         owner = client.player.getUUID();
-        preparing = onServer(() -> MagicStage.prepare(serverPlayer(), save));
-        begin(Phase.STAGE, null);
+        if (ridingMode) {
+            riding = new RidingPreview(server, owner, save);
+            begin(Phase.RIDING, null);
+        } else {
+            preparing = onServer(() -> MagicStage.prepare(serverPlayer(), save));
+            begin(Phase.STAGE, null);
+        }
     }
 
     private void awaitStage(Minecraft client) {
@@ -263,14 +292,9 @@ public final class PreviewDirector implements ClientModInitializer {
         }
         if (++settled < 12) return;
         require(client.isWindowActive(), "Hidden capture must simulate Minecraft's active flag for real inputs");
-        if (recordSpells) {
-            spellTakes = new SpellTakes(server, owner, stage);
-            begin(Phase.SPELLS, null);
-            return;
-        }
-        client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        client.options.setCameraType(CameraType.FIRST_PERSON);
         preparingTarget = prepareTarget(null);
-        begin(Phase.BASIC, null);
+        begin(Phase.FIRST_PERSON, null);
     }
 
     private CompletableFuture<HitTarget> prepareTarget(HitTarget old) {
@@ -281,18 +305,29 @@ public final class PreviewDirector implements ClientModInitializer {
         });
     }
 
+    private boolean basicPhase() { return phase == Phase.FIRST_PERSON || phase == Phase.BASIC; }
+
     private void basics(Minecraft client) throws IOException {
+        boolean firstPerson = phase == Phase.FIRST_PERSON;
         require(ArcanaClient.worldInput(client), "Real world input became unavailable during basic combat");
-        timeout(240, "Both real third-person four-hit finisher variants did not complete");
+        require(client.options.getCameraType().isFirstPerson() == firstPerson, "Capture camera changed unexpectedly");
+        timeout(firstPerson ? 40 : 240, firstPerson ? "Real first-person four-hit combo did not complete"
+                : "Both real third-person four-hit finisher variants did not complete");
         if (basicSection == null) {
             if (!preparingTarget.isDone()) return;
             hitTarget = preparingTarget.join();
             if (!(client.level.getEntity(hitTarget.entity().getId()) instanceof IronGolem)) return;
             targetHealth = hitTarget.initialHealth();
-            basicSection = String.format(Locale.ROOT, "basic-%02d", ++basicTrial);
-            castingFrom = age + 18;
+            basicSection = firstPerson ? "first-person" : String.format(Locale.ROOT, "basic-%02d", ++basicTrial);
+            castingFrom = age + (firstPerson ? 36 : 18);
             PreviewCapture.section(basicSection);
             System.out.println("ARCANA_PREVIEW_SECTION " + basicSection);
+            if (firstPerson) {
+                var model = client.player.getMainHandItem().get(DataComponents.ITEM_MODEL);
+                require(model != null, "Owner wand lacks its real item model");
+                System.out.println("ARCANA_PREVIEW_FP_IDLE model=" + model + " hand="
+                        + client.player.getMainArm().name().toLowerCase(Locale.ROOT));
+            }
         }
         if (castsSent != hitsSeen) {
             require(age - lastCast < 36, "Trial " + basicTrial + ": no real motion and damage for basic cast " + castsSent);
@@ -303,7 +338,8 @@ public final class PreviewDirector implements ClientModInitializer {
                     healthCheck = null;
                     if (health < targetHealth) {
                         hitsSeen++;
-                        System.out.println("ARCANA_PREVIEW_BASIC_HIT trial=" + basicTrial + " combo=" + (hitsSeen - 1)
+                        System.out.println("ARCANA_PREVIEW_BASIC_HIT chapter=" + basicSection + " trial=" + basicTrial
+                                + " combo=" + (hitsSeen - 1)
                                 + " target=" + hitTarget.entity().getId() + " health=" + targetHealth + "->" + health);
                         targetHealth = health;
                     }
@@ -322,9 +358,16 @@ public final class PreviewDirector implements ClientModInitializer {
                         && launch.start().variant() == finisherVariant && launch.tick() - launch.start().tick() == 6
                         && launch.origin().isFinite() && launch.direction().isFinite() && launch.direction().lengthSqr() > .5,
                 "Finisher did not emit one real finite projectile exactly six server ticks after start: " + launch);
-        System.out.println("ARCANA_PREVIEW_FINISHER_LAUNCH trial=" + basicTrial + " variant=" + finisherVariant
-                + " start=" + launch.start().tick() + " release=" + launch.tick()
+        System.out.println("ARCANA_PREVIEW_FINISHER_LAUNCH chapter=" + basicSection + " trial=" + basicTrial
+                + " variant=" + finisherVariant + " start=" + launch.start().tick() + " release=" + launch.tick()
                 + " origin=" + launch.origin() + " direction=" + launch.direction());
+        if (firstPerson) {
+            System.out.println("ARCANA_PREVIEW_FP_DONE casts=4 hits=4");
+            client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            resetBasicTrial();
+            begin(Phase.BASIC, null);
+            return;
+        }
         if (capturedFinishers.stream().noneMatch(capture -> capture.variant() == finisherVariant)) {
             capturedFinishers.add(new CapturedFinisher(finisherVariant, basicSection, launch.tick() - launch.start().tick()));
         }
@@ -339,8 +382,12 @@ public final class PreviewDirector implements ClientModInitializer {
         }
         require(basicTrial < MAX_BASIC_TRIALS, "Server selected only one finisher variant in " + basicTrial + " real four-hit trials");
         PreviewCapture.section(null);
+        resetBasicTrial();
+    }
+
+    private void resetBasicTrial() {
         basicSection = null;
-        castsSent = combosSeen = hitsSeen = 0;
+        castsSent = combosSeen = hitsSeen = lastCast = lastMotion = 0;
         finisherVariant = -1;
         finisherStart = null;
         finisherLaunch = null;
@@ -370,15 +417,20 @@ public final class PreviewDirector implements ClientModInitializer {
         }
         if (duel != null && duel.isDone()) duel.join();
         if (age >= 120) require(clashStarted, "The player and dummy casts never produced a server QTE prompt");
+        long now = System.nanoTime();
+        long elapsed = now - promptedAtNanos;
         if (heldArrow >= 0) {
             keyboard(client, InputConstants.RELEASE, heldArrow);
             heldArrow = -1;
-        } else if (clashStarted && clashEnded < 0 && age - promptedAt >= 2) {
-            // Enter the game's own keyboard handler (including Arcana's production Mixin); no OS events or direct QTE packets.
+        } else if (clashStarted && clashEnded < 0 && elapsed >= CLASH_FIRST_TAP && elapsed <= CLASH_LAST_TAP
+                && now - nextTapNanos >= 0) {
+            // Leave a quiet lead-in and finish so the real renderer can show both pulse and recovery.
+            // Inputs still enter Minecraft's keyboard callback; only the server accepts or counts edges.
             heldArrow = ARROWS[direction];
             keyboard(client, InputConstants.PRESS, heldArrow);
             tapsThisRound++;
             totalTaps++;
+            nextTapNanos = now + CLASH_TAP_INTERVAL;
         }
         if (clashEnded >= 0 && age - clashEnded >= 32) {
             require(winningMotion, "No server-authorized player strike followed the completed clash");
@@ -648,14 +700,14 @@ public final class PreviewDirector implements ClientModInitializer {
     /** The observation hooks do not change the server decision, clock, or projectile. */
     public static void observeFinisherDecision(UUID owner, int duration, int variant) {
         var director = instance;
-        if (director != null && director.phase == Phase.BASIC && owner.equals(director.owner) && duration > 0) {
+        if (director != null && director.basicPhase() && owner.equals(director.owner) && duration > 0) {
             director.serverFinisherVariant = variant;
         }
     }
 
     public static void observeFinisherStart(UUID owner, int entity, ServerLevel level, long tick) {
         var director = instance;
-        if (director == null || director.phase != Phase.BASIC || !owner.equals(director.owner)) return;
+        if (director == null || !director.basicPhase() || !owner.equals(director.owner)) return;
         var last = director.finisherStart;
         director.finisherStart = new FinisherStart(level, entity, director.serverFinisherVariant, tick,
                 last == null ? 1 : last.count() + 1);
@@ -664,7 +716,7 @@ public final class PreviewDirector implements ClientModInitializer {
 
     public static void observeFinisherLaunch(UUID owner, int entity, ServerLevel level, long tick, Vec3 start, Vec3 look) {
         var director = instance;
-        if (director == null || director.phase != Phase.BASIC || !owner.equals(director.owner)) return;
+        if (director == null || !director.basicPhase() || !owner.equals(director.owner)) return;
         var reservation = director.finisherStart;
         if (reservation == null || reservation.level() != level || reservation.entity() != entity) return;
         var last = director.finisherLaunch;
@@ -674,7 +726,7 @@ public final class PreviewDirector implements ClientModInitializer {
     public static void observeFinisherMotion(int entity, int duration, int variant) {
         var director = instance;
         var player = Minecraft.getInstance().player;
-        if (director == null || director.phase != Phase.BASIC || player == null || entity != player.getId()) return;
+        if (director == null || !director.basicPhase() || player == null || entity != player.getId()) return;
         if (duration != 8 || variant < 0 || variant > 1 || director.combosSeen != 3 || director.castsSent != 4) {
             director.finish("Unexpected real finisher motion: trial=" + director.basicTrial
                     + " duration=" + duration + " variant=" + variant + " combo=" + director.combosSeen);
@@ -683,7 +735,8 @@ public final class PreviewDirector implements ClientModInitializer {
         director.finisherVariant = variant;
         director.combosSeen++;
         director.lastMotion = director.age;
-        System.out.println("ARCANA_PREVIEW_FINISHER_MOTION trial=" + director.basicTrial
+        if (director.phase == Phase.FIRST_PERSON) System.out.println("ARCANA_PREVIEW_FP_CAST combo=3");
+        System.out.println("ARCANA_PREVIEW_FINISHER_MOTION chapter=" + director.basicSection + " trial=" + director.basicTrial
                 + " combo=3 variant=" + variant + " ticks=" + duration + " entity=" + entity);
     }
 
@@ -722,15 +775,16 @@ public final class PreviewDirector implements ClientModInitializer {
         if (director == null || duration <= 0) return;
         var player = Minecraft.getInstance().player;
         if (player == null) return;
-        if (director.phase == Phase.SPELLS && entity == player.getId()) director.spellTakes.motion(id, duration, combo);
-        if (director.phase == Phase.BASIC && entity == player.getId() && id.equals("basic")) {
+        if (director.basicPhase() && entity == player.getId() && id.equals("basic")) {
             if (combo < 0 || combo >= 3 || combo != director.combosSeen || director.combosSeen >= director.castsSent) {
                 director.finish("Unexpected real basic Motion combo " + combo + ", expected " + director.combosSeen);
                 return;
             }
             director.combosSeen++;
             director.lastMotion = director.age;
-            System.out.println("ARCANA_PREVIEW_MOTION chapter=basic combo=" + combo + " ticks=" + duration + " entity=" + entity);
+            if (director.phase == Phase.FIRST_PERSON) System.out.println("ARCANA_PREVIEW_FP_CAST combo=" + combo);
+            System.out.println("ARCANA_PREVIEW_MOTION chapter=" + director.basicSection + " combo=" + combo
+                    + " ticks=" + duration + " entity=" + entity);
         } else if (director.phase == Phase.CLASH) {
             if (director.clashEnded >= 0 && entity == player.getId() && id.equals(MagicStage.DUEL_SPELL)) director.winningMotion = true;
             System.out.println("ARCANA_PREVIEW_MOTION chapter=clash spell=" + id + " ticks=" + duration + " entity=" + entity);
@@ -741,15 +795,51 @@ public final class PreviewDirector implements ClientModInitializer {
         }
     }
 
+    /** A read-only tap on completed server-side transitions, before the prompt packet is sent. */
+    public static void observeClashWindow(Object rounds, int previous, int next, boolean finished, long nanos) {
+        var director = instance;
+        if (director == null || director.phase != Phase.CLASH) return;
+        if (previous == -1 && director.serverClashRounds == null) director.serverClashRounds = rounds;
+        if (director.serverClashRounds == rounds) director.clashWindows.add(new ClashWindow(previous, next, finished, nanos));
+    }
+
+    /** Called after the production QTE ring and keycap issue their draw commands. */
+    public static void observeClashHud(int key, float remaining, float flash) {
+        var director = instance;
+        if (director == null || director.phase != Phase.CLASH || director.clashEnded >= 0 || director.clashRender == null) return;
+        director.clashRender.sample(key, director.direction, remaining, flash, director.tapsThisRound > 0);
+    }
+
+    private boolean verifyClashWindow(int endedRound, int next, boolean finished) {
+        var window = clashWindows.poll();
+        if (window == null || window.round() != endedRound || window.next() != next || window.finished() != finished) {
+            finish("QTE server transition does not match the real prompt: previous=" + endedRound + " next=" + next + " got=" + window);
+            return false;
+        }
+        if (endedRound < 0) return window.nanos() == 0;
+        if (window.nanos() < CLASH_WINDOW_NANOS || window.nanos() > CLASH_WINDOW_NANOS + TimeUnit.MILLISECONDS.toNanos(750)) {
+            finish("QTE did not settle after a three-second server window: " + window);
+            return false;
+        }
+        if (clashRender == null || !clashRender.valid()) {
+            finish("QTE countdown/pulse was not observed in the production renderer: round=" + endedRound + " " + clashRender);
+            return false;
+        }
+        System.out.println("ARCANA_PREVIEW_QTE_WINDOW round=" + endedRound + " server_nanos=" + window.nanos());
+        System.out.println("ARCANA_PREVIEW_QTE_HUD round=" + endedRound + " " + clashRender);
+        return true;
+    }
+
     public static void observePrompt(long match, int round, int key, int remaining, float progress, boolean active) {
         var director = instance;
         if (director == null || director.phase != Phase.CLASH) return;
         if (!active) {
             if (!director.clashStarted || director.clashMatch != match || director.clashEnded >= 0) return;
-            if (progress != 1.0f || director.tapsThisRound < 2) {
+            if (progress != 1.0f || director.tapsThisRound < 2 || round != director.round) {
                 director.finish("Native clash ended without beating the dummy (taps=" + director.totalTaps + ", progress=" + progress + ")");
                 return;
             }
+            if (!director.verifyClashWindow(round, round, true)) return;
             director.clashEnded = director.age;
             System.out.println("ARCANA_PREVIEW_QTE_COMPLETE match=" + match + " rounds=" + (round + 1)
                     + " taps=" + director.totalTaps + " progress=" + progress);
@@ -757,10 +847,11 @@ public final class PreviewDirector implements ClientModInitializer {
         }
         if (director.clashStarted && match == director.clashMatch && round == director.round) return;
         if (director.clashEnded >= 0 || director.clashStarted && match != director.clashMatch || key < 0 || key >= ARROWS.length
-                || remaining <= 0 || round != director.round + 1 || director.clashStarted && director.tapsThisRound < 2) {
+                || remaining != 60 || round != director.round + 1 || director.clashStarted && director.tapsThisRound < 2) {
             director.finish("Invalid native QTE prompt: match=" + match + " round=" + round + " remaining=" + remaining);
             return;
         }
+        if (!director.verifyClashWindow(director.round, round, false)) return;
         if (director.clashStarted) {
             System.out.println("ARCANA_PREVIEW_QTE_ROUND match=" + match + " round=" + director.round
                     + " taps=" + director.tapsThisRound + " server_progress=" + progress);
@@ -769,37 +860,23 @@ public final class PreviewDirector implements ClientModInitializer {
         director.clashMatch = match;
         director.round = round;
         director.direction = key;
-        director.promptedAt = director.age;
+        director.promptedAtNanos = director.nextTapNanos = System.nanoTime();
         director.tapsThisRound = 0;
+        director.clashRender = new ClashRender();
         System.out.println("ARCANA_PREVIEW_QTE_PROMPT match=" + match + " round=" + round + " direction=" + key + " ticks=" + remaining);
-    }
-
-    static SpellTakes activeSpellTakes() {
-        var director = instance;
-        return director != null && director.phase == Phase.SPELLS ? director.spellTakes : null;
     }
 
     public record CameraShot(Vec3 position, float yaw, float pitch) { }
 
     public static CameraShot cameraShot(float partialTick) {
         var director = instance;
-        if (director == null || director.stage == null) return null;
+        if (director == null) return null;
+        if (director.phase == Phase.RIDING) return director.riding.camera(partialTick);
+        if (director.stage == null) return null;
         Vec3 eye;
         Vec3 target;
         var stage = director.stage;
-        if (director.phase == Phase.SPELLS) {
-            String spell = director.spellTakes.currentSpell();
-            if ("periculum".equals(spell)) {
-                eye = stage.point(21, 15, 4);
-                target = stage.point(.5, 14, 3.5);
-            } else if ("protego_totalum".equals(spell)) {
-                eye = stage.point(9, 10, 8);
-                target = stage.point(.5, .75, 3.5);
-            } else {
-                eye = stage.point(6, 5, 5);
-                target = stage.point(.25, 2.15, -.65);
-            }
-        } else if (director.phase == Phase.BASIC) {
+        if (director.phase == Phase.BASIC) {
             eye = stage.point(3.65, 3.03, 7.85);
             target = stage.point(.25, 2.13, .15);
         } else if (director.phase == Phase.CLASH) {
@@ -825,6 +902,7 @@ public final class PreviewDirector implements ClientModInitializer {
 
     private void finish(String error) {
         if (phase == Phase.FLUSH || phase == Phase.STOPPED) return;
+        if (riding != null) riding.close(Minecraft.getInstance());
         failure = error;
         cancelLevel = null;
         begin(Phase.FLUSH, null);

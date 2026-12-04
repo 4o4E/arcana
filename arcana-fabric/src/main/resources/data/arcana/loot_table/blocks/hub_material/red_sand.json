@@ -1,0 +1,1 @@
+{"pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"name":"arcana:hub_material/red_sand","type":"minecraft:item"}],"rolls":1}],"random_sequence":"minecraft:blocks/red_sand","type":"minecraft:block"}

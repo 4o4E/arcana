@@ -1,0 +1,15 @@
+{
+  "category": "building",
+  "group": "wooden_slab",
+  "key": {
+    "#": "arcana:hub_extended/spruce_planks"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "arcana:hub_material/spruce_slab"
+  },
+  "type": "minecraft:crafting_shaped"
+}

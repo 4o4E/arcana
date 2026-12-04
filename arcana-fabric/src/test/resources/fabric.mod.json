@@ -7,6 +7,19 @@
   "entrypoints": {
     "fabric-gametest": [
       "dev.mcharry.arcana.effect.EffectGameTests",
+      "dev.mcharry.arcana.decor.extension.HubExtendedWorldGameTests",
+      "dev.mcharry.arcana.decor.furniture.FurnitureGameTests",
+      "dev.mcharry.arcana.decor.material.HubMaterialStaticWorldGameTests",
+      "dev.mcharry.arcana.decor.material.barrier.HubMaterialBarrierGameTests",
+      "dev.mcharry.arcana.decor.material.circuit.HubMaterialCircuitGameTests",
+      "dev.mcharry.arcana.decor.material.fixture.HubMaterialFixtureGameTests",
+      "dev.mcharry.arcana.decor.material.fluid.HubMaterialWaterGameTests",
+      "dev.mcharry.arcana.decor.material.plants.HubMaterialPlantGameTests",
+      "dev.mcharry.arcana.decor.material.spawnerdecor.HubSpawnerDecorationGameTests",
+      "dev.mcharry.arcana.decor.material.surface.HubMaterialSurfaceGameTests",
+      "dev.mcharry.arcana.decor.material.tiles.HubMaterialTileGameTests",
+      "dev.mcharry.arcana.decor.material.utility.HubMaterialUtilityGameTests",
+      "dev.mcharry.arcana.entity.BroomGameTests",
       "dev.mcharry.arcana.decor.restored.RestoredTrapdoorGameTests",
       "dev.mcharry.arcana.decor.restored.RestoredMineralGameTests",
       "dev.mcharry.arcana.decor.restored.RestoredPaletteGameTests"

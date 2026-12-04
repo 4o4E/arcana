@@ -1,0 +1,1 @@
+{"pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"modifier":{"include":["minecraft:custom_name"],"source":"block_entity","type":"minecraft:copy_components"},"name":"arcana:hub_material/brewing_stand","type":"minecraft:item"}],"rolls":1}],"random_sequence":"minecraft:blocks/brewing_stand","type":"minecraft:block"}

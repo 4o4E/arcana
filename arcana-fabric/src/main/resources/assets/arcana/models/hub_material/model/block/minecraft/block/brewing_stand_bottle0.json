@@ -1,0 +1,1 @@
+{"elements":[{"faces":{"north":{"texture":"#stand","uv":[0,0,8,16]},"south":{"texture":"#stand","uv":[8,0,0,16]}},"from":[8,0,8],"to":[16,16,8]}],"textures":{"particle":"arcana:block/hub_material/ee6ed42241f2444fff53c538abf97a71c6a3476c7d8f79c0f05e7a911065b8ea","stand":"arcana:block/hub_material/ee6ed42241f2444fff53c538abf97a71c6a3476c7d8f79c0f05e7a911065b8ea"}}

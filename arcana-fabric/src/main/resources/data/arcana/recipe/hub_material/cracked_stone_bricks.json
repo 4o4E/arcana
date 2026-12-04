@@ -1,0 +1,10 @@
+{
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "arcana:hub_material/stone_bricks",
+  "result": {
+    "id": "arcana:hub_extended/cracked_stone_bricks"
+  },
+  "type": "minecraft:smelting"
+}

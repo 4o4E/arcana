@@ -1,0 +1,14 @@
+{
+  "category": "building",
+  "key": {
+    "#": "arcana:hub_material/stone_brick_slab"
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "id": "minecraft:chiseled_stone_bricks"
+  },
+  "type": "minecraft:crafting_shaped"
+}

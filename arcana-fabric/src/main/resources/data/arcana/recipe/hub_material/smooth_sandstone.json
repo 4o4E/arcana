@@ -1,0 +1,10 @@
+{
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "arcana:hub_material/sandstone",
+  "result": {
+    "id": "arcana:hub_material/smooth_sandstone"
+  },
+  "type": "minecraft:smelting"
+}

@@ -1,0 +1,14 @@
+{
+  "key": {
+    "#": "arcana:hub_material/red_sandstone"
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:red_sandstone_wall"
+  },
+  "type": "minecraft:crafting_shaped"
+}

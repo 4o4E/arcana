@@ -1,0 +1,14 @@
+{
+  "key": {
+    "#": "arcana:hub_material/glass"
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 16,
+    "id": "arcana:hub_material/glass_pane"
+  },
+  "type": "minecraft:crafting_shaped"
+}

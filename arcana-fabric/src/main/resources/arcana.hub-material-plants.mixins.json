@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.decor.material.plants.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "HubPlantMixins$Pairing",
+    "HubPlantMixins$Bonemeal",
+    "HubPlantMixins$ItemComponents"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

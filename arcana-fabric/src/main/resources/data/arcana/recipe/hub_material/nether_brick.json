@@ -1,0 +1,9 @@
+{
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "arcana:hub_material/netherrack",
+  "result": {
+    "id": "minecraft:nether_brick"
+  },
+  "type": "minecraft:smelting"
+}

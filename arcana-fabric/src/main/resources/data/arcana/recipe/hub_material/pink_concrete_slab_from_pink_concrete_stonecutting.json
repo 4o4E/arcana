@@ -1,0 +1,8 @@
+{
+  "ingredient": "arcana:hub_material/pink_concrete",
+  "result": {
+    "count": 2,
+    "id": "minecraft:pink_concrete_slab"
+  },
+  "type": "minecraft:stonecutting"
+}

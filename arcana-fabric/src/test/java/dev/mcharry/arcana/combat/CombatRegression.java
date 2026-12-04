@@ -137,7 +137,12 @@ public final class CombatRegression {
         long deadline = start + ClashRounds.WINDOW_NANOS;
         long pace = ClashRounds.MIN_PRESS_INTERVAL_NANOS;
         check(!rounds.submit(0, 0, 0, 1, true, start - 1), "reject input before the first round");
+        check(rounds.remainingNanos(start) == 0, "no countdown before the first window");
         check(rounds.advance(start), "open the first window");
+        check(rounds.remainingNanos(start) == ClashRounds.WINDOW_NANOS, "snapshot starts at the shared opening");
+        check(rounds.remainingNanos(start + 1_500_000_000L) == 1_500_000_000L, "snapshot follows monotonic time across wrap");
+        check(rounds.remainingNanos(deadline - 1) == 1 && rounds.remainingNanos(deadline) == 0
+                && rounds.remainingNanos(deadline + 10) == 0, "snapshot reaches zero at the same exclusive deadline, even if a tick is delayed");
         int key = rounds.key();
         check(!rounds.submit(0, 0, key, 500, true, start - 1), "reject input before opening");
         check(!rounds.submit(0, 1, key, 500, true, start), "reject a future round");

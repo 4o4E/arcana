@@ -794,6 +794,8 @@ public final class Combat {
     }
 
     private static final class Clash {
+        private static final long CLOCK_INTERVAL_NANOS = 500_000_000L;
+
         final long id;
         final Projectile a;
         final Projectile b;
@@ -801,6 +803,7 @@ public final class Combat {
         final Vec3 contactB;
         final long start;
         final ClashRounds rounds;
+        private long lastClock;
 
         Clash(long id, Projectile a, Projectile b, Vec3 contactA, Vec3 contactB, long start, RandomGenerator random) {
             this.id = id;
@@ -842,6 +845,7 @@ public final class Combat {
                 }
                 send(true);
             }
+            if (changed || now - lastClock >= CLOCK_INTERVAL_NANOS) sendClock(System.nanoTime());
             if (changed || age % 2 == 0) {
                 SpellVisuals.clash(a.level, this, a.spell.id(), b.spell.id(), hand(a.caster), hand(b.caster), center(), (int) (age - ATTRACT_TICKS));
             }
@@ -856,6 +860,19 @@ public final class Combat {
         void sendSide(LivingEntity caster, boolean active, float progress) {
             if (caster instanceof ServerPlayer player && !player.hasDisconnected()) {
                 ArcanaNet.qte(player, id, Math.max(0, rounds.index()), rounds.key(), active ? ClashRounds.WINDOW_TICKS : 0, progress, active);
+            }
+        }
+
+        private void sendClock(long now) {
+            lastClock = now;
+            long remaining = rounds.remainingNanos(now);
+            sendClockSide(a.caster, remaining);
+            sendClockSide(b.caster, remaining);
+        }
+
+        private void sendClockSide(LivingEntity caster, long remaining) {
+            if (caster instanceof ServerPlayer player && !player.hasDisconnected()) {
+                ArcanaNet.qteClock(player, id, rounds.index(), remaining);
             }
         }
     }

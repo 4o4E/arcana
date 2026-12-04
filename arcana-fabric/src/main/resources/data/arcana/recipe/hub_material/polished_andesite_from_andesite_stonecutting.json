@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/andesite",
+  "result": {
+    "id": "arcana:hub_material/polished_andesite"
+  },
+  "type": "minecraft:stonecutting"
+}

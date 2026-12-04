@@ -15,8 +15,7 @@ from zipfile import BadZipFile, ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_hub_decoration_assets import (PROJECT, asset, dump, identifier, parse_props, state_key)
-from build_hub_physical_assets import (PREFIX as PHYSICAL_PREFIX, RESTORED_PREFIX as PREFIX,
-                                      PhysicalArchive, item_model, merge_hub_tag)
+from build_hub_physical_assets import (RESTORED_PREFIX as PREFIX, PhysicalArchive, item_model, merge_hub_tag)
 
 MAP = 'arcana/hub-restored-map.json'
 LANG = 'assets/arcana_hub_restored/lang'
@@ -189,9 +188,10 @@ def recipes(archive, files):
             files[f'{RECIPE}/{name}.json'] = dump(recipe | {'ingredient': PREFIX + ore})
 
 
-def tag_members(archive, sources):
+def tag_members(archive, sources, items=None):
     tags = {}
     for kind in ('block', 'item'):
+        members_by_source = items if kind == 'item' and items is not None else sources
         base = TAG + kind + '/'
         paths = {path[len(base):-5]: path for path in archive.client_index if path.startswith(base) and path.endswith('.json')}
         resolving = set()
@@ -211,8 +211,8 @@ def tag_members(archive, sources):
                         found.update(resolve(path))
                     elif not isinstance(raw, dict) or raw.get('required', True):
                         raise ValueError(f'Unknown vanilla tag reference {ref} in {kind}/{name}')
-                elif ref in sources:
-                    found.add(sources[ref])
+                elif ref in members_by_source:
+                    found.add(members_by_source[ref])
             resolving.remove(name)
             return found
 
@@ -290,7 +290,7 @@ def sync(resources, owned_files, tags, check):
         path = resources / name
         if path.is_file():
             existing.add(name)
-        if (merged := merge_hub_tag(path, tags.get(name, ()), PHYSICAL_PREFIX)) is not None:
+        if (merged := merge_hub_tag(path, tags.get(name, ()), PREFIX)) is not None:
             files[name] = merged
     stale = sorted(existing - files.keys())
     changed = sorted(name for name, data in files.items()

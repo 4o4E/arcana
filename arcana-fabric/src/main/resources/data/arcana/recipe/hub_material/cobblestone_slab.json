@@ -1,0 +1,14 @@
+{
+  "category": "building",
+  "key": {
+    "#": "arcana:hub_material/cobblestone"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "arcana:hub_material/cobblestone_slab"
+  },
+  "type": "minecraft:crafting_shaped"
+}

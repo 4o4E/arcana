@@ -1,0 +1,17 @@
+{
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "arcana:hub_material/dark_oak_log",
+      "arcana:hub_material/dark_oak_wood",
+      "arcana:hub_material/stripped_dark_oak_log",
+      "arcana:hub_material/stripped_dark_oak_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "arcana:hub_material/dark_oak_planks"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

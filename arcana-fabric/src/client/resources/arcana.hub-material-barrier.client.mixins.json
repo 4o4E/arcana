@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.client.decor.material.barrier.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["BarrierDebugMixins$Marker", "BarrierDebugMixins$BoundingBox"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/stone",
+  "result": {
+    "id": "arcana:hub_material/cobblestone"
+  },
+  "type": "minecraft:stonecutting"
+}

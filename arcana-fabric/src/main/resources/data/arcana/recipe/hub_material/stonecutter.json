@@ -1,0 +1,14 @@
+{
+  "key": {
+    "#": "arcana:hub_material/stone",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " I ",
+    "###"
+  ],
+  "result": {
+    "id": "minecraft:stonecutter"
+  },
+  "type": "minecraft:crafting_shaped"
+}

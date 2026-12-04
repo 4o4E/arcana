@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/stone",
+  "result": {
+    "id": "minecraft:chiseled_stone_bricks"
+  },
+  "type": "minecraft:stonecutting"
+}

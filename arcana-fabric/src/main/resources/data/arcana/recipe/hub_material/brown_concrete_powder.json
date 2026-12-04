@@ -1,0 +1,20 @@
+{
+  "category": "building",
+  "group": "concrete_powder",
+  "ingredients": [
+    "minecraft:brown_dye",
+    "arcana:hub_material/sand",
+    "arcana:hub_material/sand",
+    "arcana:hub_material/sand",
+    "arcana:hub_material/sand",
+    "arcana:hub_material/gravel",
+    "arcana:hub_material/gravel",
+    "arcana:hub_material/gravel",
+    "arcana:hub_material/gravel"
+  ],
+  "result": {
+    "count": 8,
+    "id": "arcana:hub_material/brown_concrete_powder"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

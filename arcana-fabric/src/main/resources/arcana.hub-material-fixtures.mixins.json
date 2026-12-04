@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.decor.material.fixture.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "HubFixtureCobwebMixins$ToolRules",
+    "HubFixtureCobwebMixins$SpiderMovement",
+    "HubFixtureCobwebMixins$GolemSpawnSupport"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

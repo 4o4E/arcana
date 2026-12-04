@@ -188,6 +188,7 @@ public final class ArcanaClientLogicTest {
         check(!clash.active() && clash.key() < 0 && clash.edge(3, true) == null, "server end clears the prompt");
         clash.update(8, 0, 3, 60, 0, true, 80);
         check(new ClashPrompt.Edge(8, 0, 3, 1, true).equals(clash.edge(3, true)), "new match starts with fresh edges");
+        ClashHudRegression.verify();
     }
 
     private static void check(boolean condition, String message) {

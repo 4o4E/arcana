@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "minecraft:beacon": "arcana:hub_material/beacon",
+    "minecraft:brewing_stand": "arcana:hub_material/brewing_stand",
+    "minecraft:chain_command_block": "arcana:hub_material/chain_command_block",
+    "minecraft:chest": "arcana:hub_material/chest",
+    "minecraft:comparator": "arcana:hub_material/comparator",
+    "minecraft:conduit": "arcana:hub_material/conduit",
+    "minecraft:dispenser": "arcana:hub_material/dispenser",
+    "minecraft:dropper": "arcana:hub_material/dropper",
+    "minecraft:enchanting_table": "arcana:hub_material/enchanting_table",
+    "minecraft:furnace": "arcana:hub_material/furnace",
+    "minecraft:hopper": "arcana:hub_material/hopper",
+    "minecraft:jukebox": "arcana:hub_material/jukebox",
+    "minecraft:lectern": "arcana:hub_material/lectern",
+    "minecraft:oak_sign": "arcana:hub_material/oak_sign",
+    "minecraft:oak_wall_sign": "arcana:hub_material/oak_wall_sign",
+    "minecraft:soul_campfire": "arcana:hub_material/soul_campfire",
+    "minecraft:spawner": "arcana:hub_material/spawner",
+    "minecraft:trapped_chest": "arcana:hub_material/trapped_chest"
+  }
+}

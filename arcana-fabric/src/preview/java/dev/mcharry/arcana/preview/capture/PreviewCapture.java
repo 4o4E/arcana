@@ -2,8 +2,6 @@ package dev.mcharry.arcana.preview.capture;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.client.CameraType;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 
 import java.io.BufferedWriter;
@@ -36,8 +34,6 @@ public final class PreviewCapture {
 
     private static Path framesRoot;
     private static Section active;
-    private static Section alternate;
-    private static boolean sideCamera;
     private static boolean deadlineSet;
     private static long nextFrameNanos;
     private static int pending;
@@ -49,42 +45,27 @@ public final class PreviewCapture {
 
     /** Select a section or pause new requests with null. Pending frames retain their original section. */
     public static void section(String name) {
-        select(name, null);
-    }
-
-    /** Alternate shots in one live session; only switch after a frame has been accepted. */
-    public static void pairedSection(String name) {
-        select(name == null ? null : name + "-first-person", name == null ? null : name + "-third-person");
-        Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON);
-    }
-
-    private static void select(String name, String second) {
         synchronized (LOCK) {
             if (finishing) {
                 if (name == null) return;
                 throw new IllegalStateException("Arcana preview capture has already been finished");
             }
-            Section selected = getSection(name);
-            if (active != selected || alternate != null || second != null) {
+            Section selected = null;
+            if (name != null) {
+                String key = name.toLowerCase(Locale.ROOT);
+                if (!SECTION_NAME.matcher(name).matches() || WINDOWS_DEVICE_NAME.matcher(key).matches()) {
+                    throw new IllegalArgumentException("Invalid Arcana preview section: " + name);
+                }
+                selected = SECTIONS.computeIfAbsent(key, ignored -> new Section(name));
+                if (!selected.name.equals(name)) {
+                    throw new IllegalArgumentException("Arcana preview section has conflicting spelling: " + name);
+                }
+            }
+            if (active != selected) {
                 active = selected;
-                alternate = getSection(second);
-                sideCamera = false;
                 deadlineSet = false;
             }
         }
-    }
-
-    private static Section getSection(String name) {
-        if (name == null) return null;
-        String key = name.toLowerCase(Locale.ROOT);
-        if (!SECTION_NAME.matcher(name).matches() || WINDOWS_DEVICE_NAME.matcher(key).matches()) {
-            throw new IllegalArgumentException("Invalid Arcana preview section: " + name);
-        }
-        var section = SECTIONS.computeIfAbsent(key, ignored -> new Section(name));
-        if (!section.name.equals(name)) {
-            throw new IllegalArgumentException("Arcana preview section has conflicting spelling: " + name);
-        }
-        return section;
     }
 
     /** Stop scheduling new readbacks, then drain images and finalize timestamps without blocking the render thread. */
@@ -121,13 +102,6 @@ public final class PreviewCapture {
             if (active.requested == 0) active.firstFrameNanos = now;
             frame = new Frame(active, ++active.requested, now - active.firstFrameNanos);
             pending++;
-            if (alternate != null) {
-                Section next = alternate;
-                alternate = active;
-                active = next;
-                sideCamera = !sideCamera;
-                Minecraft.getInstance().options.setCameraType(sideCamera ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
-            }
         }
 
         try {

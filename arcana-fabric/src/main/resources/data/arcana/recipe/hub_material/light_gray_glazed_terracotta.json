@@ -1,0 +1,10 @@
+{
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "arcana:hub_material/light_gray_terracotta",
+  "result": {
+    "id": "arcana:hub_material/light_gray_glazed_terracotta"
+  },
+  "type": "minecraft:smelting"
+}

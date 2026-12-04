@@ -11,6 +11,18 @@
   },
   "mixins": [
     "arcana.effects.mixins.json",
+    "arcana.hub-extended.mixins.json",
+    "arcana.hub-material-blocks.mixins.json",
+    "arcana.hub-material-tiles.mixins.json",
+    "arcana.hub-material-surfaces.mixins.json",
+    "arcana.hub-material-circuits.mixins.json",
+    "arcana.hub-material-fixtures.mixins.json",
+    "arcana.hub-material-plants.mixins.json",
+    "arcana.hub-material-barrier.mixins.json",
+    "arcana.hub-material-utility.mixins.json",
+    {"config": "arcana.hub-material-barrier.client.mixins.json", "environment": "client"},
+    "arcana.hub-material-fluids.mixins.json",
+    {"config": "arcana.hub-material-fluids.client.mixins.json", "environment": "client"},
     "arcana.visual.mixins.json",
     {"config": "arcana.client.mixins.json", "environment": "client"}
   ],

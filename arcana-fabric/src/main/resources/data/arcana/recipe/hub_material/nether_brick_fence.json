@@ -1,0 +1,15 @@
+{
+  "key": {
+    "#": "minecraft:nether_brick",
+    "W": "arcana:hub_material/nether_bricks"
+  },
+  "pattern": [
+    "W#W",
+    "W#W"
+  ],
+  "result": {
+    "count": 6,
+    "id": "arcana:hub_material/nether_brick_fence"
+  },
+  "type": "minecraft:crafting_shaped"
+}

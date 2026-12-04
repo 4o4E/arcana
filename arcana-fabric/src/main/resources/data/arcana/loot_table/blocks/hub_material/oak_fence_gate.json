@@ -1,0 +1,1 @@
+{"pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"name":"arcana:hub_material/oak_fence_gate","type":"minecraft:item"}],"rolls":1}],"random_sequence":"minecraft:blocks/oak_fence_gate","type":"minecraft:block"}

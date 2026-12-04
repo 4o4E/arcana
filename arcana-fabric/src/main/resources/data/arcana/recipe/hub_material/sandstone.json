@@ -1,0 +1,14 @@
+{
+  "category": "building",
+  "key": {
+    "#": "arcana:hub_material/sand"
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": {
+    "id": "arcana:hub_material/sandstone"
+  },
+  "type": "minecraft:crafting_shaped"
+}

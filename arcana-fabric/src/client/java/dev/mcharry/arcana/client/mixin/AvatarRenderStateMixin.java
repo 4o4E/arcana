@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
 abstract class AvatarRenderStateMixin implements AvatarMotionState {
     @Unique private SpellMotionCatalog.Pose arcana$motionPose;
     @Unique private SpellMotionCatalog.AvatarPose arcana$thirdMotionPose;
+    @Unique private float arcana$broomRenderY;
 
     @Override
     public SpellMotionCatalog.Pose arcana$pose() { return arcana$motionPose; }
@@ -22,4 +23,10 @@ abstract class AvatarRenderStateMixin implements AvatarMotionState {
 
     @Override
     public void arcana$setThirdPose(SpellMotionCatalog.AvatarPose pose) { arcana$thirdMotionPose = pose; }
+
+    @Override
+    public float arcana$broomRenderY() { return arcana$broomRenderY; }
+
+    @Override
+    public void arcana$setBroomRenderY(float y) { arcana$broomRenderY = y; }
 }

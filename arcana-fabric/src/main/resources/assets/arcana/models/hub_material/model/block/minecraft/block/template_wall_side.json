@@ -1,0 +1,1 @@
+{"elements":[{"__comment":"wall","faces":{"down":{"cullface":"down","texture":"#wall"},"east":{"texture":"#wall"},"north":{"cullface":"north","texture":"#wall"},"up":{"texture":"#wall"},"west":{"texture":"#wall"}},"from":[5,0,0],"to":[11,14,8]}],"textures":{"particle":"#wall"}}

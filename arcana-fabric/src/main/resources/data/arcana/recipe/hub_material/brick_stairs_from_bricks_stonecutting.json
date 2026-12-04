@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/bricks",
+  "result": {
+    "id": "arcana:hub_material/brick_stairs"
+  },
+  "type": "minecraft:stonecutting"
+}

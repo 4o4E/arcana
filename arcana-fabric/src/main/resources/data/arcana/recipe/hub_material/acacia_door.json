@@ -1,0 +1,17 @@
+{
+  "category": "redstone",
+  "group": "wooden_door",
+  "key": {
+    "#": "arcana:hub_extended/acacia_planks"
+  },
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "arcana:hub_material/acacia_door"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -27,11 +27,11 @@ OLD_FLATS = tuple(BUILD / name / 'smoke-world' for name in ('server-smoke-2bf6o0
 INSTALL = Path('D:/game/MC/26.3')
 JDK = ROOT.parent / 'runtime/java25/bin'
 FFMPEG = ROOT.parent / 'paper/.setup-floo/pylibs/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe'
-ARCANA_VERSION = next(line.removeprefix('version=') for line in
-                      (ROOT / 'gradle.properties').read_text().splitlines() if line.startswith('version='))
+ARCANA_VERSION = '1.6.0'
 ARCANA_JAR = BUILD / 'libs' / f'arcana-{ARCANA_VERSION}.jar'
 DEFAULT_OUTPUT = ROOT / 'previews' / f'arcana-{ARCANA_VERSION}-preview.mp4'
-LEGACY_OUTPUTS = tuple(ROOT / 'previews' / f'arcana-{version}-preview.mp4' for version in ('1.3.0', '1.4.0'))
+DEFAULT_RIDING_OUTPUT = ROOT / 'previews' / f'arcana-{ARCANA_VERSION}-riding-preview.mp4'
+LEGACY_OUTPUTS = tuple(ROOT / 'previews' / f'arcana-{version}-preview.mp4' for version in ('1.3.0', '1.4.0', '1.5.0'))
 VERSION = 'fabric-loader-0.20.1-26.3'
 KNOT = 'net.fabricmc.loader.impl.launch.knot.KnotClient'
 MOD_ID = 'arcana_preview_test'
@@ -43,26 +43,32 @@ DIRECTOR_CONFIG = 'arcana-preview-director.mixins.json'
 DIRECTOR_PACKAGE = 'dev.mcharry.arcana.preview.director.mixin'
 CAPTURE_GUARDS = {
     'PreviewGlBackendMixin', 'PreviewWindowMixin', 'PreviewMinecraftMixin', 'PreviewGraphicsApiMixin',
-    'PreviewInputConstantsMixin', 'PreviewMessageBoxMixin',
+    'PreviewInputConstantsMixin', 'PreviewMessageBoxMixin', 'PreviewGlStabilityMixin',
 }
 DIRECTOR_OBSERVERS = {
     'PreviewArcanaStateMixin', 'PreviewBasicCancelTapMixin', 'PreviewMotionTapMixin', 'PreviewClashTapMixin',
     'PreviewCameraMixin', 'PreviewFinisherTapMixin', 'PreviewFinisherDecisionTapMixin', 'PreviewBookEquipTapMixin',
-    'PreviewIllustrationTapMixin',
-    'PreviewSpellTapMixin',
+    'PreviewIllustrationTapMixin', 'PreviewClashHudTapMixin', 'PreviewClashWindowTapMixin',
+    'PreviewRiderRenderTapMixin', 'PreviewBroomRenderTapMixin', 'PreviewBroomInterpolationTapMixin',
 }
 HIDDEN = 'ARCANA_PREVIEW_WINDOW_HIDDEN'
+OPENGL_DIRECT = 'ARCANA_PREVIEW_OPENGL_DIRECT_DRAW'
 COMPLETE = 'ARCANA_PREVIEW_COMPLETE'
 DEPENDENCIES = (
     ('renwu-0.4.0.jar', 'renwu', '2d2e3d8d51e419600c355d8bf911b6d4d11c485e59c7fd51f0c8327f85f133b6'),
     ('fabric-api-0.167.0+26.3.jar', 'fabric-api', 'ec6c9dbd884d68ae071fdc96cbdd91f2a5256bf3085a3b457e475827b31cad19'),
 )
 CHAPTERS = (
+    ('first-person', '第一人称 · 持杖待机与实战四连', 'FIRST-PERSON WAND & FOUR CASTS'),
     ('basic', '第三人称四连 · 两种真实终招', 'FOUR-HIT COMBO: BOTH FINISHERS'),
-    ('clash', '真实对波 QTE', 'LIVE CLASH QTE'),
+    ('clash', '真实对波 · 三秒环与按键反馈', 'CLASH QTE: 3-SECOND ROUNDS'),
     ('book', '法术书 · 短点、拖放与绑定', 'SPELLBOOK: CLICK, DRAG & BIND'),
     ('wheel', '当前页法术轮盘 · 同一图标', 'SHARED ICONS ON THE WHEEL'),
     ('cancel', '两发普攻互消', 'HEAD-ON BASIC CANCELLATION'),
+)
+RIDING_CHAPTERS = (
+    ('riding-chair', '单椅 · 入座、静坐与离座', 'CHAIR: MOUNT, SIT & DISMOUNT'),
+    ('riding-broom', '扫帚 · 前进、转向与松键', 'BROOM: FORWARD, TURN & RELEASE'),
 )
 WIDTH, HEIGHT, FPS = 960, 540, 24
 FRAME = re.compile(r'frame-(\d{6})\.png\Z')
@@ -179,7 +185,7 @@ def digest_arg(value):
     return value.lower()
 
 
-def stage_releases(mods, arcana_sha256):
+def stage_releases(mods, arcana_sha256, riding=False):
     frozen = (ARCANA_JAR, 'arcana', arcana_sha256)
     dependencies = ((QA / 'mods' / name, mod_id, expected) for name, mod_id, expected in DEPENDENCIES)
     releases = []
@@ -194,6 +200,11 @@ def stage_releases(mods, arcana_sha256):
             metadata = json.loads(jar.read('fabric.mod.json'))
             if metadata.get('id') != mod_id or (mod_id == 'arcana' and metadata.get('version') != ARCANA_VERSION):
                 raise PreviewError(f'Unexpected Fabric mod ID or Arcana version for {source}')
+            if riding and mod_id == 'arcana':
+                motion = 'dev/mcharry/arcana/client/AvatarMotionState.class'
+                interpolation = 'dev/mcharry/arcana/entity/ArcanaBroom$RideInterpolation.class'
+                if not {motion, interpolation}.issubset(jar.namelist()) or b'arcana$broomRenderY' not in jar.read(motion):
+                    raise PreviewError(f'Riding requires the final 1.6 JAR with network interpolation and its avatar model offset: {source}')
         releases.append(copy)
     print(f'Verified frozen {ARCANA_JAR.name}: SHA-256 {arcana_sha256}', flush=True)
     return releases
@@ -238,7 +249,7 @@ def check_preview_jar(path):
                 or config.get('compatibilityLevel') != 'JAVA_25'
                 or config.get('injectors', {}).get('defaultRequire') != 1
                 or not CAPTURE_GUARDS.issubset(mixins)):
-            raise PreviewError('The required mixin configuration must enable all six capture safety guards.')
+            raise PreviewError('The required capture mixins must include the hidden-window guards and direct OpenGL draw.')
         director_config = json.loads(jar.read(DIRECTOR_CONFIG))
         observers = director_config.get('client', [])
         if (director_config.get('required') is not True or director_config.get('package') != DIRECTOR_PACKAGE
@@ -257,6 +268,8 @@ def check_preview_jar(path):
         window = jar.read(class_entry(f'{MIXIN_PACKAGE}.PreviewWindowMixin'))
         if HIDDEN.encode('ascii') not in window or b'requireHidden' not in window:
             raise PreviewError('The hidden-window marker or safety check is absent from PreviewWindowMixin; not launching.')
+        if OPENGL_DIRECT.encode('ascii') not in jar.read(class_entry(f'{MIXIN_PACKAGE}.PreviewGlStabilityMixin')):
+            raise PreviewError('The proven direct-OpenGL marker is absent; not launching.')
         if COMPLETE.encode('ascii') not in jar.read(class_entry(DIRECTOR)):
             raise PreviewError('The preview director completion marker is absent; not launching.')
 
@@ -285,17 +298,12 @@ def build_preview(work, mods, classpath, releases):
                     entry = file.relative_to(folder).as_posix()
                     if entry in jar.namelist():
                         raise PreviewError(f'Conflicting preview JAR entry: {entry}')
-                    if entry == 'fabric.mod.json':
-                        manifest = json.loads(file.read_bytes())
-                        manifest['depends']['arcana'] = ARCANA_VERSION
-                        jar.writestr(entry, json.dumps(manifest))
-                    else:
-                        jar.write(file, entry)
+                    jar.write(file, entry)
     check_preview_jar(path)
     return path
 
 
-def write_launch_args(work, game, capture_dir, classpath, assets, index, smoke, *, extra_jvm=()):
+def write_launch_args(work, game, capture_dir, classpath, assets, index, smoke, riding=False):
     natives = game / 'natives'
     native_source = QA / 'natives'
     if not native_source.is_dir() or not any(native_source.rglob('SDL3.dll')):
@@ -324,9 +332,9 @@ def write_launch_args(work, game, capture_dir, classpath, assets, index, smoke, 
         '--enable-native-access=ALL-UNNAMED', '--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED',
         '-Dfile.encoding=UTF-8', '-Duser.language=zh', '-Duser.country=CN',
         '-Dminecraft.launcher.brand=ArcanaHiddenPreview', '-Dminecraft.launcher.version=1',
-        f'-Darcana.preview.output={capture_dir.as_posix()}', '-Darcana.preview.world=arcana-preview',
-        *(['-Darcana.preview.smoke=true'] if smoke else []),
-        *extra_jvm,
+        f'-Darcana.preview.output={capture_dir.as_posix()}',
+        f'-Darcana.preview.world={"arcana-preview-riding" if riding else "arcana-preview"}',
+        '-Darcana.preview.smoke=true' if smoke else ('-Darcana.preview.riding=true' if riding else '-Darcana.firstperson.gripTrace=true'),
         *native_flags, '-cp', ';'.join(path.as_posix() for path in classpath), KNOT,
         '--username', 'ArcanaPreview', '--uuid', '00000000000000000000000000000001', '--accessToken', '0',
         '--clientId', '00000000-0000-0000-0000-000000000000', '--xuid', '0',
@@ -398,7 +406,8 @@ def launch_hidden(work, game, launch, preview_jar, timeout):
     java = required(JDK / 'java.exe', 'Java 25 runtime')
     check_preview_jar(preview_jar)
     log = work / 'client.log'
-    hidden, complete, pending = False, False, b''
+    hidden = direct_draw = complete = False
+    pending = b''
     started = time.monotonic()
     deadline = started + timeout
     with ForegroundWatch() as watch, log.open('xb') as output, log.open('rb') as reader:
@@ -418,9 +427,11 @@ def launch_hidden(work, game, launch, preview_jar, timeout):
                 for line in lines:
                     if HIDDEN.encode('ascii') in line:
                         hidden = True
+                    if OPENGL_DIRECT.encode('ascii') in line:
+                        direct_draw = True
                     if COMPLETE.encode('ascii') in line:
-                        if not hidden:
-                            raise PreviewError(f'Director completed without a preceding hidden-window marker; see {log}')
+                        if not hidden or not direct_draw:
+                            raise PreviewError(f'Director completed without the hidden-window and direct-GL markers; see {log}')
                         if not complete:
                             deadline = min(deadline, time.monotonic() + 45)
                         complete = True
@@ -441,7 +452,83 @@ def launch_hidden(work, game, launch, preview_jar, timeout):
                 process.wait(timeout=15)
 
 
-def capture(smoke, timeout, arcana_sha256):
+def verify_first_person_trace(log):
+    idle = re.compile(r'\bARCANA_PREVIEW_FP_IDLE model=(arcana:wand(?:_[a-z0-9_.-]+)?) hand=(left|right)$')
+    cast = re.compile(r'\bARCANA_PREVIEW_FP_CAST combo=([0-3])$')
+    marker = 'ARCANA_FP_GRIP '
+    model = hand = None
+    combo = -1
+    idle_samples = 0
+    recovered = finished = complete = False
+    max_error = 0.0
+    moving_cast = [False] * 4
+    cast_samples = [0] * 4
+    with required(log, 'client log with real first-person grip evidence').open(encoding='utf-8', errors='replace') as lines:
+        for line_no, line in enumerate(lines, 1):
+            line = line.rstrip()
+            if COMPLETE in line:
+                complete = True
+            if match := idle.search(line):
+                if model is not None:
+                    raise PreviewError(f'{log}:{line_no}: duplicate first-person idle marker')
+                model, hand = match.groups()
+            elif model is not None and not finished:
+                if match := cast.search(line):
+                    if int(match[1]) != combo + 1:
+                        raise PreviewError(f'{log}:{line_no}: first-person server Motion arrived out of order')
+                    combo += 1
+                elif line.endswith('ARCANA_PREVIEW_FP_DONE casts=4 hits=4'):
+                    finished = True
+                elif marker in line:
+                    try:
+                        fields = dict(field.split('=', 1) for field in line.split(marker, 1)[1].split())
+                        equip, swing, pitch, yaw, roll, error = (float(fields[k]) for k in
+                                                                 ('equip', 'swing', 'pitch', 'yaw', 'roll', 'anchorError'))
+                        socket, axis = (tuple(map(float, fields[k].removeprefix('(').removesuffix(')').split(',')))
+                                        for k in ('socket', 'axis'))
+                        good = (fields['model'] == model and fields['hand'] == hand
+                                and fields['armSubmitted'] == fields['itemSubmitted'] == 'true'
+                                and len(socket) == len(axis) == 3
+                                and all(map(math.isfinite, (equip, swing, pitch, yaw, roll, error, *socket, *axis)))
+                                and -.001 <= equip <= 1.001 and -.001 <= swing <= 1.001 and 0 <= error <= .001
+                                and math.isclose(sum(v * v for v in axis), 1, abs_tol=.005))
+                        phase = fields['phase']
+                    except (KeyError, ValueError) as exc:
+                        raise PreviewError(f'{log}:{line_no}: malformed ARCANA_FP_GRIP trace') from exc
+                    if not good or phase not in {'idle', 'cast'} or phase == 'cast' and combo < 0:
+                        raise PreviewError(f'{log}:{line_no}: wrong arm/item submission or unstable grip: {line}')
+                    max_error = max(max_error, error)
+                    if phase == 'idle':
+                        if combo < 0 and equip <= .15:
+                            idle_samples += 1
+                        if combo == 3 and cast_samples[3] > 0:
+                            recovered = True
+                    else:
+                        cast_samples[combo] += 1
+                        moving_cast[combo] |= max(abs(pitch), abs(yaw), abs(roll)) > .25
+    if not (model and complete and finished and combo == 3 and recovered and idle_samples >= 2
+            and all(cast_samples) and all(moving_cast)):
+        raise PreviewError(f'Missing rendered first-person idle or moving grip on all four live casts in {log}: '
+                           f'idle={idle_samples}, cast_samples={cast_samples}, motion={moving_cast}, recovered={recovered}')
+    print(f'Verified production ARCANA_FP_GRIP: {model} {hand}, idle={idle_samples}, cast_samples={cast_samples}, '
+          f'max_anchor_error={max_error:.6g}', flush=True)
+
+
+def verify_riding_trace(log):
+    markers = ('ARCANA_PREVIEW_RIDE_CHAIR ', 'ARCANA_PREVIEW_RIDE_BROOM ', 'ARCANA_PREVIEW_RIDE_RENDER ', COMPLETE)
+    found = []
+    with required(log, 'client log with real riding evidence').open(encoding='utf-8', errors='replace') as stream:
+        for line in stream:
+            for marker in markers:
+                if marker in line:
+                    if marker == markers[2] and 'remote_client=false' not in line:
+                        raise PreviewError(f'Unexpected riding observer scope in {log}')
+                    found.append(marker)
+    if tuple(found) != markers:
+        raise PreviewError(f'Missing or out-of-order chair, broom, and paired local render evidence: {log}')
+
+
+def capture(smoke, timeout, arcana_sha256, riding=False):
     source = flat_fixture()
     classpath, assets, index = client_template()
     work = Path(tempfile.mkdtemp(prefix='arcana-preview-', dir=BUILD))
@@ -451,12 +538,14 @@ def capture(smoke, timeout, arcana_sha256):
     capture_dir.mkdir()
     mods = game / 'mods'
     mods.mkdir(parents=True)
-    releases = stage_releases(mods, arcana_sha256)
+    releases = stage_releases(mods, arcana_sha256, riding=riding)
     preview_jar = build_preview(work, mods, classpath, releases)
-    copy_isolated_tree(source, game / 'saves/arcana-preview', SKIP_WORLD)
-    launch = write_launch_args(work, game, capture_dir, classpath, assets, index, smoke)
+    copy_isolated_tree(source, game / 'saves' / ('arcana-preview-riding' if riding else 'arcana-preview'), SKIP_WORLD)
+    launch = write_launch_args(work, game, capture_dir, classpath, assets, index, smoke, riding=riding)
     launch_hidden(work, game, launch, preview_jar, timeout)
-    chapters = read_capture(capture_dir, smoke=smoke)
+    if not smoke:
+        (verify_riding_trace if riding else verify_first_person_trace)(work / 'client.log')
+    chapters = read_capture(capture_dir, smoke=smoke, riding=riding)
     print(f'Captured frames in {capture_dir}: '
           + ', '.join(f'{name}={len(frames)}' for name, (frames, _) in chapters.items()), flush=True)
     return capture_dir, chapters
@@ -513,7 +602,7 @@ def read_section(work, name):
 
 
 def finisher_sections(work):
-    report = required(work / 'finishers.tsv', 'Arcana 1.5 observed finisher report')
+    report = required(work / 'finishers.tsv', 'Arcana observed finisher report')
     rows = report.read_text(encoding='ascii').splitlines()
     if len(rows) != 3 or rows[0] != 'variant\tsection\temission_delay_ticks':
         raise PreviewError(f'Invalid finisher report: {report}')
@@ -523,10 +612,12 @@ def finisher_sections(work):
     return tuple(match[2] for match in observations)
 
 
-def read_capture(work, smoke=False):
+def read_capture(work, smoke=False, riding=False):
     if smoke:
         return {'smoke': read_section(work, 'smoke')}
-    # Keep the original five chapters; replay just the first witnessed four-hit combo per variant.
+    if riding:
+        return {name: read_section(work, name) for name, _, _ in RIDING_CHAPTERS}
+    # For the third-person chapter, replay the first witnessed four-hit combo per variant.
     clips = [read_section(work, name) for name in finisher_sections(work)]
     if png_dimensions(clips[0][0][0]) != png_dimensions(clips[1][0][0]):
         raise PreviewError('The two finisher takes have mismatched dimensions.')
@@ -572,6 +663,7 @@ def concat_file(path):
 
 
 def encode(work, chapters, output):
+    titles = RIDING_CHAPTERS if 'riding-chair' in chapters else CHAPTERS
     output.parent.mkdir(parents=True, exist_ok=True)
     encoding = ['-map', '0:v:0', '-an', '-sn', '-dn', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19',
                 '-pix_fmt', 'yuv420p', '-r', FPS, '-video_track_timescale', 24000]
@@ -580,7 +672,7 @@ def encode(work, chapters, output):
         font, chinese = title_font(stage)
         parts = []
         total = 0
-        for idx, (name, zh, en) in enumerate(CHAPTERS, 1):
+        for idx, (name, zh, en) in enumerate(titles, 1):
             frames, durations = chapters[name]
             card = f'{idx:02d}-card.mp4'
             segment = f'{idx:02d}-chapter.mp4'
@@ -634,14 +726,15 @@ def encode(work, chapters, output):
     print(f'Encoded {total / FPS:.1f} s at {FPS} fps from {work}: {output}', flush=True)
 
 
-def output_path(path):
+def output_path(path, riding=False):
     if path.suffix.lower() != '.mp4':
         raise PreviewError('Output must have an .mp4 extension.')
     if os.path.lexists(path):
         raise PreviewError(f'Output already exists; choose a new --output path: {path}')
     path = path.resolve()
-    if path in {legacy.resolve() for legacy in LEGACY_OUTPUTS}:
-        raise PreviewError('The Arcana 1.3 and 1.4 preview output paths are reserved.')
+    reserved = (*LEGACY_OUTPUTS, DEFAULT_OUTPUT) if riding else LEGACY_OUTPUTS
+    if path in {legacy.resolve() for legacy in reserved}:
+        raise PreviewError('This existing Arcana preview output path is reserved.')
     protected = (INSTALL, ROOT.parent / 'paper', ROOT.parent / 'fabric-server', QA,
                  FLAT.parent, *(path.parent for path in OLD_FLATS))
     if any(path.is_relative_to(directory.resolve()) for directory in protected):
@@ -654,36 +747,43 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--smoke', action='store_true', help='Capture the title screen in a short hidden run; do not encode.')
     mode.add_argument('--record', action='store_true', help='Record all chapters and encode the silent preview MP4.')
-    mode.add_argument('--encode', metavar='WORK_DIR', type=Path, help='Encode an existing full capture without launching Minecraft.')
+    mode.add_argument('--riding', action='store_true', help='Run the isolated chair and broom QA only; no second observer client.')
+    mode.add_argument('--encode', metavar='WORK_DIR', type=Path, help='Encode a completed 1.6 capture and its client.log without launching.')
     parser.add_argument('--arcana-sha256', metavar='SHA', type=digest_arg,
                         help=f'Centrally verified SHA-256 of {ARCANA_JAR.relative_to(ROOT)}; required to launch.')
-    parser.add_argument('--frames-only', action='store_true', help='With --record, keep frames but skip MP4 encoding.')
-    parser.add_argument('--output', type=Path, help=f'New MP4 output path (default: {DEFAULT_OUTPUT}).')
+    parser.add_argument('--frames-only', action='store_true', help='With --record or --riding, keep frames but skip MP4 encoding.')
+    parser.add_argument('--output', type=Path, help=f'New MP4 path (full: {DEFAULT_OUTPUT.name}, riding: {DEFAULT_RIDING_OUTPUT.name}).')
     parser.add_argument('--timeout', type=int, metavar='SECONDS', help='Client time limit (smoke 240 s, full 600 s).')
     args = parser.parse_args(argv)
     if not args.encode and not args.arcana_sha256:
-        parser.error('--smoke and --record require the centrally verified --arcana-sha256.')
+        parser.error('--smoke, --record and --riding require the centrally verified --arcana-sha256.')
     if args.encode and args.arcana_sha256:
-        parser.error('--arcana-sha256 is only used with --smoke or --record.')
-    if args.frames_only and not args.record:
-        parser.error('--frames-only requires --record.')
+        parser.error('--arcana-sha256 is used only when launching the isolated client.')
+    if args.frames_only and not (args.record or args.riding):
+        parser.error('--frames-only requires --record or --riding.')
     if args.output and (args.smoke or args.frames_only):
         parser.error('--output requires encoding.')
     if args.timeout is not None and (args.encode or not 20 <= args.timeout <= 1800):
-        parser.error('--timeout requires --smoke or --record and must be between 20 and 1800 seconds.')
+        parser.error('--timeout requires a launch mode and must be between 20 and 1800 seconds.')
     if os.name != 'nt':
         parser.error('Arcana preview requires Windows and the verified Windows client installation.')
     try:
-        target = output_path(args.output or DEFAULT_OUTPUT) if args.encode or (args.record and not args.frames_only) else None
-        if target:
-            ffmpeg_ready(ROOT)
+        riding = args.riding
         if args.encode:
             work = args.encode.resolve(strict=True)
             if not (work / 'frames').is_dir() and (work / 'capture').is_dir():
                 work = work / 'capture'
-            chapters = read_capture(work)
+            riding = any((work / 'frames' / name).is_dir() for name, _, _ in RIDING_CHAPTERS)
+        target = None
+        if args.encode or not (args.smoke or args.frames_only):
+            target = output_path(args.output or (DEFAULT_RIDING_OUTPUT if riding else DEFAULT_OUTPUT), riding=riding)
+            ffmpeg_ready(ROOT)
+        if args.encode:
+            log = work / 'client.log'
+            (verify_riding_trace if riding else verify_first_person_trace)(log if log.is_file() else work.parent / 'client.log')
+            chapters = read_capture(work, riding=riding)
         else:
-            work, chapters = capture(args.smoke, args.timeout or (240 if args.smoke else 600), args.arcana_sha256)
+            work, chapters = capture(args.smoke, args.timeout or (240 if args.smoke else 600), args.arcana_sha256, riding=riding)
         if target:
             encode(work, chapters, target)
     except (PreviewError, OSError, ValueError, KeyError, zipfile.BadZipFile, subprocess.SubprocessError) as exc:

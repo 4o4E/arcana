@@ -6,11 +6,13 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
 final class ArcanaHud {
-    private static final String[] DIRECTIONS = {"↑", "→", "↓", "←"};
+    private static final int RING_RADIUS = 29;
+    private static final int RING_SIZE = 2 * RING_RADIUS + 1;
+    private static final int[][] RING = ringAngles();
 
     private ArcanaHud() {}
 
-    static void draw(Minecraft client, GuiGraphicsExtractor gui, ArcanaNet.State state, ClashPrompt clash, float now) {
+    static void draw(Minecraft client, GuiGraphicsExtractor gui, ArcanaNet.State state, ClashPrompt clash) {
         if (client.player == null || !client.player.isAlive()) return;
         if (state != null && ArcanaClient.holdingWand(client)) {
             int x = gui.guiWidth() / 2;
@@ -23,10 +25,89 @@ final class ArcanaHud {
             bar(gui, x, y, 104, progress, 0xFF9E83F8);
         }
         if (!clash.active() || clash.key() < 0) return;
+        long now = System.nanoTime();
         int x = gui.guiWidth() / 2;
-        int y = Math.max(8, gui.guiHeight() / 2 - 37);
-        gui.centeredText(client.font, Component.literal(DIRECTIONS[clash.key()]), x, y, 0xFFFFF1C7);
+        int y = Math.max(RING_RADIUS + 2, gui.guiHeight() / 2 - 33);
+        drawClash(gui::fill, x, y, clash.key(), clash.remainingFraction(now), clash.pressFlash(now));
     }
+
+    static void drawClash(Fill fill, int x, int y, int key, float remaining, float flash) {
+        // The ring is time only: no score, and no changes from tapping.
+        float sweep = remaining * 360;
+        int light = mix(0xFFFFB96E, 0xFFD0ACFF, Math.min(1, remaining * 4));
+        for (int row = 0; row < RING_SIZE; row++) {
+            int yy = y + row - RING_RADIUS;
+            int run = 0, previous = 0;
+            for (int col = 0; col <= RING_SIZE; col++) {
+                int pixel = col == RING_SIZE ? -1 : RING[row][col];
+                int color = pixel == -1 ? 0 : pixel == -2 ? 0xE5191129 : pixel < sweep ? light : 0xDD493660;
+                if (color == previous) continue;
+                if (previous != 0) fill.rect(x + run - RING_RADIUS, yy, x + col - RING_RADIUS, yy + 1, previous);
+                run = col;
+                previous = color;
+            }
+        }
+
+        int inset = Math.round(3 * flash);
+        bevel(fill, x, y, 16 - inset, 14 - inset, mix(0xFF796498, 0xFFFFDFA1, flash));
+        bevel(fill, x, y, 14 - inset, 12 - inset, 0xF520172F);
+        // Passive LED: tied to the clock, not a key or an input target.
+        fill.rect(x - 3, y - 21, x + 4, y - 16, 0xEA20162E);
+        fill.rect(x - 1, y - 20, x + 2, y - 17, remaining > 0 ? 0xFFCCADFF : 0xFF49385F);
+
+        arrow(fill, x, y + 1, key, 0xFF120E20);
+        arrow(fill, x, y, key, 0xFFFFF1C7);
+    }
+
+    private static int[][] ringAngles() {
+        int[][] angles = new int[RING_SIZE][RING_SIZE];
+        for (int y = -RING_RADIUS; y <= RING_RADIUS; y++) {
+            for (int x = -RING_RADIUS; x <= RING_RADIUS; x++) {
+                int distance = x * x + y * y;
+                int pixel = -1;
+                if (distance >= 24 * 24 && distance <= RING_RADIUS * RING_RADIUS) {
+                    pixel = distance < 25 * 25 || distance > 28 * 28 ? -2
+                            : (int) (Math.toDegrees(Math.atan2(x, -y)) + 360) % 360;
+                }
+                angles[y + RING_RADIUS][x + RING_RADIUS] = pixel;
+            }
+        }
+        return angles;
+    }
+
+    private static void bevel(Fill fill, int x, int y, int rx, int ry, int color) {
+        fill.rect(x - rx + 2, y - ry, x + rx - 1, y - ry + 2, color);
+        fill.rect(x - rx, y - ry + 2, x + rx + 1, y + ry - 1, color);
+        fill.rect(x - rx + 2, y + ry - 1, x + rx - 1, y + ry + 1, color);
+    }
+
+    private static void arrow(Fill fill, int x, int y, int key, int color) {
+        for (int i = 0; i < 6; i++) arrowPart(fill, x, y, key, -i, i - 7, i + 1, i - 6, color);
+        arrowPart(fill, x, y, key, -2, -1, 3, 8, color);
+    }
+
+    private static void arrowPart(Fill fill, int x, int y, int key, int l, int t, int r, int b, int color) {
+        switch (key) {
+            case 0 -> fill.rect(x + l, y + t, x + r, y + b, color);
+            case 1 -> fill.rect(x + 1 - b, y + l, x + 1 - t, y + r, color);
+            case 2 -> fill.rect(x + 1 - r, y + 1 - b, x + 1 - l, y + 1 - t, color);
+            case 3 -> fill.rect(x + t, y + 1 - r, x + b, y + 1 - l, color);
+        }
+    }
+
+    private static int mix(int from, int to, float amount) {
+        int red = channel(from >> 16 & 255, to >> 16 & 255, amount);
+        int green = channel(from >> 8 & 255, to >> 8 & 255, amount);
+        int blue = channel(from & 255, to & 255, amount);
+        return 0xFF000000 | red << 16 | green << 8 | blue;
+    }
+
+    private static int channel(int from, int to, float amount) {
+        return Math.round(from + (to - from) * amount);
+    }
+
+    @FunctionalInterface
+    interface Fill { void rect(int left, int top, int right, int bottom, int color); }
 
     private static void bar(GuiGraphicsExtractor gui, int center, int y, int width, float value, int color) {
         int left = center - width / 2;

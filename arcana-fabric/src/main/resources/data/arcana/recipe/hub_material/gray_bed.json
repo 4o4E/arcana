@@ -1,0 +1,15 @@
+{
+  "group": "bed",
+  "key": {
+    "#": "arcana:hub_material/gray_wool",
+    "X": "#minecraft:planks"
+  },
+  "pattern": [
+    "###",
+    "XXX"
+  ],
+  "result": {
+    "id": "minecraft:gray_bed"
+  },
+  "type": "minecraft:crafting_shaped"
+}

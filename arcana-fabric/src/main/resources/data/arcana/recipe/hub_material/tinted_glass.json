@@ -1,0 +1,17 @@
+{
+  "category": "building",
+  "key": {
+    "G": "arcana:hub_material/glass",
+    "S": "minecraft:amethyst_shard"
+  },
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:tinted_glass"
+  },
+  "type": "minecraft:crafting_shaped"
+}

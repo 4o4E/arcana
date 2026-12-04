@@ -2,6 +2,7 @@ package dev.mcharry.arcana.preview.capture.mixin;
 
 import dev.mcharry.arcana.preview.capture.PreviewCapture;
 import dev.mcharry.arcana.preview.capture.PreviewWindowSafety;
+import dev.mcharry.arcana.preview.director.RidingPreview;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,6 +16,7 @@ abstract class PreviewMinecraftMixin {
     private void arcanaPreview$afterGameRender(CallbackInfo ci) {
         Minecraft client = (Minecraft) (Object) this;
         PreviewWindowSafety.requireHidden(client.getWindow().handle());
+        RidingPreview.afterRender();
         PreviewCapture.afterGameRender(client.gameRenderer.mainRenderTarget());
     }
 }

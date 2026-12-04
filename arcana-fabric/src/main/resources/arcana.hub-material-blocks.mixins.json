@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.decor.material.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "HubMaterialGrassMixins$Spread",
+    "HubMaterialGrassMixins$Bonemeal",
+    "HubMaterialGrassMixins$TallPlant",
+    "HubMaterialItemComponentsMixin",
+    "HubMaterialTransformMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

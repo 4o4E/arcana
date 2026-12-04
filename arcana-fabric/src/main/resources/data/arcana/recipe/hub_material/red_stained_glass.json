@@ -1,0 +1,18 @@
+{
+  "category": "building",
+  "group": "stained_glass",
+  "key": {
+    "#": "arcana:hub_material/glass",
+    "X": "minecraft:red_dye"
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "count": 8,
+    "id": "arcana:hub_material/red_stained_glass"
+  },
+  "type": "minecraft:crafting_shaped"
+}

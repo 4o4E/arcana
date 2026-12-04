@@ -1,0 +1,10 @@
+{
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "arcana:hub_material/cyan_terracotta",
+  "result": {
+    "id": "arcana:hub_material/cyan_glazed_terracotta"
+  },
+  "type": "minecraft:smelting"
+}

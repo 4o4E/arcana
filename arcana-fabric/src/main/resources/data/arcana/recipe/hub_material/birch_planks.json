@@ -1,0 +1,17 @@
+{
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "arcana:hub_material/birch_log",
+      "arcana:hub_material/birch_wood",
+      "arcana:hub_material/stripped_birch_log",
+      "arcana:hub_material/stripped_birch_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "arcana:hub_material/birch_planks"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

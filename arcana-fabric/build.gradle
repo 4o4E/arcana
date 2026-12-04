@@ -44,13 +44,35 @@ tasks.withType(JavaCompile).configureEach {
 
 var combatRegression = tasks.register('combatRegression', JavaExec) {
     dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath
+    classpath = files(sourceSets.test.output, sourceSets.test.compileClasspath)
     mainClass = 'dev.mcharry.arcana.combat.CombatRegression'
 }
 
 sourceSets.create('clientTest') {
     compileClasspath += sourceSets.client.output
-    runtimeClasspath += sourceSets.client.output
+    runtimeClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+}
+
+sourceSets.create('clientNativeTest') {
+    compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+    runtimeClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+}
+
+var firstPersonWandGripRegression = tasks.register('firstPersonWandGripRegression', JavaExec) {
+    classpath = sourceSets.clientNativeTest.runtimeClasspath
+    mainClass = 'dev.mcharry.arcana.client.FirstPersonWandGripRegression'
+    args projectDir.absolutePath
+}
+
+tasks.register('hubSpawnerDecorationRegression', JavaExec) {
+    classpath = sourceSets.clientNativeTest.runtimeClasspath
+    mainClass = 'dev.mcharry.arcana.client.decor.material.spawnerdecor.HubSpawnerDecorationRegression'
+    args projectDir.absolutePath, layout.buildDirectory.file('hub16-unused-spawners-audit.json').get().asFile.absolutePath
+}
+
+var clashHudRegression = tasks.register('clashHudRegression', JavaExec) {
+    classpath = sourceSets.clientTest.runtimeClasspath
+    mainClass = 'dev.mcharry.arcana.client.ClashHudRegression'
 }
 
 var clientRegression = tasks.register('clientRegression', JavaExec) {
@@ -73,19 +95,42 @@ var avatarMotionRegression = tasks.register('avatarMotionRegression', JavaExec) 
 
 var hubBlockRegression = tasks.register('hubBlockRegression', JavaExec) {
     dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath
+    classpath = files(sourceSets.test.output, sourceSets.test.compileClasspath)
     mainClass = 'dev.mcharry.arcana.decor.migration.HubBlockMigrationRegression'
+}
+
+var hubExtendedBlocksRegression = tasks.register('hubExtendedBlocksRegression', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.test.compileClasspath)
+    mainClass = 'dev.mcharry.arcana.decor.extension.HubExtendedBlocksRegression'
+}
+
+var hubMaterialBlocksRegression = tasks.register('hubMaterialBlocksRegression', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.test.compileClasspath)
+    mainClass = 'dev.mcharry.arcana.decor.material.HubMaterialBlocksRegression'
+}
+
+var hubMaterialFluidsRegression = tasks.register('hubMaterialFluidsRegression', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.test.compileClasspath)
+    mainClass = 'dev.mcharry.arcana.decor.material.fluid.HubMaterialFluidsRegression'
 }
 
 var bookRegression = tasks.register('bookRegression', JavaExec) {
     dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath
+    classpath = files(sourceSets.test.output, sourceSets.test.compileClasspath)
     mainClass = 'dev.mcharry.arcana.book.BookRegression'
 }
 
-tasks.named('test') { failOnNoDiscoveredTests = false }
+tasks.named('test') {
+    classpath = files(sourceSets.test.output, sourceSets.test.compileClasspath)
+    failOnNoDiscoveredTests = false
+}
 tasks.named('check') {
-    dependsOn combatRegression, clientRegression, spellBookUiRegression, avatarMotionRegression, hubBlockRegression, bookRegression
+    dependsOn combatRegression, clientRegression, spellBookUiRegression, avatarMotionRegression, clashHudRegression,
+            firstPersonWandGripRegression, hubBlockRegression, hubExtendedBlocksRegression, hubMaterialBlocksRegression,
+            hubMaterialFluidsRegression, bookRegression
 }
 
 ext.clientInstallModId = 'arcana'

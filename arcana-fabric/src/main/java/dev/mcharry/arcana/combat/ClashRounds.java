@@ -23,7 +23,7 @@ final class ClashRounds {
 
     ClashRounds(RandomGenerator random) {
         keys[0] = random.nextInt(4);
-        // An arrow change is the only visible indication that a new window has opened.
+        // Always prompt a different arrow when a new window opens.
         for (int i = 1; i < keys.length; i++) keys[i] = (keys[i - 1] + 1 + random.nextInt(3)) & 3;
     }
 
@@ -32,6 +32,12 @@ final class ClashRounds {
     int score() { return score; }
     float progress() { return (float) score / WIN_SCORE; }
     boolean finished() { return finished; }
+
+    /** Read-only snapshot of the same half-open window used for both sides' input. */
+    long remainingNanos(long now) {
+        if (index < 0 || finished) return 0;
+        return WINDOW_NANOS - Math.clamp(now - openedAt, 0L, WINDOW_NANOS);
+    }
 
     /** Returns true only for a counted press, not for releases or wrong directions. */
     boolean submit(int side, int round, int key, long sequence, boolean down, long now) {

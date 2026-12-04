@@ -1,0 +1,28 @@
+{
+  "category": "building",
+  "group": "wool",
+  "ingredients": [
+    "minecraft:cyan_dye",
+    [
+      "arcana:hub_material/black_wool",
+      "arcana:hub_material/blue_wool",
+      "arcana:hub_material/brown_wool",
+      "arcana:hub_material/gray_wool",
+      "arcana:hub_material/green_wool",
+      "arcana:hub_material/light_blue_wool",
+      "arcana:hub_material/light_gray_wool",
+      "arcana:hub_material/lime_wool",
+      "arcana:hub_material/magenta_wool",
+      "arcana:hub_material/orange_wool",
+      "arcana:hub_material/pink_wool",
+      "arcana:hub_material/purple_wool",
+      "arcana:hub_material/red_wool",
+      "arcana:hub_material/white_wool",
+      "arcana:hub_material/yellow_wool"
+    ]
+  ],
+  "result": {
+    "id": "arcana:hub_material/cyan_wool"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

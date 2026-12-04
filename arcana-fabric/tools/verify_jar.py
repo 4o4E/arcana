@@ -57,9 +57,32 @@ def verify_restored(jar, names, restored_map):
     print(f'ARCANA_RESTORED_JAR_OK: {len(sources)} native blocks, including seven stateful trapdoors')
 
 
-def verify(path, migration_map=None, physical_map=None, restored_map=None):
+def verify_extensions(jar, names, expected):
+    assert json.loads(jar.read('arcana/hub-extended-map.json')) == expected, 'extended block mapping differs'
+    sources = expected['sources']
+    required = {'lime_concrete', 'polished_diorite', 'jungle_button', 'sea_pickle', 'acacia_stairs', 'acacia_planks',
+                'cut_red_sandstone', 'obsidian', 'sponge', 'wet_sponge', 'sandstone_stairs'}
+    assert {'minecraft:' + key for key in required}.issubset(sources), 'missing requested Arcana materials'
+    assert 'dev/mcharry/arcana/decor/extension/HubExtendedBlocks.class' in names
+    for source, block in sources.items():
+        namespace, path = source.split(':', 1)
+        assert namespace == 'minecraft' and block == 'arcana:hub_extended/' + path, source
+        for asset in ('blockstates', 'items'):
+            assert f'assets/arcana/{asset}/hub_extended/{path}.json' in names, source
+        assert f'data/arcana/loot_table/blocks/hub_extended/{path}.json' in names, source
+    furniture = json.loads(jar.read('data/arcana/tags/block/furniture.json'))
+    ids = furniture['values']
+    assert furniture.get('replace') is False and len(ids) == len(set(ids)) == 26
+    assert all(block.startswith(('arcana:decor/', 'arcana:furniture/')) and
+               'assets/arcana/blockstates/' + block.split(':', 1)[1] + '.json' in names for block in ids)
+    print(f'ARCANA_HUB16_JAR_OK: {len(sources)} native terrain blocks and {len(ids)} real furniture states in the heightmap tag')
+
+
+def verify(path, migration_map=None, physical_map=None, restored_map=None, extended_map=None):
     verified_restored = json.loads(restored_map.read_text(encoding='utf-8')) if restored_map else None
-    restored_ids = set(verified_restored['sources'].values()) if verified_restored else set()
+    verified_extended = json.loads(extended_map.read_text(encoding='utf-8')) if extended_map else None
+    terrain_ids = {block for mapping in (verified_restored, verified_extended) if mapping
+                   for block in mapping['sources'].values()}
     with ZipFile(path) as jar:
         members = jar.namelist()
         names = set(members)
@@ -69,12 +92,15 @@ def verify(path, migration_map=None, physical_map=None, restored_map=None):
         for name in names:
             if name.startswith('data/minecraft/') and not name.endswith('/'):
                 block_tag = name.startswith('data/minecraft/tags/block/')
-                item_tag = bool(restored_ids) and name.startswith('data/minecraft/tags/item/')
+                item_tag = bool(terrain_ids) and name.startswith('data/minecraft/tags/item/')
+                furniture_tag = bool(verified_extended) and name == 'data/minecraft/tags/block/blocks_motion_no_leaves.json'
                 assert (block_tag or item_tag) and name.endswith('.json'), name
                 tag = json.loads(jar.read(name))
                 assert tag.get('replace') is False and isinstance(tag['values'], list), name
-                assert all(isinstance(v, str) and (v in restored_ids or block_tag and v.startswith('arcana:hub_block/'))
-                           for v in tag['values']), name
+                assert all(isinstance(v, str) and (v in terrain_ids or block_tag and v.startswith('arcana:hub_block/')
+                           or furniture_tag and v == '#arcana:furniture') for v in tag['values']), name
+                if furniture_tag:
+                    assert '#arcana:furniture' in tag['values'], 'missing furniture motion tag link'
         metadata = json.loads(jar.read('fabric.mod.json'))
         assert metadata['id'] == 'arcana' and metadata['depends']['minecraft'] == '26.3'
         for entrypoints in metadata['entrypoints'].values():
@@ -113,6 +139,8 @@ def verify(path, migration_map=None, physical_map=None, restored_map=None):
             verify_physical(jar, names, json.loads(physical_map.read_text(encoding='utf-8')))
         if verified_restored:
             verify_restored(jar, names, verified_restored)
+        if verified_extended:
+            verify_extensions(jar, names, verified_extended)
         print(f'ARCANA_JAR_OK: 44 spells, {len(gear)} catalog rows, {len(decorations)} decoration blocks, {audio} sound files')
         print('SHA-256:', sha256(path.read_bytes()).hexdigest())
 
@@ -123,5 +151,6 @@ if __name__ == '__main__':
     p.add_argument('--migration-map', type=Path, help='Registry/model mapping used to write a converted Paper copy')
     p.add_argument('--physical-map', type=Path, help='Mapping used for the native terrain block conversion')
     p.add_argument('--restored-map', type=Path, help='Mapping for stateful restored Hub blocks')
+    p.add_argument('--extended-map', type=Path, help='Mapping for the additional native Hub terrain blocks')
     args = p.parse_args()
-    verify(args.jar, args.migration_map, args.physical_map, args.restored_map)
+    verify(args.jar, args.migration_map, args.physical_map, args.restored_map, args.extended_map)

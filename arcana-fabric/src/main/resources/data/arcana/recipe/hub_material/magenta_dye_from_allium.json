@@ -1,0 +1,10 @@
+{
+  "group": "magenta_dye",
+  "ingredients": [
+    "arcana:hub_material/allium"
+  ],
+  "result": {
+    "id": "minecraft:magenta_dye"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

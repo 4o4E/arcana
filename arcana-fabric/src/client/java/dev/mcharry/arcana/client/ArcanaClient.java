@@ -6,6 +6,7 @@ import dev.mcharry.arcana.client.book.SpellBookScreen;
 import dev.mcharry.arcana.client.book.SpellKeyBindings;
 import dev.mcharry.arcana.client.book.WheelPage;
 import dev.mcharry.arcana.client.decor.HubDecorClient;
+import dev.mcharry.arcana.client.decor.material.spawnerdecor.HubSpawnerDecorationsClient;
 import dev.mcharry.arcana.client.decor.physical.HubPhysicalDecorClient;
 import dev.mcharry.arcana.client.entity.TrainingDummyRenderer;
 import dev.mcharry.arcana.entity.DecorationInteraction;
@@ -76,6 +77,8 @@ public final class ArcanaClient implements ClientModInitializer {
                 cancelWheel(client);
             }
         });
+        ClientPlayNetworking.registerGlobalReceiver(ArcanaNet.QteClock.TYPE, (payload, context) ->
+                CLASH.syncClock(payload.match(), payload.round(), payload.remainingNanos()));
         ClientPlayNetworking.registerGlobalReceiver(ArcanaNet.Motion.TYPE, (payload, context) -> {
             changeLevel(context.client().level);
             ClientMotion.receive(payload.entity(), payload.id(), payload.ticks(), payload.combo(),
@@ -101,12 +104,13 @@ public final class ArcanaClient implements ClientModInitializer {
                 (graphics, delta) -> {
                     Minecraft client = Minecraft.getInstance();
                     if (client.gui.screen() == null && client.gui.overlay() == null) {
-                        ArcanaHud.draw(client, graphics, state, CLASH, now(client));
+                        ArcanaHud.draw(client, graphics, state, CLASH);
                     }
                 });
         TrainingDummyRenderer.init();
         HubDecorClient.init();
         HubPhysicalDecorClient.init();
+        HubSpawnerDecorationsClient.init();
         EntityRendererRegistry.register(DecorationInteraction.TYPE, NoopRenderer::new);
     }
 

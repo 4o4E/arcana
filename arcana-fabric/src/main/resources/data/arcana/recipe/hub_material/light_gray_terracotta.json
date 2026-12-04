@@ -1,0 +1,18 @@
+{
+  "category": "building",
+  "group": "stained_terracotta",
+  "key": {
+    "#": "arcana:hub_material/terracotta",
+    "X": "minecraft:light_gray_dye"
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "count": 8,
+    "id": "arcana:hub_material/light_gray_terracotta"
+  },
+  "type": "minecraft:crafting_shaped"
+}

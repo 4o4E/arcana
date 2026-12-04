@@ -1,0 +1,15 @@
+{
+  "category": "building",
+  "key": {
+    "#": "arcana:hub_material/stone"
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": {
+    "count": 4,
+    "id": "arcana:hub_material/stone_bricks"
+  },
+  "type": "minecraft:crafting_shaped"
+}

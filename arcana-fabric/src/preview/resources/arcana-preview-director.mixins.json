@@ -11,8 +11,12 @@
     "PreviewBookEquipTapMixin",
     "PreviewIllustrationTapMixin",
     "PreviewClashTapMixin",
-    "PreviewCameraMixin",
-    "PreviewSpellTapMixin"
+    "PreviewClashHudTapMixin",
+    "PreviewClashWindowTapMixin",
+    "PreviewRiderRenderTapMixin",
+    "PreviewBroomRenderTapMixin",
+    "PreviewBroomInterpolationTapMixin",
+    "PreviewCameraMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

@@ -1,0 +1,12 @@
+{
+  "category": "building",
+  "ingredients": [
+    "arcana:hub_extended/diorite",
+    "arcana:hub_material/cobblestone"
+  ],
+  "result": {
+    "count": 2,
+    "id": "arcana:hub_material/andesite"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

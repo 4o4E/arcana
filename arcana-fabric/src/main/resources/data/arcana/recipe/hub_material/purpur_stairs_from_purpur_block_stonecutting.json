@@ -1,0 +1,7 @@
+{
+  "ingredient": "arcana:hub_material/purpur_block",
+  "result": {
+    "id": "arcana:hub_material/purpur_stairs"
+  },
+  "type": "minecraft:stonecutting"
+}

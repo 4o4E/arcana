@@ -1,0 +1,14 @@
+{
+  "group": "boat",
+  "key": {
+    "#": "arcana:hub_material/dark_oak_planks"
+  },
+  "pattern": [
+    "# #",
+    "###"
+  ],
+  "result": {
+    "id": "minecraft:dark_oak_boat"
+  },
+  "type": "minecraft:crafting_shaped"
+}

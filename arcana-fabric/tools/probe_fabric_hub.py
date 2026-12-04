@@ -99,12 +99,15 @@ def main():
     p.add_argument('--server', type=Path, required=True)
     p.add_argument('--java', type=Path, required=True)
     p.add_argument('--port', type=int, default=25566)
+    p.add_argument('--heap', default='2500M', help='Maximum heap for this disposable probe, e.g. 1400M')
     p.add_argument('--boots', type=int, choices=(1, 2), default=2)
     p.add_argument('--dimension', type=resource, action='append', required=True)
     p.add_argument('--entity', nargs=5, action='append', default=[], metavar=('DIMENSION', 'ID', 'X', 'Y', 'Z'))
     p.add_argument('--block', nargs=5, action='append', default=[], metavar=('DIMENSION', 'ID', 'X', 'Y', 'Z'))
     args = p.parse_args()
     server = args.server.resolve(strict=True)
+    if not re.fullmatch(r'[1-9]\d{2,3}M', args.heap):
+        p.error('Expected a heap in megabytes, e.g. 1400M.')
     if not (server / 'world' / '.arcana-paper-copy.json').is_file():
         p.error('Not the planned Paper world copy.')
     java = args.java.resolve(strict=True)
@@ -114,7 +117,7 @@ def main():
         probe.bind(('127.0.0.1', args.port))
 
     for boot in range(args.boots):
-        console = Console(server, java)
+        console = Console(server, java, heap=args.heap, java_args=('-Doshi.util.wmi.timeout=3500',))
         touched = set()
         try:
             console.wait_for(f'Starting Minecraft server on 127.0.0.1:{args.port}', timeout=150)

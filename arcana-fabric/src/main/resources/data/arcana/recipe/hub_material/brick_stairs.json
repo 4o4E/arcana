@@ -1,0 +1,16 @@
+{
+  "category": "building",
+  "key": {
+    "#": "arcana:hub_material/bricks"
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "arcana:hub_material/brick_stairs"
+  },
+  "type": "minecraft:crafting_shaped"
+}

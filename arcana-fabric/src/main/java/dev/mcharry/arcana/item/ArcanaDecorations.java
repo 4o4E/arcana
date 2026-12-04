@@ -1,5 +1,15 @@
 package dev.mcharry.arcana.item;
 
+import dev.mcharry.arcana.decor.extension.HubExtendedBlocks;
+import dev.mcharry.arcana.decor.furniture.HubFurnitureBlocks;
+import dev.mcharry.arcana.decor.material.HubMaterialBlocks;
+import dev.mcharry.arcana.decor.material.circuit.HubMaterialCircuits;
+import dev.mcharry.arcana.decor.material.fixture.HubMaterialFixtures;
+import dev.mcharry.arcana.decor.material.fluid.HubMaterialFluids;
+import dev.mcharry.arcana.decor.material.plants.HubMaterialPlants;
+import dev.mcharry.arcana.decor.material.surface.HubMaterialSurfaces;
+import dev.mcharry.arcana.decor.material.tiles.HubMaterialBlockEntities;
+import dev.mcharry.arcana.decor.material.utility.HubMaterialUtilities;
 import dev.mcharry.arcana.decor.physical.HubPhysicalDecorations;
 import dev.mcharry.arcana.decor.restored.HubRestoredBlocks;
 import java.util.ArrayList;
@@ -42,12 +52,13 @@ final class ArcanaDecorations {
                     .sound(row[1].equals("wood") ? SoundType.WOOD : SoundType.STONE)
                     .noOcclusion().pushReaction(PushReaction.IMMOVEABLE);
             if (collision.isEmpty()) blockProperties.noCollision();
-            Block block = Registry.register(BuiltInRegistries.BLOCK, key,
-                    new DecorBlock(blockProperties, outline, collision, row[1].equals("wall")));
+            Block furniture = HubFurnitureBlocks.createAnchor(id, blockProperties, collision);
+            Block block = Registry.register(BuiltInRegistries.BLOCK, key, furniture != null ? furniture
+                    : new DecorBlock(blockProperties, outline, collision, row[1].equals("wall")));
             var itemProperties = new Item.Properties().useBlockDescriptionPrefix();
             items.add(id.equals("broom_rack")
                     ? ArcanaItems.register(id, p -> new BlockItem(block, p), itemProperties)
-                    : ArcanaItems.registerItem(id, p -> new BlockItem(block, p), itemProperties));
+                    : ArcanaItems.registerItem(id, p -> HubFurnitureBlocks.createItem(block, p), itemProperties));
         });
         var key = ResourceKey.create(Registries.CREATIVE_MODE_TAB, ArcanaItems.id("decorations"));
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, key, FabricCreativeModeTab.builder()
@@ -57,6 +68,15 @@ final class ArcanaDecorations {
                     items.forEach(output::accept);
                     HubPhysicalDecorations.items().forEach(output::accept);
                     HubRestoredBlocks.items().forEach(output::accept);
+                    HubExtendedBlocks.items().forEach(output::accept);
+                    HubMaterialBlocks.items().forEach(output::accept);
+                    HubMaterialBlockEntities.items().forEach(output::accept);
+                    HubMaterialSurfaces.items().forEach(output::accept);
+                    HubMaterialCircuits.items().forEach(output::accept);
+                    HubMaterialFixtures.items().forEach(output::accept);
+                    HubMaterialPlants.items().forEach(output::accept);
+                    HubMaterialUtilities.items().forEach(output::accept);
+                    HubMaterialFluids.items().forEach(output::accept);
                 })
                 .build());
     }
