@@ -2,9 +2,6 @@ const nav = document.querySelector('#catalog-nav');
 const menu = document.querySelector('#menu-toggle');
 const versions = document.querySelector('.versions-panel');
 const versionInputs = [...versions.querySelectorAll('input')];
-const dialog = document.querySelector('#media-dialog');
-const mediaContent = document.querySelector('#media-content');
-const zoom = document.querySelector('#media-zoom');
 const sections = [...document.querySelectorAll('[data-route-section]')];
 const routes = new Map(sections.flatMap(section => [
   [section.id, {section}],
@@ -30,7 +27,6 @@ function showRoute() {
   const requested = location.hash.slice(1);
   const id = routes.has(requested) ? requested : 'spells';
   const {section, entry} = routes.get(id);
-  if (dialog.open) dialog.close();
   if (active?.entry && active.entry !== entry) {
     for (const video of active.entry.querySelectorAll('video')) video.pause();
     active.entry.hidden = true;
@@ -91,39 +87,17 @@ filter.addEventListener('input', () => {
 function updateVersions(entry) {
   const selected = new Set(versionInputs.filter(input => input.checked).map(input => input.value));
   for (const body of entry.querySelectorAll('[data-version]')) {
-    body.hidden = !selected.has(body.dataset.version);
-    if (body.hidden) for (const video of body.querySelectorAll('video')) video.pause();
+    const hidden = !selected.has(body.dataset.version);
+    if (body.hidden === hidden) continue;
+    body.hidden = hidden;
+    for (const video of body.querySelectorAll('video')) {
+      if (body.hidden) video.pause();
+      else if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      else if (video.paused) video.play().catch(() => { /* Browser controls allow manual playback. */ });
+    }
   }
   entry.querySelector('table').hidden = selected.size === 0;
   entry.querySelector('[data-no-versions]').hidden = selected.size !== 0;
 }
 
 versions.addEventListener('change', () => updateVersions(active.entry));
-
-function setZoom(originalSize) {
-  zoom.setAttribute('aria-pressed', originalSize);
-  zoom.textContent = originalSize ? '适应窗口' : '原始尺寸';
-  mediaContent.classList.toggle('native-size', originalSize);
-}
-
-zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
-dialog.addEventListener('close', () => {
-  mediaContent.querySelector('video')?.pause();
-  mediaContent.replaceChildren();
-});
-
-document.querySelector('main').addEventListener('click', event => {
-  const trigger = event.target.closest('[data-enlarge]');
-  if (!trigger) return;
-  const original = trigger.closest('figure').querySelector('img, video');
-  const enlarged = original.cloneNode();
-  enlarged.removeAttribute('loading');
-  mediaContent.replaceChildren(enlarged);
-  document.querySelector('#media-title').textContent = trigger.dataset.enlarge;
-  setZoom(false);
-  dialog.showModal();
-  if (original instanceof HTMLVideoElement) {
-    original.pause();
-    if (original.currentTime) enlarged.currentTime = original.currentTime;
-  }
-});

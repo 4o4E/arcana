@@ -1,4 +1,4 @@
-"""Encode verified spell takes as full-resolution, same-session animated WebP pairs."""
+"""Encode verified spell takes as same-session dual-view MP4 pairs."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -7,13 +7,12 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from struct import unpack
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
 VIEWS = ('first-person', 'third-person')
 CATALOG = ROOT.parent / 'arcana-fabric/src/main/resources/arcana/spells.json'
-WIDTH, HEIGHT, FPS = 960, 540, 18
+WIDTH, HEIGHT, FPS = 960, 540, 24
 
 
 def witnessed(runs):
@@ -49,27 +48,6 @@ def ff(*args):
     subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', *map(str, args)], timeout=50, check=True)
 
 
-def animation_info(path):
-    with path.open('rb') as stream:
-        riff, length, kind = unpack('<4sI4s', stream.read(12))
-        if (riff, kind) != (b'RIFF', b'WEBP') or length + 8 != path.stat().st_size:
-            raise ValueError(f'Not a complete WebP file: {path}')
-        dimensions = None
-        frames = duration = 0
-        while header := stream.read(8):
-            chunk, size = unpack('<4sI', header)
-            end = stream.tell() + size + (size & 1)
-            if chunk == b'VP8X':
-                data = stream.read(10)
-                dimensions = tuple(1 + int.from_bytes(data[i:i + 3], 'little') for i in (4, 7))
-            elif chunk == b'ANMF':
-                data = stream.read(16)
-                frames += 1
-                duration += int.from_bytes(data[12:15], 'little')
-            stream.seek(end)
-    return dimensions, frames, duration / 1000
-
-
 def encode_pair(key, source, out, temp):
     lengths = []
     for view in VIEWS:
@@ -77,12 +55,15 @@ def encode_pair(key, source, out, temp):
         commands, duration = timeline(source / f'{key}-{view}')
         concat = temp / f'{stem}.ffconcat'
         concat.write_text(commands, encoding='utf-8')
-        webp = out / f'{stem}.webp'
-        ff('-f', 'concat', '-safe', '0', '-i', concat, '-vf', f'fps={FPS}', '-c:v', 'libwebp_anim',
-           '-threads', 2, '-quality', 86, '-compression_level', 4, '-loop', 0, webp)
-        dimensions, frames, actual = animation_info(webp)
-        if dimensions != (WIDTH, HEIGHT) or frames < 10 or abs(actual - duration) > .2:
-            raise ValueError(f'Incorrect animation dimensions, frame count, or duration: {webp}')
+        mp4 = out / f'{stem}.mp4'
+        ff('-f', 'concat', '-safe', '0', '-i', concat, '-vf', f'fps={FPS},format=yuv420p', '-c:v', 'libx264',
+           '-threads', 2, '-preset', 'veryfast', '-crf', 22, '-movflags', '+faststart', mp4)
+        result = json.loads(subprocess.check_output([
+            'ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+            'stream=codec_name,width,height:format=duration', '-of', 'json', str(mp4)], timeout=10))
+        actual = float(result['format']['duration'])
+        if result['streams'][0] != {'codec_name': 'h264', 'width': WIDTH, 'height': HEIGHT} or abs(actual - duration) > .2:
+            raise ValueError(f'Incorrect video format or duration: {mp4}')
         lengths.append(actual)
     if abs(lengths[0] - lengths[1]) > .35:
         raise ValueError(f'Unsynchronized duration for {key}: {lengths}')
@@ -101,7 +82,7 @@ def main():
         raise ValueError(f'Missing or unknown verified spell takes: {sorted(takes.keys() ^ expected)}')
     out = args.out.resolve()
     out.mkdir(parents=True)
-    with TemporaryDirectory(prefix='arcana-spell-webp-') as work, ThreadPoolExecutor(max_workers=5) as pool:
+    with TemporaryDirectory(prefix='arcana-spell-mp4-') as work, ThreadPoolExecutor(max_workers=5) as pool:
         jobs = [pool.submit(encode_pair, key, frames, out, Path(work)) for key, frames in takes.items()]
         for job in jobs:
             job.result()
