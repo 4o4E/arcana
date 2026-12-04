@@ -6,6 +6,7 @@ import dev.mcharry.arcana.combat.SpellCatalog.Spell;
 import dev.mcharry.arcana.effect.mixin.ItemEntityAccess;
 import dev.mcharry.arcana.entity.ArcanaBroom;
 import dev.mcharry.arcana.item.ArcanaItems;
+import dev.mcharry.arcana.net.ArcanaNet;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -140,7 +141,7 @@ public final class SpellEffects {
         var spell = SpellCatalog.get(id);
         boolean absorbed = e != null && spell != null && spell.delivery() == SpellCatalog.Delivery.BOLT
                 && allowed(caster, target) && e.consumeShield(target);
-        if (absorbed && target instanceof ServerPlayer player) actionBar(player, "盔甲护身挡下魔法");
+        if (absorbed && target instanceof ServerPlayer player) ArcanaNet.hudHint(player, "盔甲护身挡下魔法", false);
         return absorbed;
     }
 
@@ -708,9 +709,6 @@ public final class SpellEffects {
     static void tell(LivingEntity to, String text) {
         if (to instanceof ServerPlayer player) player.sendSystemMessage(Component.literal("[星辉] " + text));
     }
-
-    static void actionBar(ServerPlayer player, String text) { player.sendOverlayMessage(Component.literal(text)); }
-
     private record Zone(Vec3 center, long until, int color) {}
     private record Bleed(LivingEntity caster, long until, double amount) {}
     private record Pull(LivingEntity caster, long until) {}

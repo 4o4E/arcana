@@ -12,11 +12,14 @@ final class ArcanaHud {
 
     private ArcanaHud() {}
 
-    static void draw(Minecraft client, GuiGraphicsExtractor gui, ArcanaNet.State state, ClashPrompt clash) {
+    static void draw(Minecraft client, GuiGraphicsExtractor gui, ArcanaNet.State state, ClashPrompt clash, String hint) {
         if (client.player == null || !client.player.isAlive()) return;
+        int x = gui.guiWidth() / 2;
+        // Vanilla's action bar is below this group. Reserve another line above mana for Arcana hints.
+        int manaY = gui.guiHeight() - 89;
+        int hintY = manaY - 25;
         if (state != null && ArcanaClient.holdingWand(client)) {
-            int x = gui.guiWidth() / 2;
-            int y = gui.guiHeight() - 58;
+            int y = manaY;
             double max = Double.isFinite(state.maxMana()) ? Math.max(0, state.maxMana()) : 0;
             double mana = Double.isFinite(state.mana()) ? Math.clamp(state.mana(), 0, max) : 0;
             float progress = max > 0 ? (float) (mana / max) : 0;
@@ -24,10 +27,21 @@ final class ArcanaHud {
                     x, y - 11, 0xFFD1C5FF);
             bar(gui, x, y, 104, progress, 0xFF9E83F8);
         }
+        if (!hint.isEmpty()) {
+            int available = Math.max(0, gui.guiWidth() - 12);
+            String text = client.font.width(hint) <= available ? hint
+                    : client.font.plainSubstrByWidth(hint, Math.max(0, available - client.font.width("…"))) + "…";
+            int half = (client.font.width(text) + 1) / 2 + 4;
+            gui.fill(x - half, hintY - 2, x + half, hintY + 10, 0xDF151020);
+            gui.centeredText(client.font, Component.literal(text), x, hintY, 0xFFFFE8BA);
+        }
         if (!clash.active() || clash.key() < 0) return;
         long now = System.nanoTime();
-        int x = gui.guiWidth() / 2;
-        int y = Math.max(RING_RADIUS + 2, gui.guiHeight() / 2 - 33);
+        int highestLowerElement = hint.isEmpty() ? manaY - 11 : hintY - 2;
+        int aboveHud = highestLowerElement - RING_RADIUS - 4;
+        int y = Math.max(RING_RADIUS + 2, Math.min(gui.guiHeight() / 2 - 33, aboveHud));
+        // On short screens there is no room to stack a full ring and the bottom HUD.
+        if (aboveHud < RING_RADIUS + 2) x = gui.guiWidth() / 4;
         drawClash(gui::fill, x, y, clash.key(), clash.remainingFraction(now), clash.pressFlash(now));
     }
 

@@ -40,6 +40,7 @@ public final class ArcanaClient implements ClientModInitializer {
     private static ArcanaNet.State state;
     private static BookNet.Snapshot book;
     private static final ClashPrompt CLASH = new ClashPrompt();
+    private static final HudHints HINTS = new HudHints();
     private static int tick;
     private static InputConstants.Key focusKey;
     private static ClientLevel level;
@@ -55,6 +56,10 @@ public final class ArcanaClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(ArcanaNet.State.TYPE, (payload, context) -> {
             state = payload;
             unlocked = Set.copyOf(payload.unlocked());
+        });
+        ClientPlayNetworking.registerGlobalReceiver(ArcanaNet.HudHint.TYPE, (payload, context) -> {
+            changeLevel(context.client().level);
+            HINTS.update(payload.text(), payload.persistent(), tick);
         });
         ClientPlayNetworking.registerGlobalReceiver(BookNet.Snapshot.TYPE, (payload, context) -> {
             Minecraft client = context.client();
@@ -94,6 +99,7 @@ public final class ArcanaClient implements ClientModInitializer {
             state = null;
             book = null;
             CLASH.clear();
+            HINTS.clear();
             tick = 0;
             unlocked = Set.of();
             focusKey = null;
@@ -104,7 +110,7 @@ public final class ArcanaClient implements ClientModInitializer {
                 (graphics, delta) -> {
                     Minecraft client = Minecraft.getInstance();
                     if (client.gui.screen() == null && client.gui.overlay() == null) {
-                        ArcanaHud.draw(client, graphics, state, CLASH);
+                        ArcanaHud.draw(client, graphics, state, CLASH, HINTS.visible(now(client)));
                     }
                 });
         TrainingDummyRenderer.init();
@@ -131,6 +137,7 @@ public final class ArcanaClient implements ClientModInitializer {
     private static void changeLevel(ClientLevel current) {
         if (level != current) {
             level = current;
+            HINTS.clear();
             ClientMotion.clear();
         }
     }

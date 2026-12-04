@@ -34,6 +34,7 @@ public final class ArcanaNet {
         outgoing.register(QteClock.TYPE, QteClock.CODEC);
         outgoing.register(Motion.TYPE, Motion.CODEC);
         outgoing.register(FinisherMotion.TYPE, FinisherMotion.CODEC);
+        outgoing.register(HudHint.TYPE, HudHint.CODEC);
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Combat.sync(handler.player));
         ServerPlayNetworking.registerGlobalReceiver(Cast.TYPE, (p, c) -> Combat.cast(c.player(), p.spell));
@@ -51,6 +52,10 @@ public final class ArcanaNet {
 
     public static void state(ServerPlayer player, List<String> unlocked, double mana, double maxMana) {
         send(player, new State(List.copyOf(unlocked), mana, maxMana));
+    }
+
+    public static void hudHint(ServerPlayer player, String text, boolean persistent) {
+        send(player, new HudHint(text, persistent));
     }
 
     public static void qte(ServerPlayer player, long match, int round, int key, int window, float progress, boolean active) {
@@ -169,6 +174,16 @@ public final class ArcanaNet {
             buf.writeVarLong(p.remainingNanos);
         }, buf -> new QteClock(buf.readLong(), buf.readVarInt(), buf.readVarLong()));
         @Override public Type<QteClock> type() { return TYPE; }
+    }
+
+    /** Persistent focus state, or a short event notice in Arcana's HUD. An empty focus clears it. */
+    public record HudHint(String text, boolean persistent) implements CustomPacketPayload {
+        public static final Type<HudHint> TYPE = ArcanaNet.type("hud_hint");
+        private static final StreamCodec<FriendlyByteBuf, HudHint> CODEC = StreamCodec.of((buf, p) -> {
+            buf.writeUtf(p.text, 128);
+            buf.writeBoolean(p.persistent);
+        }, buf -> new HudHint(buf.readUtf(128), buf.readBoolean()));
+        @Override public Type<HudHint> type() { return TYPE; }
     }
 
     public record Motion(int entity, String id, int ticks, int combo) implements CustomPacketPayload {
