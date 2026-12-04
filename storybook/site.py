@@ -46,77 +46,89 @@ def media_url(value):
     return escape(value, quote=True)
 
 
-def render_views(take, third_person):
-    views = ['<div class="take-views">']
-    for view, title in VIEWS:
-        media = take[view]
-        caption = title if view == 'first-person' else f'{title} · {third_person}'
-        preview, video = media_url(media['preview']), media_url(media['mp4'])
-        views.append(f'<figure data-view="{view}"><figcaption>{caption}</figcaption>'
-                     f'<img class="take-preview" src="{preview}" alt="{title}施放实录" loading="lazy" width="480" height="270">'
-                     f'<details><summary>播放视频</summary><video controls preload="none" src="{video}"></video>'
-                     f'<a href="{video}">打开 MP4</a></details></figure>')
-    return ''.join(views) + '</div>'
+def render_media(media, title, version, observer):
+    label = f'Fabric {version} · {title}'
+    if 'mp4' in media:
+        poster = f' poster="{media_url(media["preview"])}"' if 'preview' in media else ''
+        player = (f'<video controls muted playsinline loop preload="none" aria-label="{label}"{poster}'
+                  f' src="{media_url(media["mp4"])}"></video>')
+        trigger = f'<button class="btn btn-sm btn-outline-light" type="button" data-enlarge="{label}">放大</button>'
+    else:
+        player = ''
+        trigger = (f'<button class="animation-button" type="button" data-enlarge="{label}" aria-label="放大 {label}">'
+                   f'<img src="{media_url(media["preview"])}" alt="{title}实录" loading="lazy" width="960" height="540">'
+                   '<span>放大</span></button>')
+    return f'<figure>{player}{trigger}' + (f'<figcaption>{observer}</figcaption>' if observer else '') + '</figure>'
 
 
-def version_column(release, i):
-    version = release['version']
-    return f'data-version="{version}"' + (' hidden' if i >= 2 else '')
+def version_label(release):
+    return f'Fabric {release["version"]}' + (' · 里程碑' if release['milestone'] else '')
 
 
-def table(id, label, row_title, rows, releases):
-    columns = [f'<th scope="col">{row_title}</th>']
-    for i, release in enumerate(releases):
-        label_text = release['version'] + (' · 里程碑' if release['milestone'] else '')
-        columns.append(f'<th scope="col" class="version" {version_column(release, i)}>Fabric {label_text}</th>')
-    return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{label}" hidden><table id="{id}">'
-            '<thead><tr>' + ''.join(columns) + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
+def comparison(route, title, description, releases, recordings, kind):
+    bodies = []
+    for release, (note, take, observer) in zip(releases, recordings, strict=True):
+        version = release['version']
+        bodies.append(f'<tbody data-version="{version}"><tr><th colspan="2" scope="rowgroup">'
+                      f'<strong>{version_label(release)}</strong>{note}</th></tr><tr>')
+        if take is None:
+            bodies.append(f'<td class="missing" colspan="2">该版本未发布此{kind}的实录。</td>')
+        else:
+            for view, name in VIEWS:
+                media = render_media(take[view], name, version, observer if view == 'third-person' else '')
+                bodies.append(f'<td data-view="{view}">{media}</td>')
+        bodies.append('</tr></tbody>')
+    headings = ''.join(f'<th scope="col">{name}</th>' for _, name in VIEWS)
+    empty = '请选择要对比的版本。' if releases else '暂无发行实录。'
+    return (f'<article id="{route}" data-take data-title="{escape(title, quote=True)}" hidden><template>'
+            f'<div>{description}<div class="table-wrap"><table aria-label="{escape(title, quote=True)}版本对比">'
+            f'<thead><tr>{headings}</tr></thead>{"".join(bodies)}</table></div>'
+            f'<p class="missing" data-no-versions hidden>{empty}</p></div></template></article>')
 
 
-def render_scene_row(scene, releases):
+def scene_comparison(scene, releases):
     sid = scene['id']
     steps = ''.join(f'<p><strong>{title}：</strong>{escape(scene[key])}</p>' for key, title in
                     (('setup', '准备'), ('actions', '玩家操作'), ('expected', '预期结算')))
-    row = [f'<tr id="{sid}" data-title="{escape(scene["title"], quote=True)}" hidden><th scope="row">{escape(scene["title"])}'
-           f'<details><summary>复现步骤</summary>{steps}</details></th>']
-    for i, release in enumerate(releases):
+    recordings = []
+    for release in releases:
         take = release['scenes'].get(sid)
-        row.append(f'<td class="version" {version_column(release, i)}>')
         if take is None:
-            row.append('<p class="missing">该版本未发布此场景的录像。</p>')
-        else:
-            revision = take['revision']
-            if type(revision) is not int or revision < 1 or take['thirdPerson'] not in THIRD_PERSON:
-                raise ValueError(f'{release["version"]}/{sid}: invalid revision or third-person method')
-            hint = '' if revision == scene['revision'] else ' · 与当前场景版本不同'
-            row.append(f'<p>{escape(take["result"])}</p>'
-                       f'<small><code>{release["commit"][:12]}</code> · 场景 r{revision}{hint}</small>')
-            row.append(render_views(take, THIRD_PERSON[take['thirdPerson']]))
-        row.append('</td>')
-    return ''.join(row) + '</tr>'
+            recordings.append(('', None, None))
+            continue
+        revision = take['revision']
+        if type(revision) is not int or revision < 1 or take['thirdPerson'] not in THIRD_PERSON:
+            raise ValueError(f'{release["version"]}/{sid}: invalid revision or third-person method')
+        hint = '' if revision == scene['revision'] else ' · 与当前场景版本不同'
+        note = (f'<p>{escape(take["result"])}</p>'
+                f'<small><code>{release["commit"][:12]}</code> · 场景 r{revision}{hint}</small>')
+        recordings.append((note, take, THIRD_PERSON[take['thirdPerson']]))
+    return comparison(sid, scene['title'], f'<details><summary>复现步骤</summary>{steps}</details>',
+                      releases, recordings, '场景')
 
 
 def spell_views(release, key):
     root = release['spellAssets']
     if not root.endswith('/'):
         raise ValueError('Spell assets must end in a directory slash')
-    return {view: {'preview': f'{root}spell-{key}-{view}.webp', 'mp4': f'{root}spell-{key}-{view}.mp4'}
-            for view, _ in VIEWS}
+    clips = {}
+    for view, _ in VIEWS:
+        stem = f'{root}spell-{key}-{view}'
+        clips[view] = {'preview': f'{stem}.webp'}
+        if release.get('spellMedia') == 'mp4':
+            clips[view]['mp4'] = f'{stem}.mp4'
+    return clips
 
 
-def spell_row(sid, spell, releases):
-    name, delivery = spell['name'], DELIVERY[spell['delivery']]
-    row = [f'<tr id="spell-{sid}" data-title="{escape(name, quote=True)}" hidden><th scope="row">'
-           f'{escape(name)}<br><code>{sid}</code><br><small>{delivery}</small></th>']
-    for i, release in enumerate(releases):
+def spell_comparison(sid, spell, releases):
+    delivery = DELIVERY[spell['delivery']]
+    recordings = []
+    for release in releases:
         note = release.get('spells', {}).get(sid)
-        row.append(f'<td class="version" {version_column(release, i)}>')
-        if note is None:
-            row.append('<p class="missing">该版本未发布此法术的录像。</p>')
-        else:
-            row.append(f'<p>{escape(note)}</p>{render_views(spell_views(release, sid), THIRD_PERSON["observer"])}')
-        row.append('</td>')
-    return ''.join(row) + '</tr>'
+        recordings.append(('', None, None) if note is None else
+                          (f'<p>{escape(note)}</p>', spell_views(release, sid), THIRD_PERSON['observer']))
+    return comparison(f'spell-{sid}', spell['name'], f'<p><code>{sid}</code> · {delivery}</p>',
+                      releases, recordings, '法术')
 
 
 def render_changes(releases):
@@ -171,10 +183,8 @@ def build(out, catalog):
     changes_link = entry_list([('changes', '版本变化')]) if changes_html else ''
     controls = ''.join(f'<label><input type="checkbox" value="{r["version"]}"{" checked" if i < 2 else ""}>{r["version"]}</label>'
                        for i, r in enumerate(releases))
-    scenes_html = table('scene-table', '关键场景实录', '场景',
-                        (render_scene_row(s, releases) for s in scenes), releases)
-    spells_html = table('spell-table', '法术施放实录', '法术',
-                        (spell_row(sid, s, releases) for sid, s in spells.items()), releases)
+    scenes_html = ''.join(scene_comparison(scene, releases) for scene in scenes)
+    spells_html = ''.join(spell_comparison(sid, spell, releases) for sid, spell in spells.items())
     spell_groups = [(name, [(f'spell-{sid}', info['name']) for sid, info in spells.items()
                             if info['delivery'] == delivery]) for delivery, name in DELIVERY.items()]
     scene_entries = [(scene['id'], scene['title']) for scene in scenes]
@@ -216,7 +226,7 @@ def build(out, catalog):
   </details>
   <section id="spells" data-route-section="法术使用视频" hidden>
     <h2>法术使用视频</h2><div data-overview>
-      <p>{published_count}。选定法术后，直接并排查看第一、第三人称。</p>
+      <p>{published_count}。选定法术后，第一、第三人称各占一列；同一机位的不同版本上下对比。</p>
       <div class="index-groups">{spell_navigation}</div>
     </div>{spells_html}
   </section>
@@ -224,6 +234,13 @@ def build(out, catalog):
     <h2>关键场景</h2><div data-overview>{scene_navigation}</div>{scenes_html}
   </section>
   {changes_html}
+  <dialog id="media-dialog" aria-labelledby="media-title">
+    <header><h2 id="media-title"></h2>
+      <button id="media-zoom" class="btn btn-sm btn-outline-light" type="button" aria-pressed="false">原始尺寸</button>
+      <form method="dialog"><button class="btn btn-sm btn-outline-light" autofocus>关闭</button></form>
+    </header>
+    <div id="media-content"></div>
+  </dialog>
 </main></div></body></html>
 ''', encoding='utf-8')
 

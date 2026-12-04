@@ -1,6 +1,6 @@
 # Arcana 玩法实录
 
-左侧目录按法术施放方式与关键场景分组，可折叠、搜索，并能直接分享任意条目的链接。右侧只展示当前条目，按 Fabric 发行版本并排对照两种同局视角和实际结算。保留所有里程碑与最近三个普通版本；未录制的版本标为缺失。
+左侧目录按法术施放方式与关键场景分组，可折叠、搜索，并能直接分享任意条目的链接。第一、第三人称各占一列，不同版本从新到旧上下对照。右侧只展示当前条目和实际结算，未录制的版本标为缺失。点击动图可放大并切到原始尺寸；已发行的旧版高清 MP4 直接在表格播放，无需展开。保留所有里程碑与最近三个普通版本。
 
 在 `catalog.json` 的 `changes` 中登记版本变化，目录中的「版本变化」页面会展示摘要和相邻版本的源码差异。布局用固定版本的 Bootstrap CDN 样式，导航不依赖 CDN JavaScript。
 
@@ -27,4 +27,4 @@ python storybook/encode_spells.py <录制输出目录> --out storybook/build/pub
 
 ## 发布录像
 
-验证动图和视频后，将 `spell-<id>-<视角>.mp4` 与 `.webp` 上传到对应 GitHub Release。把附件公共目录写到 [`catalog.json`](catalog.json) 的 `spellAssets`；`spells` 以法术 ID 为键，说明该版本录像展示的行为。同一版本的关键场景由 `scenes` 登记，按 [`scenes.json`](scenes.json) 维护复现步骤及场景修订号。Git 只保留代码、说明和录像索引，不保存媒体；普通 Actions Artifact 不用作视频托管。
+新版本只发布 `spell-<id>-<视角>.webp`（960×540、18 fps），不用再上传同一实录的 MP4。把附件公共目录写到 [`catalog.json`](catalog.json) 的 `spellAssets`；`spells` 以法术 ID 为键，说明该版本实录展示的行为。已发行且有高清 MP4 的旧版用 `spellMedia: "mp4"`，历史附件不改。关键场景由 `scenes` 登记，各视角为 `preview`（WebP）；旧版附有 `mp4` 时直接播放它。按 [`scenes.json`](scenes.json) 维护复现步骤及场景修订号。Git 只保留代码、说明和实录索引，不保存媒体；普通 Actions Artifact 不用作媒体托管。

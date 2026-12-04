@@ -10,6 +10,7 @@
     ],
     "scenes": {},
     "spellAssets": "https://github.com/4o4E/arcana/releases/download/v1.7.0/",
+    "spellMedia": "mp4",
     "spells": {
       "basic": "持杖连续施放四次，展示前三击与第四次收招；四发均命中铁傀儡。",
       "avada_kedavra": "吟唱后发出绿色飞弹，一击击倒普通铁傀儡。",
@@ -117,6 +118,7 @@
       }
     },
     "spellAssets": "https://github.com/4o4E/arcana/releases/download/v0.0.1/",
+    "spellMedia": "mp4",
     "spells": {
       "basic": "持杖连续施放四次，展示前三击与第四次收招；四发均命中铁傀儡。",
       "avada_kedavra": "吟唱后发出绿色飞弹，一击击倒普通铁傀儡。",

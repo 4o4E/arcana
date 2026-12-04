@@ -1,10 +1,14 @@
 const nav = document.querySelector('#catalog-nav');
 const menu = document.querySelector('#menu-toggle');
 const versions = document.querySelector('.versions-panel');
+const versionInputs = [...versions.querySelectorAll('input')];
+const dialog = document.querySelector('#media-dialog');
+const mediaContent = document.querySelector('#media-content');
+const zoom = document.querySelector('#media-zoom');
 const sections = [...document.querySelectorAll('[data-route-section]')];
 const routes = new Map(sections.flatMap(section => [
   [section.id, {section}],
-  ...[...section.querySelectorAll('tbody tr[id]')].map(row => [row.id, {section, row}]),
+  ...[...section.querySelectorAll('[data-take]')].map(entry => [entry.id, {section, entry}]),
 ]));
 const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map(link => [link.hash.slice(1), link]));
 let active, currentLink;
@@ -25,31 +29,32 @@ function reveal(link) {
 function showRoute() {
   const requested = location.hash.slice(1);
   const id = routes.has(requested) ? requested : 'spells';
-  const {section, row} = routes.get(id);
-  if (active?.row && active.row !== row) {
-    for (const video of active.row.querySelectorAll('video')) {
-      if (!video.paused) video.pause();
-    }
-    active.row.hidden = true;
+  const {section, entry} = routes.get(id);
+  if (dialog.open) dialog.close();
+  if (active?.entry && active.entry !== entry) {
+    for (const video of active.entry.querySelectorAll('video')) video.pause();
+    active.entry.hidden = true;
+    active.entry.lastElementChild.remove();
   }
   if (active?.section) active.section.hidden = true;
   if (currentLink) currentLink.removeAttribute('aria-current');
 
   section.hidden = false;
   const overview = section.querySelector('[data-overview]');
-  if (overview) {
-    overview.hidden = Boolean(row);
-    section.querySelector('.table-wrap').hidden = !row;
-  }
-  versions.hidden = !row;
+  if (overview) overview.hidden = Boolean(entry);
+  versions.hidden = !entry || versionInputs.length === 0;
   const heading = section.querySelector('h2');
-  heading.textContent = row?.dataset.title ?? section.dataset.routeSection;
+  heading.textContent = entry?.dataset.title ?? section.dataset.routeSection;
   document.title = `${heading.textContent} · Arcana 玩法实录`;
-  if (row) row.hidden = false;
+  if (entry) {
+    if (active?.entry !== entry) entry.append(entry.firstElementChild.content.cloneNode(true));
+    entry.hidden = false;
+    updateVersions(entry);
+  }
   currentLink = links.get(id);
   currentLink?.setAttribute('aria-current', 'page');
   reveal(currentLink);
-  active = {section, row};
+  active = {section, entry};
   window.scrollTo(0, 0);
 }
 
@@ -83,8 +88,42 @@ filter.addEventListener('input', () => {
   empty.hidden = matches > 0;
 });
 
-for (const input of document.querySelectorAll('#versions input')) {
-  input.addEventListener('change', () => {
-    for (const cell of document.querySelectorAll(`[data-version="${input.value}"]`)) cell.hidden = !input.checked;
-  });
+function updateVersions(entry) {
+  const selected = new Set(versionInputs.filter(input => input.checked).map(input => input.value));
+  for (const body of entry.querySelectorAll('[data-version]')) {
+    body.hidden = !selected.has(body.dataset.version);
+    if (body.hidden) for (const video of body.querySelectorAll('video')) video.pause();
+  }
+  entry.querySelector('table').hidden = selected.size === 0;
+  entry.querySelector('[data-no-versions]').hidden = selected.size !== 0;
 }
+
+versions.addEventListener('change', () => updateVersions(active.entry));
+
+function setZoom(originalSize) {
+  zoom.setAttribute('aria-pressed', originalSize);
+  zoom.textContent = originalSize ? '适应窗口' : '原始尺寸';
+  mediaContent.classList.toggle('native-size', originalSize);
+}
+
+zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
+dialog.addEventListener('close', () => {
+  mediaContent.querySelector('video')?.pause();
+  mediaContent.replaceChildren();
+});
+
+document.querySelector('main').addEventListener('click', event => {
+  const trigger = event.target.closest('[data-enlarge]');
+  if (!trigger) return;
+  const original = trigger.closest('figure').querySelector('img, video');
+  const enlarged = original.cloneNode();
+  enlarged.removeAttribute('loading');
+  mediaContent.replaceChildren(enlarged);
+  document.querySelector('#media-title').textContent = trigger.dataset.enlarge;
+  setZoom(false);
+  dialog.showModal();
+  if (original instanceof HTMLVideoElement) {
+    original.pause();
+    if (original.currentTime) enlarged.currentTime = original.currentTime;
+  }
+});
