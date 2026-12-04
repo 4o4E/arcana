@@ -1,6 +1,7 @@
 package dev.mcharry.arcana.gear;
 
 import dev.mcharry.arcana.Arcana;
+import dev.mcharry.arcana.net.ArcanaNet;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -8,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -93,6 +93,6 @@ public final class Quidditch {
     }
 
     static void notice(ServerPlayer player, String message) {
-        player.sendSystemMessage(Component.literal(message), true);
+        ArcanaNet.hudHint(player, message, false);
     }
 }

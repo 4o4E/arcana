@@ -673,7 +673,7 @@ public final class Combat {
     }
 
     private static void message(LivingEntity caster, String text) {
-        if (caster instanceof ServerPlayer player && !player.hasDisconnected()) player.sendSystemMessage(Component.literal(text), true);
+        if (caster instanceof ServerPlayer player && !player.hasDisconnected()) ArcanaNet.hudHint(player, text, false);
     }
 
     private record Chant(LivingEntity caster, ServerLevel level, Spell spell, int rank, ItemStack wand, long start) {}
