@@ -90,17 +90,31 @@ def verify(path, migration_map=None, physical_map=None, restored_map=None, exten
         assert jar.testzip() is None, 'archive CRC mismatch'
         assert not any(name.startswith('assets/minecraft/') for name in names), 'vanilla asset override'
         for name in names:
-            if name.startswith('data/minecraft/') and not name.endswith('/'):
-                block_tag = name.startswith('data/minecraft/tags/block/')
-                item_tag = bool(terrain_ids) and name.startswith('data/minecraft/tags/item/')
-                furniture_tag = bool(verified_extended) and name == 'data/minecraft/tags/block/blocks_motion_no_leaves.json'
-                assert (block_tag or item_tag) and name.endswith('.json'), name
-                tag = json.loads(jar.read(name))
-                assert tag.get('replace') is False and isinstance(tag['values'], list), name
-                assert all(isinstance(v, str) and (v in terrain_ids or block_tag and v.startswith('arcana:hub_block/')
-                           or furniture_tag and v == '#arcana:furniture') for v in tag['values']), name
-                if furniture_tag:
-                    assert '#arcana:furniture' in tag['values'], 'missing furniture motion tag link'
+            if name.startswith('arcana/hub-material-') and name.endswith('-map.json'):
+                mapping = json.loads(jar.read(name))
+                for block in mapping.get('sources', mapping).values():
+                    assert block.startswith('arcana:hub_material/'), (name, block)
+                    terrain_ids.add(block)
+
+        for name in sorted(names):
+            if not name.startswith('data/minecraft/') or name.endswith('/'):
+                continue
+            block_tag = name.startswith('data/minecraft/tags/block/')
+            item_tag = name.startswith('data/minecraft/tags/item/')
+            furniture_tag = bool(verified_extended) and name == 'data/minecraft/tags/block/blocks_motion_no_leaves.json'
+            assert (block_tag or item_tag) and name.endswith('.json'), name
+            tag = json.loads(jar.read(name))
+            assert tag.get('replace') is False and isinstance(tag['values'], list), name
+            asset = 'blockstates' if block_tag else 'items'
+            for value in tag['values']:
+                assert isinstance(value, str), (name, value)
+                if furniture_tag and value == '#arcana:furniture':
+                    continue
+                assert value in terrain_ids or (block_tag and value.startswith('arcana:hub_block/')), (name, value)
+                namespace, resource = value.split(':', 1)
+                assert f'assets/{namespace}/{asset}/{resource}.json' in names, (name, value)
+            if furniture_tag:
+                assert '#arcana:furniture' in tag['values'], 'missing furniture motion tag link'
         metadata = json.loads(jar.read('fabric.mod.json'))
         assert metadata['id'] == 'arcana' and metadata['depends']['minecraft'] == '26.3'
         for entrypoints in metadata['entrypoints'].values():

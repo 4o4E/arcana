@@ -27,7 +27,8 @@ OLD_FLATS = tuple(BUILD / name / 'smoke-world' for name in ('server-smoke-2bf6o0
 INSTALL = Path('D:/game/MC/26.3')
 JDK = ROOT.parent / 'runtime/java25/bin'
 FFMPEG = ROOT.parent / 'paper/.setup-floo/pylibs/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe'
-ARCANA_VERSION = '1.6.0'
+ARCANA_VERSION = next(line.removeprefix('version=') for line in
+                      (ROOT / 'gradle.properties').read_text().splitlines() if line.startswith('version='))
 ARCANA_JAR = BUILD / 'libs' / f'arcana-{ARCANA_VERSION}.jar'
 DEFAULT_OUTPUT = ROOT / 'previews' / f'arcana-{ARCANA_VERSION}-preview.mp4'
 DEFAULT_RIDING_OUTPUT = ROOT / 'previews' / f'arcana-{ARCANA_VERSION}-riding-preview.mp4'
@@ -50,6 +51,7 @@ DIRECTOR_OBSERVERS = {
     'PreviewCameraMixin', 'PreviewFinisherTapMixin', 'PreviewFinisherDecisionTapMixin', 'PreviewBookEquipTapMixin',
     'PreviewIllustrationTapMixin', 'PreviewClashHudTapMixin', 'PreviewClashWindowTapMixin',
     'PreviewRiderRenderTapMixin', 'PreviewBroomRenderTapMixin', 'PreviewBroomInterpolationTapMixin',
+    'PreviewSpellTapMixin',
 }
 HIDDEN = 'ARCANA_PREVIEW_WINDOW_HIDDEN'
 OPENGL_DIRECT = 'ARCANA_PREVIEW_OPENGL_DIRECT_DRAW'
@@ -298,12 +300,17 @@ def build_preview(work, mods, classpath, releases):
                     entry = file.relative_to(folder).as_posix()
                     if entry in jar.namelist():
                         raise PreviewError(f'Conflicting preview JAR entry: {entry}')
-                    jar.write(file, entry)
+                    if entry == 'fabric.mod.json':
+                        manifest = json.loads(file.read_bytes())
+                        manifest['depends']['arcana'] = ARCANA_VERSION
+                        jar.writestr(entry, json.dumps(manifest))
+                    else:
+                        jar.write(file, entry)
     check_preview_jar(path)
     return path
 
 
-def write_launch_args(work, game, capture_dir, classpath, assets, index, smoke, riding=False):
+def write_launch_args(work, game, capture_dir, classpath, assets, index, smoke, riding=False, *, extra_jvm=()):
     natives = game / 'natives'
     native_source = QA / 'natives'
     if not native_source.is_dir() or not any(native_source.rglob('SDL3.dll')):
@@ -335,6 +342,7 @@ def write_launch_args(work, game, capture_dir, classpath, assets, index, smoke, 
         f'-Darcana.preview.output={capture_dir.as_posix()}',
         f'-Darcana.preview.world={"arcana-preview-riding" if riding else "arcana-preview"}',
         '-Darcana.preview.smoke=true' if smoke else ('-Darcana.preview.riding=true' if riding else '-Darcana.firstperson.gripTrace=true'),
+        *extra_jvm,
         *native_flags, '-cp', ';'.join(path.as_posix() for path in classpath), KNOT,
         '--username', 'ArcanaPreview', '--uuid', '00000000000000000000000000000001', '--accessToken', '0',
         '--clientId', '00000000-0000-0000-0000-000000000000', '--xuid', '0',

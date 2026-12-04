@@ -16,7 +16,8 @@
     "PreviewRiderRenderTapMixin",
     "PreviewBroomRenderTapMixin",
     "PreviewBroomInterpolationTapMixin",
-    "PreviewCameraMixin"
+    "PreviewCameraMixin",
+    "PreviewSpellTapMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

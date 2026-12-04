@@ -118,6 +118,22 @@ def spell_row(sid, spell, releases):
     return ''.join(row) + '</tr>'
 
 
+def render_changes(releases):
+    entries = []
+    for i, release in enumerate(releases):
+        changes = release.get('changes', [])
+        if not changes:
+            continue
+        comparison = ''
+        if i + 1 < len(releases):
+            before, after = releases[i + 1]['commit'], release['commit']
+            comparison = (f'<p><a href="https://github.com/4o4E/arcana/compare/{before}...{after}">'
+                          '查看源码差异</a></p>')
+        items = ''.join(f'<li>{escape(change)}</li>' for change in changes)
+        entries.append(f'<h3>Fabric {release["version"]}</h3><ul>{items}</ul>{comparison}')
+    return '<section id="changes"><h2>版本变化</h2>' + ''.join(entries) + '</section>' if entries else ''
+
+
 def build(out, catalog):
     scenes = json.loads((ROOT / 'scenes.json').read_bytes())
     current = json.loads(SPELL_CATALOG.read_bytes())
@@ -130,10 +146,15 @@ def build(out, catalog):
     for release in releases:
         takes = release['scenes']
         footage = release.get('spells', {})
-        if not (takes or footage) or not takes.keys() <= scene_ids or not footage.keys() <= spells.keys():
-            raise ValueError(f'{release["version"]}: empty recording set or unknown scene or spell ID')
+        changes = release.get('changes', [])
+        if not isinstance(changes, list) or not all(isinstance(note, str) and note.strip() for note in changes):
+            raise ValueError(f'{release["version"]}: invalid release changes')
+        if not (takes or footage or changes) or not takes.keys() <= scene_ids or not footage.keys() <= spells.keys():
+            raise ValueError(f'{release["version"]}: no release content or unknown scene or spell ID')
         filmed_spells.update(footage)
 
+    changes_html = render_changes(releases)
+    changes_link = '<a href="#changes">版本变化</a> · ' if changes_html else ''
     controls = ''.join(f'<label><input type="checkbox" value="{r["version"]}"{" checked" if i < 2 else ""}>{r["version"]}</label>'
                        for i, r in enumerate(releases))
     scenes_html = table('scene-table', '关键场景实录', '场景',
@@ -146,9 +167,10 @@ def build(out, catalog):
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arcana 玩法实录</title><link rel="stylesheet" href="site.css"></head>
 <body><main><h1>Arcana 玩法实录</h1>
-<nav><a href="#spells">法术使用视频</a> · <a href="#scenes">关键场景</a> ·
+<nav>{changes_link}<a href="#spells">法术使用视频</a> · <a href="#scenes">关键场景</a> ·
 <a href="https://github.com/4o4E/arcana/releases/latest">下载客户端与服务端</a></nav>
 <p>只对比 Fabric 发行版。第一人称和第三人称直接并排预览，展开“播放视频”可看完整动作。</p>
+{changes_html}
 <fieldset id="versions"><legend>显示 Fabric 版本</legend>{controls or '暂无发行录像。'}</fieldset>
 <section id="spells"><h2>法术使用视频</h2>
 <p>已发布 {len(filmed_spells)} / {len(spells)} 项（含普通攻击）。每项说明录像实际展示的行为。</p>

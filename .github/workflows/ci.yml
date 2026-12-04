@@ -44,7 +44,8 @@ jobs:
           python arcana-fabric/tools/verify_jar.py "arcana-fabric/build/libs/arcana-${ARCANA_VERSION}.jar" \
             --migration-map arcana-fabric/src/main/resources/arcana/hub-decoration-map.json \
             --physical-map arcana-fabric/src/main/resources/arcana/hub-physical-map.json \
-            --restored-map arcana-fabric/src/main/resources/arcana/hub-restored-map.json
+            --restored-map arcana-fabric/src/main/resources/arcana/hub-restored-map.json \
+            --extended-map arcana-fabric/src/main/resources/arcana/hub-extended-map.json
         env:
           ARCANA_VERSION: ${{ steps.version.outputs.arcana }}
       - name: Build the scene catalog
