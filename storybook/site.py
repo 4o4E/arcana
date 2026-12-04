@@ -69,7 +69,7 @@ def table(id, label, row_title, rows, releases):
     for i, release in enumerate(releases):
         label_text = release['version'] + (' · 里程碑' if release['milestone'] else '')
         columns.append(f'<th scope="col" class="version" {version_column(release, i)}>Fabric {label_text}</th>')
-    return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{label}"><table id="{id}">'
+    return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{label}" hidden><table id="{id}">'
             '<thead><tr>' + ''.join(columns) + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
 
 
@@ -77,7 +77,7 @@ def render_scene_row(scene, releases):
     sid = scene['id']
     steps = ''.join(f'<p><strong>{title}：</strong>{escape(scene[key])}</p>' for key, title in
                     (('setup', '准备'), ('actions', '玩家操作'), ('expected', '预期结算')))
-    row = [f'<tr id="{sid}"><th scope="row">{escape(scene["title"])}'
+    row = [f'<tr id="{sid}" data-title="{escape(scene["title"], quote=True)}" hidden><th scope="row">{escape(scene["title"])}'
            f'<details><summary>复现步骤</summary>{steps}</details></th>']
     for i, release in enumerate(releases):
         take = release['scenes'].get(sid)
@@ -106,7 +106,8 @@ def spell_views(release, key):
 
 def spell_row(sid, spell, releases):
     name, delivery = spell['name'], DELIVERY[spell['delivery']]
-    row = [f'<tr id="spell-{sid}"><th scope="row">{escape(name)}<br><code>{sid}</code><br><small>{delivery}</small></th>']
+    row = [f'<tr id="spell-{sid}" data-title="{escape(name, quote=True)}" hidden><th scope="row">'
+           f'{escape(name)}<br><code>{sid}</code><br><small>{delivery}</small></th>']
     for i, release in enumerate(releases):
         note = release.get('spells', {}).get(sid)
         row.append(f'<td class="version" {version_column(release, i)}>')
@@ -131,7 +132,20 @@ def render_changes(releases):
                           '查看源码差异</a></p>')
         items = ''.join(f'<li>{escape(change)}</li>' for change in changes)
         entries.append(f'<h3>Fabric {release["version"]}</h3><ul>{items}</ul>{comparison}')
-    return '<section id="changes"><h2>版本变化</h2>' + ''.join(entries) + '</section>' if entries else ''
+    return (('<section id="changes" data-route-section="版本变化" hidden><h2>版本变化</h2>'
+             + ''.join(entries) + '</section>') if entries else '')
+
+
+def entry_list(entries):
+    links = []
+    for route, title in entries:
+        search_text = escape(f'{title} {route}'.lower(), quote=True)
+        links.append(f'<li data-index><a href="#{route}" data-search="{search_text}">{escape(title)}</a></li>')
+    return '<ul class="entry-list">' + ''.join(links) + '</ul>'
+
+
+def group(name, entries):
+    return f'<details><summary>{name} <small>{len(entries)}</small></summary>{entry_list(entries)}</details>'
 
 
 def build(out, catalog):
@@ -154,42 +168,63 @@ def build(out, catalog):
         filmed_spells.update(footage)
 
     changes_html = render_changes(releases)
-    changes_link = '<a href="#changes">版本变化</a> · ' if changes_html else ''
+    changes_link = entry_list([('changes', '版本变化')]) if changes_html else ''
     controls = ''.join(f'<label><input type="checkbox" value="{r["version"]}"{" checked" if i < 2 else ""}>{r["version"]}</label>'
                        for i, r in enumerate(releases))
     scenes_html = table('scene-table', '关键场景实录', '场景',
                         (render_scene_row(s, releases) for s in scenes), releases)
     spells_html = table('spell-table', '法术施放实录', '法术',
                         (spell_row(sid, s, releases) for sid, s in spells.items()), releases)
+    spell_groups = [(name, [(f'spell-{sid}', info['name']) for sid, info in spells.items()
+                            if info['delivery'] == delivery]) for delivery, name in DELIVERY.items()]
+    scene_entries = [(scene['id'], scene['title']) for scene in scenes]
+    spell_navigation = ''.join(group(name, entries) for name, entries in spell_groups)
+    scene_navigation = entry_list(scene_entries)
+    published_count = f'已发布 {len(filmed_spells)} / {len(spells)} 项（含普通攻击）'
     out.mkdir(parents=True, exist_ok=True)
     copyfile(ROOT / 'site.css', out / 'site.css')
+    copyfile(ROOT / 'site.js', out / 'site.js')
     (out / 'index.html').write_text(f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arcana 玩法实录</title><link rel="stylesheet" href="site.css"></head>
-<body><main><h1>Arcana 玩法实录</h1>
-<nav>{changes_link}<a href="#spells">法术使用视频</a> · <a href="#scenes">关键场景</a> ·
-<a href="https://github.com/4o4E/arcana/releases/latest">下载客户端与服务端</a></nav>
-<p>只对比 Fabric 发行版。第一人称和第三人称直接并排预览，展开“播放视频”可看完整动作。</p>
-{changes_html}
-<fieldset id="versions"><legend>显示 Fabric 版本</legend>{controls or '暂无发行录像。'}</fieldset>
-<section id="spells"><h2>法术使用视频</h2>
-<p>已发布 {len(filmed_spells)} / {len(spells)} 项（含普通攻击）。每项说明录像实际展示的行为。</p>
-<p><label>筛选法术 <input id="spell-filter" type="search" placeholder="名称或技能 ID"></label></p>
-{spells_html}</section>
-<section id="scenes"><h2>关键场景</h2>{scenes_html}</section>
-</main><script>
-for (const input of document.querySelectorAll('#versions input')) {{
-  input.addEventListener('change', () => {{
-    for (const cell of document.querySelectorAll(`[data-version="${{input.value}}"]`)) cell.hidden = !input.checked;
-  }});
-}}
-const filter = document.querySelector('#spell-filter');
-const spellRows = document.querySelectorAll('#spell-table tbody tr');
-filter.addEventListener('input', () => {{
-  const query = filter.value.trim().toLowerCase();
-  for (const row of spellRows) row.hidden = !row.cells[0].textContent.toLowerCase().includes(query);
-}});
-</script></body></html>
+<html lang="zh-CN" data-bs-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcana 玩法实录</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
+<body><div class="workspace">
+<aside class="sidebar">
+  <div class="brand"><a href="#spells">Arcana <small>玩法实录</small></a>
+    <button type="button" id="menu-toggle" class="btn btn-sm btn-outline-light" aria-controls="catalog-nav" aria-expanded="false">目录</button>
+  </div>
+  <nav id="catalog-nav" aria-label="实录目录">
+    <label for="catalog-filter" class="visually-hidden">搜索法术或场景</label>
+    <input id="catalog-filter" class="form-control form-control-sm" type="search" placeholder="搜索名称或 ID">
+    <p id="no-matches" role="status" hidden>没有找到匹配的录像。</p>
+    <details open><summary>法术 <small>{len(spells)}</small></summary>
+      <a class="overview-link" href="#spells">法术总览</a>{spell_navigation}
+    </details>
+    <details><summary>关键场景 <small>{len(scenes)}</small></summary>
+      <a class="overview-link" href="#scenes">场景总览</a>{scene_navigation}
+    </details>
+    {changes_link}
+    <a class="download btn btn-sm btn-outline-light" href="https://github.com/4o4E/arcana/releases/latest">下载客户端与服务端</a>
+  </nav>
+</aside>
+<main id="content">
+  <details class="versions-panel"><summary>对比 Fabric 版本</summary>
+    <fieldset id="versions"><legend>显示版本</legend>{controls or '暂无发行录像。'}</fieldset>
+  </details>
+  <section id="spells" data-route-section="法术使用视频">
+    <h2>法术使用视频</h2><div data-overview>
+      <p>{published_count}。选定法术后，直接并排查看第一、第三人称。</p>
+      <div class="index-groups">{spell_navigation}</div>
+    </div>{spells_html}
+  </section>
+  <section id="scenes" data-route-section="关键场景" hidden>
+    <h2>关键场景</h2><div data-overview>{scene_navigation}</div>{scenes_html}
+  </section>
+  {changes_html}
+</main></div></body></html>
 ''', encoding='utf-8')
 
 
