@@ -68,12 +68,14 @@ public final class EffectGameTests {
         test.assertTrue(target.getAttributeValue(Attributes.SCALE) > scale, "Target scales up");
         cast(caster, "petrificus_totalus", target);
         test.assertTrue(SpellEffects.silenced(target, "basic") && target.isNoAi(), "Stone disables movement, AI and casting");
+        test.assertTrue(SpellEffects.hasStoneAppearance(target), "Stone appears on the original entity");
         var aliases = test.getLevel().getEntitiesOfClass(Interaction.class, target.getBoundingBox().inflate(1),
                 proxy -> SpellEffects.resolveTarget(proxy) == target);
         test.assertValueEqual(1, aliases.size(), "Stone proxy is hittable as the true target");
         test.runAtTickTime(95, () -> {
             test.assertValueEqual(scale, target.getAttributeValue(Attributes.SCALE), "Scale returns to base");
             test.assertTrue(!SpellEffects.silenced(target, "basic") && !target.isNoAi(), "Stone expiry restores former AI and casting");
+            test.assertTrue(!SpellEffects.hasStoneAppearance(target), "Stone appearance is removed on expiry");
             test.assertTrue(aliases.getFirst().isRemoved(), "Proxy is removed on expiry");
             test.succeed();
         });
@@ -87,6 +89,7 @@ public final class EffectGameTests {
         cast(caster, "reducto", target);
         test.assertTrue(!target.isAlive(), "Reducto shatters the stone through hurt immunity");
         test.assertTrue(!SpellEffects.silenced(target, "basic"), "Shattering immediately removes the stone");
+        test.assertTrue(!SpellEffects.hasStoneAppearance(target), "Shattering leaves no stone appearance");
         test.succeed();
     }
 

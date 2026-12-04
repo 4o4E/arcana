@@ -91,7 +91,7 @@
   "arcana_client.spell.effect.crucio": "使目标虚弱，按住右键可在命中后继续造成伤害。",
   "arcana_client.spell.effect.imperio": "接管目标的行动，使玩家失去控制或让生物暂停 AI，并迫使目标向施咒者靠近。",
   "arcana_client.spell.effect.stupefy": "使命中的目标短暂失明、迟缓。",
-  "arcana_client.spell.effect.petrificus_totalus": "将目标变成圆石，并禁锢至石化结束。",
+  "arcana_client.spell.effect.petrificus_totalus": "使目标在原地石化，直至法术解除。",
   "arcana_client.spell.effect.reducto": "击退命中点附近的目标，直接击碎被统统石化的目标。",
   "arcana_client.spell.effect.diffindo": "用快速切割弹打击单体。",
   "arcana_client.spell.effect.confringo": "点燃目标，并产生小范围爆炸伤害。",

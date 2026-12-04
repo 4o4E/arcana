@@ -47,6 +47,7 @@ public final class ArcanaClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        StoneTextures.init();
         var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("arcana_client", "spells"));
         wheelKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arcana_client.wheel", InputConstants.KEY_R, category));
         pageKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arcana_client.next_page", InputConstants.KEY_J, category));

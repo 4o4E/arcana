@@ -50,7 +50,7 @@
     },
     "petrificus_totalus": {
       "name": "统统石化",
-      "description": "将目标变成圆石，并禁锢至石化结束。",
+      "description": "使目标在原地石化，直至法术解除。",
       "delivery": "BOLT",
       "mana": 22,
       "cooldown": 100,

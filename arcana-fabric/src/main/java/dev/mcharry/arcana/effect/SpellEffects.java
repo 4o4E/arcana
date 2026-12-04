@@ -18,6 +18,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -28,6 +32,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -57,6 +62,9 @@ import net.minecraft.world.phys.Vec3;
 public final class SpellEffects {
     private static final Map<ServerLevel, SpellEffects> WORLDS = new IdentityHashMap<>();
     private static final Identifier SCALE = Identifier.fromNamespaceAndPath("arcana", "spell_scale");
+    static final AttachmentType<Boolean> STONE_APPEARANCE = AttachmentRegistry.<Boolean>builder()
+            .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+            .buildAndRegister(Identifier.fromNamespaceAndPath("arcana", "stone_appearance"));
     private static boolean initialized;
     private final ServerLevel level;
     private final Map<LivingEntity, Long> shields = new IdentityHashMap<>();
@@ -166,6 +174,10 @@ public final class SpellEffects {
     public static boolean hideFrom(Entity entity, ServerPlayer viewer) {
         var e = existing(entity);
         return e != null && e.bodies.hideFrom(entity, viewer);
+    }
+
+    public static boolean hasStoneAppearance(LivingEntity entity) {
+        return ((AttachmentTarget) entity).hasAttached(STONE_APPEARANCE);
     }
 
     public static boolean restrained(LivingEntity entity) {

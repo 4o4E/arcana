@@ -1,18 +1,16 @@
 package dev.mcharry.arcana.effect;
 
-import com.mojang.math.Transformation;
 import dev.mcharry.arcana.combat.Combat;
-import dev.mcharry.arcana.effect.mixin.BlockDisplayAccess;
 import dev.mcharry.arcana.effect.mixin.ChunkMapAccess;
 import dev.mcharry.arcana.effect.mixin.FireworkAccess;
 import dev.mcharry.arcana.effect.mixin.InteractionAccess;
-import dev.mcharry.arcana.visual.mixin.DisplayAccess;
 import it.unimi.dsi.fastutil.ints.IntList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,7 +19,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -38,9 +35,8 @@ import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 
-/** Transforms render through ephemeral proxy bodies; effects always retain the real entity and its inventory. */
+/** Temporary bodies retain the original entity and inventory; stone keeps a separate targeting volume. */
 final class SpellBodies {
     private final ServerLevel level;
     private final Map<LivingEntity, Shape> shapes = new IdentityHashMap<>();
@@ -68,7 +64,7 @@ final class SpellBodies {
 
     boolean hideFrom(Entity entity, ServerPlayer player) {
         if (entity == player) return false;
-        if (shapes.containsKey(entity) || stones.containsKey(entity)) return true;
+        if (shapes.containsKey(entity)) return true;
         var target = aliases.get(entity);
         return target == player && shapes.containsKey(player);
     }
@@ -77,34 +73,23 @@ final class SpellBodies {
         if (ticks <= 0) return false;
         long until = level.getGameTime() + ticks;
         var old = stones.get(target);
-        if (old != null && !old.display.isRemoved() && !old.hitbox.isRemoved()) {
+        if (old != null && !old.hitbox.isRemoved()) {
             old.until = Math.max(old.until, until);
             return true;
         }
         clear(target);
         float size = Math.clamp(Math.max(target.getBbHeight() * .9f, target.getBbWidth()), .8f, 1.7f);
         Vec3 anchor = target.position();
-        var display = EntityTypes.BLOCK_DISPLAY.create(level, EntitySpawnReason.TRIGGERED);
         var hitbox = EntityTypes.INTERACTION.create(level, EntitySpawnReason.TRIGGERED);
-        if (display == null || hitbox == null) return false;
-        display.setPos(anchor);
-        var dimensions = (DisplayAccess) display;
-        dimensions.arcana$width(size + .1f);
-        dimensions.arcana$height(size + .1f);
-        dimensions.arcana$transform(new Transformation(new Vector3f(-size / 2, 0, -size / 2), null, new Vector3f(size), null));
-        ((BlockDisplayAccess) display).arcana$blockState(Blocks.COBBLESTONE.defaultBlockState());
+        if (hitbox == null) return false;
         hitbox.setPos(anchor);
         var interaction = (InteractionAccess) hitbox;
         interaction.arcana$width(size);
         interaction.arcana$height(size);
-        if (!registerProxy(display, null) || !registerProxy(hitbox, target)) {
-            removeProxy(display);
-            removeProxy(hitbox);
-            return false;
-        }
-        stones.put(target, new Stone(display, hitbox, anchor, size, until));
+        if (!registerProxy(hitbox, target)) return false;
+        stones.put(target, new Stone(hitbox, anchor, size, until));
         immobilize(target);
-        refreshTracking(target);
+        ((AttachmentTarget) target).setAttached(SpellEffects.STONE_APPEARANCE, true);
         return true;
     }
 
@@ -205,7 +190,7 @@ final class SpellBodies {
         }
         for (var entry : List.copyOf(stones.entrySet())) {
             var target = entry.getKey(); var stone = entry.getValue();
-            if (!validHere(target) || now >= stone.until || stone.display.isRemoved() || stone.hitbox.isRemoved()) { clearStone(target); continue; }
+            if (!validHere(target) || now >= stone.until || stone.hitbox.isRemoved()) { clearStone(target); continue; }
             if (target.distanceToSqr(stone.anchor) > 1e-6) move(target, stone.anchor, target.getYRot(), target.getXRot());
             if (target.getDeltaMovement().lengthSqr() > 1e-6) SpellEffects.velocity(target, Vec3.ZERO);
             target.fallDistance = 0;
@@ -262,10 +247,9 @@ final class SpellBodies {
     private void clearStone(LivingEntity target) {
         Stone stone = stones.remove(target);
         if (stone != null) {
-            removeProxy(stone.display);
+            ((AttachmentTarget) target).removeAttached(SpellEffects.STONE_APPEARANCE);
             removeProxy(stone.hitbox);
             restoreAi(target);
-            refreshTracking(target);
         }
     }
 
@@ -287,10 +271,10 @@ final class SpellBodies {
 
     private record Shape(Mob mob, long until) {}
     private static final class Stone {
-        final Display.BlockDisplay display; final Interaction hitbox; final Vec3 anchor; final float size;
+        final Interaction hitbox; final Vec3 anchor; final float size;
         long until;
-        Stone(Display.BlockDisplay display, Interaction hitbox, Vec3 anchor, float size, long until) {
-            this.display = display; this.hitbox = hitbox; this.anchor = anchor; this.size = size; this.until = until;
+        Stone(Interaction hitbox, Vec3 anchor, float size, long until) {
+            this.hitbox = hitbox; this.anchor = anchor; this.size = size; this.until = until;
         }
     }
     private record Compulsion(LivingEntity caster, double step, long until) {}

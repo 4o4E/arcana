@@ -91,7 +91,7 @@
   "arcana_client.spell.effect.crucio": "Weakens the target. Hold the use button to keep dealing damage after the spell hits.",
   "arcana_client.spell.effect.imperio": "Takes control of the target, overriding player movement or suspending creature AI and forcing it toward the caster.",
   "arcana_client.spell.effect.stupefy": "Briefly blinds and slows the target on hit.",
-  "arcana_client.spell.effect.petrificus_totalus": "Turns the target to cobblestone and immobilizes it until the spell wears off.",
+  "arcana_client.spell.effect.petrificus_totalus": "Petrifies the target in place until the spell wears off.",
   "arcana_client.spell.effect.reducto": "Knocks back targets near the impact and shatters targets petrified by Petrificus Totalus.",
   "arcana_client.spell.effect.diffindo": "Fires a fast cutting bolt at a single target.",
   "arcana_client.spell.effect.confringo": "Sets the target alight and deals explosive damage in a small area.",

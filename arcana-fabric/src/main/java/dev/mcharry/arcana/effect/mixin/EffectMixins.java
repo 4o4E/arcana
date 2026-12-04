@@ -70,6 +70,12 @@ public final class EffectMixins {
 
     @Mixin(LivingEntity.class)
     public abstract static class LivingState {
+        @Inject(method = "isPickable", at = @At("HEAD"), cancellable = true)
+        private void arcana$targetStoneThroughProxy(CallbackInfoReturnable<Boolean> cir) {
+            var self = (LivingEntity) (Object) this;
+            if (self.level().isClientSide() && SpellEffects.hasStoneAppearance(self)) cir.setReturnValue(false);
+        }
+
         @Inject(method = "isPushable", at = @At("HEAD"), cancellable = true)
         private void arcana$proxyCollision(CallbackInfoReturnable<Boolean> cir) {
             if (SpellEffects.isProxy((LivingEntity) (Object) this)) cir.setReturnValue(false);
