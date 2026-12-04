@@ -211,10 +211,10 @@ def build(out, catalog):
   </nav>
 </aside>
 <main id="content">
-  <details class="versions-panel"><summary>对比 Fabric 版本</summary>
+  <details class="versions-panel" hidden><summary>对比 Fabric 版本</summary>
     <fieldset id="versions"><legend>显示版本</legend>{controls or '暂无发行录像。'}</fieldset>
   </details>
-  <section id="spells" data-route-section="法术使用视频">
+  <section id="spells" data-route-section="法术使用视频" hidden>
     <h2>法术使用视频</h2><div data-overview>
       <p>{published_count}。选定法术后，直接并排查看第一、第三人称。</p>
       <div class="index-groups">{spell_navigation}</div>
