@@ -22,9 +22,5 @@ figcaption, summary { font-size: .875rem; }
 summary { cursor: pointer; color: #c3d5ff; }
 .take-preview, video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: .25rem; background: #121319; }
 .missing, small { color: #bdc2d3; }
-#spell-table { min-width: 45rem; }
-.spell-effect div { overflow: hidden; }
-.spell-icon { float: inline-start; margin-inline-end: .6rem; object-fit: contain; }
-.spell-icon[src*="/paper/"] { image-rendering: pixelated; }
 :target { scroll-margin-top: .75rem; }
 tr:target > * { background: #34374b; }

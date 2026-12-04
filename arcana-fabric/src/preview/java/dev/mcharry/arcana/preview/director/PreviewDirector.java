@@ -62,7 +62,7 @@ public final class PreviewDirector implements ClientModInitializer {
     private static final int BINDING_KEY = InputConstants.KEY_K;
     private static volatile PreviewDirector instance;
 
-    private enum Phase { BOOT, SMOKE, WORLD, STAGE, BASIC, CLASH, BOOK_OPEN, BOOK, WHEEL_READY, WHEEL, CANCEL, FLUSH, STOPPED }
+    private enum Phase { BOOT, SMOKE, WORLD, STAGE, BASIC, CLASH, BOOK_OPEN, BOOK, WHEEL_READY, WHEEL, CANCEL, SPELLS, FLUSH, STOPPED }
     private enum BookStep { PAGE, PAGE_ACK, SHORT, SHORT_CHECK, INVALID, VALID, DRAG_MOVE, DRAG_RELEASE,
         INVALID_CHECK, EQUIP_ACK, KEYCAP, KEY_PRESS, KEY_RELEASE, BOUND, CLOSE }
     private record HitTarget(IronGolem entity, float initialHealth) { }
@@ -74,6 +74,8 @@ public final class PreviewDirector implements ClientModInitializer {
     private record Point(double x, double y) { }
 
     private final boolean smoke = Boolean.getBoolean("arcana.preview.smoke");
+    private final boolean recordSpells = Boolean.getBoolean("arcana.preview.spells");
+    private SpellTakes spellTakes;
     private volatile Phase phase = Phase.BOOT;
     private long phaseStart = System.nanoTime();
     private int age;
@@ -154,6 +156,9 @@ public final class PreviewDirector implements ClientModInitializer {
                 case WHEEL_READY -> openWheel(client);
                 case WHEEL -> wheel(client);
                 case CANCEL -> cancel(client);
+                case SPELLS -> {
+                    if (spellTakes.tick(client)) finish(spellTakes.failure());
+                }
                 case FLUSH -> flush(client);
                 case STOPPED -> { }
             }
@@ -183,6 +188,22 @@ public final class PreviewDirector implements ClientModInitializer {
         require(worldId.matches("arcana-preview(?:-[a-zA-Z0-9_-]+)?"), "Not a reserved preview save ID: " + worldId);
         Path saves = client.gameDirectory.toPath().toRealPath().resolve("saves");
         Path world = client.getLevelSource().getLevelPath(worldId);
+        if (recordSpells && !Files.exists(world)) {
+            save = world.toAbsolutePath().normalize();
+            require(save.equals(saves.resolve(worldId)), "The fresh spell fixture must stay in this client's saves");
+            client.options.renderDistance().set(4);
+            client.options.simulationDistance().set(5);
+            begin(Phase.WORLD, null);
+            client.createWorldOpenFlows().createFreshLevel(worldId,
+                    new net.minecraft.world.level.LevelSettings("Arcana Spell Takes", GameType.CREATIVE,
+                            net.minecraft.world.level.LevelSettings.DifficultySettings.DEFAULT, true,
+                            net.minecraft.world.level.WorldDataConfiguration.DEFAULT),
+                    new net.minecraft.world.level.levelgen.WorldOptions(3123, false, false),
+                    lookup -> lookup.lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET)
+                            .getOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.FLAT).value().createWorldDimensions(),
+                    client.gui.screen());
+            return;
+        }
         save = world.toRealPath();
         require(save.equals(saves.resolve(worldId)) && Files.isRegularFile(save.resolve("level.dat"), LinkOption.NOFOLLOW_LINKS),
                 "The copied local preview save is missing or resolves outside this client's saves: " + save);
@@ -242,6 +263,11 @@ public final class PreviewDirector implements ClientModInitializer {
         }
         if (++settled < 12) return;
         require(client.isWindowActive(), "Hidden capture must simulate Minecraft's active flag for real inputs");
+        if (recordSpells) {
+            spellTakes = new SpellTakes(server, owner, stage);
+            begin(Phase.SPELLS, null);
+            return;
+        }
         client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         preparingTarget = prepareTarget(null);
         begin(Phase.BASIC, null);
@@ -696,6 +722,7 @@ public final class PreviewDirector implements ClientModInitializer {
         if (director == null || duration <= 0) return;
         var player = Minecraft.getInstance().player;
         if (player == null) return;
+        if (director.phase == Phase.SPELLS && entity == player.getId()) director.spellTakes.motion(id, duration, combo);
         if (director.phase == Phase.BASIC && entity == player.getId() && id.equals("basic")) {
             if (combo < 0 || combo >= 3 || combo != director.combosSeen || director.combosSeen >= director.castsSent) {
                 director.finish("Unexpected real basic Motion combo " + combo + ", expected " + director.combosSeen);
@@ -747,6 +774,11 @@ public final class PreviewDirector implements ClientModInitializer {
         System.out.println("ARCANA_PREVIEW_QTE_PROMPT match=" + match + " round=" + round + " direction=" + key + " ticks=" + remaining);
     }
 
+    static SpellTakes activeSpellTakes() {
+        var director = instance;
+        return director != null && director.phase == Phase.SPELLS ? director.spellTakes : null;
+    }
+
     public record CameraShot(Vec3 position, float yaw, float pitch) { }
 
     public static CameraShot cameraShot(float partialTick) {
@@ -755,7 +787,19 @@ public final class PreviewDirector implements ClientModInitializer {
         Vec3 eye;
         Vec3 target;
         var stage = director.stage;
-        if (director.phase == Phase.BASIC) {
+        if (director.phase == Phase.SPELLS) {
+            String spell = director.spellTakes.currentSpell();
+            if ("periculum".equals(spell)) {
+                eye = stage.point(21, 15, 4);
+                target = stage.point(.5, 14, 3.5);
+            } else if ("protego_totalum".equals(spell)) {
+                eye = stage.point(9, 10, 8);
+                target = stage.point(.5, .75, 3.5);
+            } else {
+                eye = stage.point(6, 5, 5);
+                target = stage.point(.25, 2.15, -.65);
+            }
+        } else if (director.phase == Phase.BASIC) {
             eye = stage.point(3.65, 3.03, 7.85);
             target = stage.point(.25, 2.13, .15);
         } else if (director.phase == Phase.CLASH) {

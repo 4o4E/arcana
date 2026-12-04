@@ -49,6 +49,7 @@ DIRECTOR_OBSERVERS = {
     'PreviewArcanaStateMixin', 'PreviewBasicCancelTapMixin', 'PreviewMotionTapMixin', 'PreviewClashTapMixin',
     'PreviewCameraMixin', 'PreviewFinisherTapMixin', 'PreviewFinisherDecisionTapMixin', 'PreviewBookEquipTapMixin',
     'PreviewIllustrationTapMixin',
+    'PreviewSpellTapMixin',
 }
 HIDDEN = 'ARCANA_PREVIEW_WINDOW_HIDDEN'
 COMPLETE = 'ARCANA_PREVIEW_COMPLETE'
@@ -284,12 +285,17 @@ def build_preview(work, mods, classpath, releases):
                     entry = file.relative_to(folder).as_posix()
                     if entry in jar.namelist():
                         raise PreviewError(f'Conflicting preview JAR entry: {entry}')
-                    jar.write(file, entry)
+                    if entry == 'fabric.mod.json':
+                        manifest = json.loads(file.read_bytes())
+                        manifest['depends']['arcana'] = ARCANA_VERSION
+                        jar.writestr(entry, json.dumps(manifest))
+                    else:
+                        jar.write(file, entry)
     check_preview_jar(path)
     return path
 
 
-def write_launch_args(work, game, capture_dir, classpath, assets, index, smoke):
+def write_launch_args(work, game, capture_dir, classpath, assets, index, smoke, *, extra_jvm=()):
     natives = game / 'natives'
     native_source = QA / 'natives'
     if not native_source.is_dir() or not any(native_source.rglob('SDL3.dll')):
@@ -320,6 +326,7 @@ def write_launch_args(work, game, capture_dir, classpath, assets, index, smoke):
         '-Dminecraft.launcher.brand=ArcanaHiddenPreview', '-Dminecraft.launcher.version=1',
         f'-Darcana.preview.output={capture_dir.as_posix()}', '-Darcana.preview.world=arcana-preview',
         *(['-Darcana.preview.smoke=true'] if smoke else []),
+        *extra_jvm,
         *native_flags, '-cp', ';'.join(path.as_posix() for path in classpath), KNOT,
         '--username', 'ArcanaPreview', '--uuid', '00000000000000000000000000000001', '--accessToken', '0',
         '--clientId', '00000000-0000-0000-0000-000000000000', '--xuid', '0',

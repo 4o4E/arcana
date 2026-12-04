@@ -7,9 +7,7 @@ on:
     paths:
       - 'storybook/**'
       - '.github/workflows/storybook.yml'
-      - 'BEHAVIOR.md'
       - 'arcana-fabric/src/main/resources/arcana/spells.json'
-      - 'arcana-fabric/src/client/resources/assets/arcana_client/textures/gui/spells/**'
   workflow_run:
     workflows: [Arcana CI]
     types: [completed]
