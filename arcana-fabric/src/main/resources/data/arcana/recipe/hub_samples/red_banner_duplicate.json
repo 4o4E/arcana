@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_special_bannerduplicate",
+  "banner": "arcana:hub_material/red_banner",
+  "result": {"id": "arcana:hub_material/red_banner"}
+}

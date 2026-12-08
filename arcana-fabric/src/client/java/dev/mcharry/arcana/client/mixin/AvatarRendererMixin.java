@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.mcharry.arcana.client.ArcanaClient;
 import dev.mcharry.arcana.client.AvatarMotionState;
+import dev.mcharry.arcana.effect.Petrification;
 import dev.mcharry.arcana.entity.ArcanaBroom;
 import dev.mcharry.arcana.item.ArcanaItems;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
@@ -21,7 +22,7 @@ abstract class AvatarRendererMixin {
             at = @At("RETURN"))
     private void arcana$extractPose(Avatar avatar, AvatarRenderState state, float partialTick, CallbackInfo callback) {
         var motion = (AvatarMotionState) state;
-        boolean holdingWand = ArcanaItems.isWand(avatar.getMainHandItem());
+        boolean holdingWand = Petrification.progress(avatar) == 0 && ArcanaItems.isWand(avatar.getMainHandItem());
         motion.arcana$setPose(holdingWand ? ArcanaClient.motion(avatar.getId(), partialTick) : null);
         motion.arcana$setThirdPose(holdingWand ? ArcanaClient.motionThird(avatar.getId(), partialTick) : null);
         // The vanilla bent thighs contact the narrow shaft about .55 blocks above the actual feet.

@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory_hub_materials as inv
 import plan_hub_material_water as plan
 import scan_hub_physical as scan
-from migration_codec import Region, compound, number, string
+from migration_codec import Region, compound, encode_nbt, number, string
 from test_inventory_hub_materials import make_external
 from test_scan_hub_physical import list_section, longs, object_state, position, tags, write_region
 
@@ -192,6 +192,18 @@ class WaterPlanTest(unittest.TestCase):
         self.assertEqual(plan.palette_items(new.sections[2].tag), [wrapped(plan.TARGET), wrapped('minecraft:stone')])
         self.assertEqual(new.sections[3].states, (raw(plan.TARGET, 15),))
         self.assertIsNone(plan.transform(region.chunks[1].payload(self.region), (1, 0), False, Counter(), outcomes)[0])
+
+    def test_foreign_native_tick_stays_in_nbt_and_never_guards_a_local_cell(self):
+        self.install_fixture()
+        region = Region(self.region)
+        chunk = plan.decode_chunk(region.chunks[0].payload(self.region), (0, 0))
+        # The wrapped local coordinate would block the otherwise editable water at x=2.
+        foreign = position(18, 0, 0, i='minecraft:stone')
+        chunk.fields[b'block_ticks'].data[1].append(foreign)
+        outcomes = {s: dict(observed=0, planned=0, retained=Counter()) for s in plan.RAW_LEVELS}
+        updated, counts, _ = plan.transform(encode_nbt(chunk.root), (0, 0), False, Counter(), outcomes)
+        self.assertEqual(counts[raw(plan.SOURCE, 5)], 2)
+        self.assertEqual(plan.decode_chunk(updated, (0, 0)).fields[b'block_ticks'], chunk.fields[b'block_ticks'])
 
     def test_scoped_split_retains_unused_bits_when_width_does_not_change(self):
         self.install_fixture(palette_size=17)

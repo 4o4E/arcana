@@ -1,6 +1,8 @@
 package dev.mcharry.arcana.client.mixin;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.mcharry.arcana.client.ArcanaClient;
+import dev.mcharry.arcana.client.effect.PetrifiedView;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
@@ -17,6 +19,11 @@ abstract class KeyboardHandlerMixin {
 
     @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
     private void arcana$handleKey(long window, int action, KeyEvent event, CallbackInfo callback) {
+        if (window == minecraft.getWindow().handle() && minecraft.gui.screen() == null
+                && PetrifiedView.locked(minecraft) && event.key() != InputConstants.KEY_ESCAPE) {
+            callback.cancel();
+            return;
+        }
         if (ArcanaClient.keyboard(minecraft, window, action, event)) callback.cancel();
     }
 }

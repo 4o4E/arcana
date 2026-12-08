@@ -27,23 +27,7 @@ public final class ArcanaClientLogicTest {
         verifyBookArt(project, Path.of(args[1]));
         verifyMotionTimeline();
         verifyClash();
-        verifyHudHints();
-        System.out.println("Arcana client wheel, book art, localization, motion, clash and HUD checks passed");
-    }
-
-    private static void verifyHudHints() {
-        var hud = new HudHints();
-        hud.update("准备续伤", true, 0);
-        hud.update("正在引导", true, 8);
-        hud.update("护盾挡下魔法", false, 10);
-        hud.update("护盾挡下魔法", false, 40);
-        check(hud.visible(59.5f).equals("护盾挡下魔法"), "event temporarily takes the hint line");
-        check(hud.visible(60).equals("正在引导"), "duplicate events do not move the expiry or discard focus");
-        hud.update("", true, 61);
-        check(hud.visible(61).isEmpty(), "ending focus clears only its own line");
-        hud.update("蓝量不足", false, 65);
-        hud.clear();
-        check(hud.visible(0).isEmpty() && hud.visible(90).isEmpty(), "world changes clear transient and persistent hints");
+        System.out.println("Arcana client wheel, book art, localization, motion and clash checks passed");
     }
 
     private static void verifyWheel() {

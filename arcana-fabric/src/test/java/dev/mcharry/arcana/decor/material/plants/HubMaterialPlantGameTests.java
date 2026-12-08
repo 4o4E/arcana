@@ -135,7 +135,7 @@ public final class HubMaterialPlantGameTests {
     }
 
     @GameTest
-    public void filledPotsKeepVanillaShellAndNativeContentInteractions(GameTestHelper test) {
+    public void filledPotsKeepTheirShellAndNativeContentInteractions(GameTestHelper test) {
         var level = test.getLevel();
         var pos = test.absolutePos(POS);
         var player = test.makeMockPlayer(GameType.SURVIVAL);
@@ -150,6 +150,8 @@ public final class HubMaterialPlantGameTests {
             test.assertFalse(pot.defaultBlockState().hasBlockEntity(), "Filled pot has no block entity");
             test.assertTrue(pot.getPotted() != vanillaPot.getPotted(), "The Arcana content key is separate from vanilla");
             for (var family : List.of(vanillaPot, pot)) {
+                var shell = family == vanillaPot ? Blocks.FLOWER_POT : HubMaterialPots.item().getBlock();
+                level.setBlockAndUpdate(pos, shell.defaultBlockState());
                 var content = family.getPotted().asItem();
                 var stack = new ItemStack(content);
                 var placed = level.getBlockState(pos).useItemOn(stack, level, player, InteractionHand.MAIN_HAND, hit);
@@ -160,17 +162,51 @@ public final class HubMaterialPlantGameTests {
                 var drops = Block.getDrops(state, level, pos, null);
                 test.assertValueEqual(drops.size(), 2, "Native filled pot drops two stacks");
                 test.assertValueEqual(drops.stream().map(ItemStack::getItem).collect(Collectors.toSet()),
-                    Set.of(Items.FLOWER_POT, content), "Filled pot drops the vanilla shell and the exact plant");
+                    Set.of(shell.asItem(), content), "Filled pot drops its shell and the exact plant");
                 test.assertTrue(drops.stream().allMatch(drop -> drop.getCount() == 1), "Each filled-pot drop has count one");
                 test.assertFalse(BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), level, pos), "Filled pot is not a growth target");
                 player.getInventory().clearContent();
                 test.assertTrue(state.useWithoutItem(level, player, hit).consumesAction(), "Native unpot interaction succeeds");
-                test.assertValueEqual(level.getBlockState(pos), Blocks.FLOWER_POT.defaultBlockState(), "Unpot restores the vanilla shell");
+                test.assertValueEqual(level.getBlockState(pos), shell.defaultBlockState(), "Unpot restores its shell");
                 test.assertTrue(player.getInventory().contains(new ItemStack(content)), "Unpot returns the exact plant to inventory");
             }
             tested++;
         }
         test.assertValueEqual(tested, 12, "Test each supported pot and its vanilla control");
+        test.succeed();
+    }
+
+    @GameTest
+    public void themedShellKeepsNativeSeedlingsAndCactusSeparateFromVanillaPots(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = test.absolutePos(POS);
+        var player = test.makeMockPlayer(GameType.SURVIVAL);
+        var hit = hit(pos);
+        var shell = HubMaterialPots.item().getBlock();
+        level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+        for (var entry : HubMaterialPots.sources().entrySet()) {
+            if (entry.getValue() == Blocks.FLOWER_POT) continue;
+            var original = (FlowerPotBlock) entry.getValue();
+            var themed = (FlowerPotBlock) BuiltInRegistries.BLOCK.getOptional(entry.getKey()).orElseThrow();
+            var content = original.getPotted().asItem();
+            test.assertValueEqual(themed.getPotted(), original.getPotted(), "The plant retains its native identity");
+            test.assertValueEqual(themed.asItem(), Items.AIR, "The occupied pot has no separate item");
+            for (var pot : List.of(original, themed)) {
+                var base = pot == original ? Blocks.FLOWER_POT : shell;
+                level.setBlockAndUpdate(pos, base.defaultBlockState());
+                var held = new ItemStack(content);
+                test.assertTrue(level.getBlockState(pos).useItemOn(held, level, player, InteractionHand.MAIN_HAND, hit)
+                    .consumesAction() && held.isEmpty(), "Potting consumes one native plant");
+                var state = level.getBlockState(pos);
+                test.assertValueEqual(state, pot.defaultBlockState(), "Each shell selects its own plant pot");
+                test.assertValueEqual(Block.getDrops(state, level, pos, null).stream().map(ItemStack::getItem)
+                    .collect(Collectors.toSet()), Set.of(base.asItem(), content), "Drops preserve the shell and native plant");
+                test.assertTrue(state.useWithoutItem(level, player, hit).consumesAction(), "Unpot succeeds");
+                test.assertTrue(level.getBlockState(pos).is(base), "Unpot restores the same shell");
+                test.assertTrue(player.getInventory().contains(new ItemStack(content)), "Unpot returns the native plant");
+                player.getInventory().clearContent();
+            }
+        }
         test.succeed();
     }
 

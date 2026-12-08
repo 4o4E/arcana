@@ -1,6 +1,7 @@
 package dev.mcharry.arcana.effect;
 
 import dev.mcharry.arcana.combat.Combat;
+import dev.mcharry.arcana.net.ArcanaNet;
 import dev.mcharry.arcana.effect.mixin.ChunkMapAccess;
 import dev.mcharry.arcana.effect.mixin.FireworkAccess;
 import dev.mcharry.arcana.effect.mixin.InteractionAccess;
@@ -10,7 +11,6 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,11 +36,12 @@ import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
-/** Temporary bodies retain the original entity and inventory; stone keeps a separate targeting volume. */
+/** Transforms render through ephemeral proxy bodies; effects always retain the real entity and its inventory. */
 final class SpellBodies {
     private final ServerLevel level;
     private final Map<LivingEntity, Shape> shapes = new IdentityHashMap<>();
     private final Map<LivingEntity, Stone> stones = new IdentityHashMap<>();
+    private final Set<LivingEntity> shattered = Collections.newSetFromMap(new IdentityHashMap<>());
     private final Map<LivingEntity, Compulsion> controls = new IdentityHashMap<>();
     private final Map<Entity, LivingEntity> aliases = new IdentityHashMap<>();
     private final Set<Entity> proxies = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -58,13 +59,13 @@ final class SpellBodies {
     LivingEntity resolve(Entity hit) {
         var target = aliases.get(hit);
         if (target != null) return target;
-        if (hit instanceof LivingEntity living && !isProxy(hit) && !stones.containsKey(living) && !shapes.containsKey(living)) return living;
+        if (hit instanceof LivingEntity living && !isProxy(hit) && !shapes.containsKey(living)) return living;
         return null;
     }
 
     boolean hideFrom(Entity entity, ServerPlayer player) {
         if (entity == player) return false;
-        if (shapes.containsKey(entity)) return true;
+        if (shapes.containsKey(entity) || shattered.contains(entity)) return true;
         var target = aliases.get(entity);
         return target == player && shapes.containsKey(player);
     }
@@ -78,18 +79,17 @@ final class SpellBodies {
             return true;
         }
         clear(target);
-        float size = Math.clamp(Math.max(target.getBbHeight() * .9f, target.getBbWidth()), .8f, 1.7f);
         Vec3 anchor = target.position();
         var hitbox = EntityTypes.INTERACTION.create(level, EntitySpawnReason.TRIGGERED);
         if (hitbox == null) return false;
         hitbox.setPos(anchor);
         var interaction = (InteractionAccess) hitbox;
-        interaction.arcana$width(size);
-        interaction.arcana$height(size);
+        interaction.arcana$width(target.getBbWidth());
+        interaction.arcana$height(target.getBbHeight());
         if (!registerProxy(hitbox, target)) return false;
-        stones.put(target, new Stone(hitbox, anchor, size, until));
+        stones.put(target, new Stone(hitbox, anchor, level.getGameTime(), until));
+        Petrification.set(target, 1);
         immobilize(target);
-        ((AttachmentTarget) target).setAttached(SpellEffects.STONE_APPEARANCE, true);
         return true;
     }
 
@@ -175,11 +175,16 @@ final class SpellBodies {
     void shatter(LivingEntity target) {
         Stone stone = stones.get(target);
         if (stone == null) return;
-        Vec3 point = stone.anchor.add(0, stone.size / 2, 0);
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COBBLESTONE.defaultBlockState()),
-                point.x, point.y, point.z, 65, stone.size / 2, stone.size / 2, stone.size / 2, .07);
+        var size = new StoneDebris(target.getBbWidth(), target.getBbHeight());
+        double radius = size.width() * .35;
+        Vec3 point = stone.anchor.add(0, size.height() / 2, 0);
+        ArcanaNet.stoneShatter(target, stone.anchor, size, level.getRandom().nextLong());
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.ANDESITE.defaultBlockState()),
+                point.x, point.y, point.z, size.count(), radius, size.height() * .3, radius, .07);
         level.playSound(null, point.x, point.y, point.z, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1, .65f);
-        clear(target);
+        shattered.add(target);
+        clearStone(target);
+        refreshTracking(target);
     }
 
     void tick(long now) {
@@ -191,10 +196,12 @@ final class SpellBodies {
         for (var entry : List.copyOf(stones.entrySet())) {
             var target = entry.getKey(); var stone = entry.getValue();
             if (!validHere(target) || now >= stone.until || stone.hitbox.isRemoved()) { clearStone(target); continue; }
+            Petrification.set(target, (int) Math.clamp(now - stone.start + 1, 1, Petrification.ANIMATION_TICKS + 1));
             if (target.distanceToSqr(stone.anchor) > 1e-6) move(target, stone.anchor, target.getYRot(), target.getXRot());
             if (target.getDeltaMovement().lengthSqr() > 1e-6) SpellEffects.velocity(target, Vec3.ZERO);
             target.fallDistance = 0;
         }
+        shattered.removeIf(Entity::isRemoved);
         for (var entry : List.copyOf(controls.entrySet())) {
             var target = entry.getKey(); var control = entry.getValue();
             if (!validHere(control.caster) || !SpellEffects.canAffect(control.caster, target) || now >= control.until) { clearControl(target); continue; }
@@ -247,8 +254,8 @@ final class SpellBodies {
     private void clearStone(LivingEntity target) {
         Stone stone = stones.remove(target);
         if (stone != null) {
-            ((AttachmentTarget) target).removeAttached(SpellEffects.STONE_APPEARANCE);
             removeProxy(stone.hitbox);
+            Petrification.set(target, 0);
             restoreAi(target);
         }
     }
@@ -267,14 +274,20 @@ final class SpellBodies {
         for (var target : List.copyOf(shapes.keySet())) clearShape(target);
         for (var target : List.copyOf(controls.keySet())) clearControl(target);
         for (var proxy : List.copyOf(proxies)) removeProxy(proxy);
+        shattered.clear();
     }
 
     private record Shape(Mob mob, long until) {}
     private static final class Stone {
-        final Interaction hitbox; final Vec3 anchor; final float size;
+        final Interaction hitbox;
+        final Vec3 anchor;
+        final long start;
         long until;
-        Stone(Interaction hitbox, Vec3 anchor, float size, long until) {
-            this.hitbox = hitbox; this.anchor = anchor; this.size = size; this.until = until;
+        Stone(Interaction hitbox, Vec3 anchor, long start, long until) {
+            this.hitbox = hitbox;
+            this.anchor = anchor;
+            this.start = start;
+            this.until = until;
         }
     }
     private record Compulsion(LivingEntity caster, double step, long until) {}

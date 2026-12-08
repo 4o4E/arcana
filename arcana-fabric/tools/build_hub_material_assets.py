@@ -30,10 +30,14 @@ TEMP_MODEL = 'arcana:hub/model/'
 SPRITES = ('arcana:block/hub_material/', 'arcana:item/hub_material/')
 MAPS = ('arcana/hub-material-blocks-map.json', 'arcana/hub-material-tiles-map.json')
 CIRCUITS_MAP = 'arcana/hub-material-circuits-map.json'
+SAMPLES_MAP = 'arcana/hub-material-samples-map.json'
+COCOA = 'minecraft:cocoa'
+COCOA_POTTERY = PREFIX + 'cocoa_pottery'
 OPTIONAL_MAPS = ('arcana/hub-material-surfaces-map.json', CIRCUITS_MAP, 'arcana/hub-material-fixtures-map.json',
-                 'arcana/hub-material-plants-map.json', 'arcana/hub-material-utility-map.json',
-                 'arcana/hub-material-barrier-map.json')
-ITEM_SOURCE_OVERRIDES = {'minecraft:redstone_wire': 'minecraft:redstone'}
+                 'arcana/hub-material-plants-map.json', 'arcana/hub-material-pots-map.json', 'arcana/hub-material-utility-map.json',
+                 'arcana/hub-material-barrier-map.json', 'arcana/hub-material-saplings-map.json', SAMPLES_MAP)
+ITEM_SOURCE_OVERRIDES = {'minecraft:redstone_wire': ('minecraft:redstone', PREFIX + 'redstone_wire'),
+                         COCOA: ('minecraft:cocoa_beans', PREFIX + 'cocoa_beans')}
 LANG = 'assets/arcana_hub_material/lang'
 LOOT = 'data/arcana/loot_table/blocks/hub_material'
 OWNED = ('assets/arcana/blockstates/hub_material', 'assets/arcana/models/hub_material/model',
@@ -437,8 +441,12 @@ def read_scopes(maps):
     for name in scopes:
         obj = strict_json((maps / name).read_bytes())
         if name != CIRCUITS_MAP:
-            if not isinstance(obj, dict) or set(obj) != {'sources'}:
+            keys = {'sources', 'decorations'} if name == SAMPLES_MAP else {'sources'}
+            if not isinstance(obj, dict) or set(obj) != keys:
                 raise ValueError(f'Invalid material registration map {name}')
+            if name == SAMPLES_MAP and (obj['decorations'] != {COCOA_POTTERY: PREFIX + 'cocoa'}
+                    or not isinstance(obj['sources'], dict) or COCOA not in obj['sources']):
+                raise ValueError('Expected the scoped cocoa pottery visual alias')
             obj = obj['sources']
         if not isinstance(obj, dict):
             raise ValueError(f'Invalid flat registration map {name}')
@@ -511,9 +519,10 @@ def compile_assets(pack, client, sources, state_registry):
     if vanilla_object(vanilla, 'version.json').get('id') != '26.3':
         raise ValueError('Expected the Minecraft 26.3 client JAR')
     files, original_roots, original_items, report = {}, {}, {}, {}
-    block_items = {source: item for source in sources
-                   if asset(item := ITEM_SOURCE_OVERRIDES.get(source, source), 'items', 'json') in vanilla.client_index}
-    item_sources = {item: sources[source] for source, item in block_items.items()}
+    block_items = {source: pair for source, target in sources.items()
+                   if asset((pair := ITEM_SOURCE_OVERRIDES.get(source, (source, target)))[0], 'items', 'json')
+                   in vanilla.client_index}
+    item_sources = dict(block_items.values())
     if len(item_sources) != len(block_items):
         raise ValueError('Multiple Hub material items use the same native item')
     en = vanilla_object(vanilla, 'assets/minecraft/lang/en_us.json')
@@ -539,10 +548,11 @@ def compile_assets(pack, client, sources, state_registry):
                 root, origin, blocker, fallback_states = choose_root(source, native, historical, states)
             original_roots[source] = (root, states)
             files[asset(target, 'blockstates', 'json')] = dump(relocate(archived.replace_models(root, True)))
-            item_source = block_items.get(source)
-            if item_source is not None:
+            item_pair = block_items.get(source)
+            if item_pair is not None:
+                item_source, item_target = item_pair
                 item = archived.object(archived.find(asset(item_source, 'items', 'json')))
-                files[asset(target, 'items', 'json')] = dump(relocate(archived.replace_item(item)))
+                files[asset(item_target, 'items', 'json')] = dump(relocate(archived.replace_item(item)))
                 original_items[source] = item
             name = source.split(':')[1]
             if (loot := loot_table(vanilla, source, item_sources, sources)) is not None:
@@ -552,12 +562,12 @@ def compile_assets(pack, client, sources, state_registry):
             english = en.get(old_key, name.replace('_', ' ').title())
             languages[0][new_key] = english
             languages[1][new_key] = zh.get(old_key, english)
-            if source in ITEM_SOURCE_OVERRIDES and item_source is not None:
+            if source in ITEM_SOURCE_OVERRIDES and item_pair is not None:
                 old_item_key = 'item.minecraft.' + item_source.split(':')[1].replace('/', '.')
-                new_item_key = 'item.arcana.hub_material.' + name.replace('/', '.')
+                new_item_key = 'item.arcana.' + item_target.split(':')[1].replace('/', '.')
                 languages[0][new_item_key] = en.get(old_item_key, english)
                 languages[1][new_item_key] = zh.get(old_item_key, languages[0][new_item_key])
-            report[source] = {'target': target, 'states': len(states), 'item': item_source is not None,
+            report[source] = {'target': target, 'states': len(states), 'item': item_pair is not None,
                               'selectors': origin, 'archive_selector_blocker': blocker,
                               'vanilla_fallback_states': fallback_states}
         except (ValueError, KeyError, TypeError) as error:
@@ -569,6 +579,20 @@ def compile_assets(pack, client, sources, state_registry):
         elif not path.startswith(tuple(asset(ref + 'x', 'textures', 'png').removesuffix('x.png') for ref in SPRITES)):
             raise ValueError(f'Dependency outside private material closure: {path}')
         files[path] = contents
+    if COCOA in sources:
+        source_state = asset(sources[COCOA], 'blockstates', 'json')
+        files[asset(COCOA_POTTERY, 'blockstates', 'json')] = files[source_state]
+        states = original_roots[COCOA][1]
+        default = selected(json.loads(files[source_state]), states)[states.index({'age': '0', 'facing': 'north'})]
+        if len(default) != 1:
+            raise ValueError('Expected one cocoa pottery model group for an inventory thumbnail')
+        files[asset(COCOA_POTTERY, 'items', 'json')] = dump({'model': {
+            'type': 'minecraft:model', 'model': options(default[0])[0]['model']}})
+        files[f'{LOOT}/cocoa_pottery.json'] = dump({'type': 'minecraft:block', 'pools': [{
+            'condition': {'type': 'minecraft:survives_explosion'}, 'rolls': 1,
+            'entries': [{'type': 'minecraft:item', 'name': COCOA_POTTERY}]}]})
+        languages[0]['block.arcana.hub_material.cocoa_pottery'] = 'Cocoa Pottery Decoration'
+        languages[1]['block.arcana.hub_material.cocoa_pottery'] = '可可陶艺装饰'
     files[f'{LANG}/en_us.json'], files[f'{LANG}/zh_cn.json'] = map(dump, languages)
     emitted = EmittedArchive(client, client)
     emitted.files = files
@@ -585,7 +609,8 @@ def compile_assets(pack, client, sources, state_registry):
                                 archived.model_tree(archived.geometry(old, True)) != emitted.model_tree(new)):
                             raise ValueError(f'Geometry, tint or pixels changed for {state_key(source, props)}')
             if source in original_items:
-                verify_item(archived, emitted, original_items[source], json.loads(files[asset(target, 'items', 'json')]))
+                verify_item(archived, emitted, original_items[source],
+                            json.loads(files[asset(block_items[source][1], 'items', 'json')]))
         except (ValueError, KeyError, TypeError) as error:
             raise ValueError(f'{source}: {error}') from error
     tags = tag_members(vanilla, sources, items=item_sources)

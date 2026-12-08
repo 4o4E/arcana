@@ -203,6 +203,30 @@ class AssetTests(unittest.TestCase):
         self.assertEqual(json.loads(files[assets.LANG + '/en_us.json'])['item.arcana.hub_material.redstone_wire'], 'Redstone Dust')
         self.assertEqual(tags, {assets.TAG + 'block/wires.json': {target}, assets.TAG + 'item/dusts.json': {target}})
 
+    def test_cocoa_pottery_shares_exact_blockstates_but_never_drops_beans(self):
+        cocoa, beans = assets.COCOA, 'minecraft:cocoa_beans'
+        crop, pottery = assets.PREFIX + 'cocoa', assets.COCOA_POTTERY
+        target_beans = assets.PREFIX + 'cocoa_beans'
+        options = [{'model': 'block/pot_a', 'y': 90, 'weight': 2}, {'model': 'block/pot_b', 'weight': 1}]
+        client_files = {
+            'version.json': {'id': '26.3'},
+            'assets/minecraft/lang/en_us.json': {'item.minecraft.cocoa_beans': 'Cocoa Beans'},
+            'assets/minecraft/blockstates/cocoa.json': {'variants': {'age=0,facing=north': options}},
+            **{f'assets/minecraft/models/block/{name}.json': {'elements': []} for name in ('pot_a', 'pot_b')},
+            'assets/minecraft/items/cocoa_beans.json': {'model': {'type': 'minecraft:model', 'model': 'item/bean'}},
+            'assets/minecraft/models/item/bean.json': {'textures': {'layer0': 'item/bean'}},
+            'assets/minecraft/textures/item/bean.png': png(1, 1, 8, 6, b'\0\x99\x01\x02\xff'),
+            'data/minecraft/loot_table/blocks/cocoa.json': {'entries': [{'name': beans, 'type': 'minecraft:item'}]},
+        }
+        state = cocoa + '[age=0,facing=north]'
+        with archive({}) as pack, archive(client_files) as client:
+            files, _, _ = assets.compile_assets(pack, client, {cocoa: crop}, {cocoa: {'default_state': state, 'states': [state]}})
+        self.assertEqual(files[assets.asset(crop, 'blockstates', 'json')], files[assets.asset(pottery, 'blockstates', 'json')])
+        self.assertNotIn(assets.asset(crop, 'items', 'json'), files)
+        self.assertIn(assets.asset(target_beans, 'items', 'json'), files)
+        self.assertEqual(json.loads(files[assets.LOOT + '/cocoa.json'])['entries'][0]['name'], target_beans)
+        self.assertEqual(json.loads(files[assets.LOOT + '/cocoa_pottery.json'])['pools'][0]['entries'][0]['name'], pottery)
+
     def test_additive_tag_sync_preserves_water_old_owners_and_rejects_replace(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

@@ -150,7 +150,10 @@ public final class CombatRegression {
         check(!rounds.submit(0, 0, key, 0, true, start), "reject nonpositive sequence");
         check(!rounds.submit(0, 0, (key + 1) & 3, 1, true, start), "wrong direction never scores");
         check(rounds.submit(0, 0, key, 2, true, start), "correct edge scores exactly at window opening");
+        check(rounds.score() == 1 && close(rounds.progress(), 1.0 / ClashRounds.WIN_SCORE),
+                "the first edge immediately moves the clash one step");
         check(rounds.submit(1, 0, key, 1, true, start), "both sides share the opening instant and independent sequences");
+        check(rounds.score() == 0, "an opposing edge pushes one step back immediately");
         check(!rounds.submit(0, 0, key, 2, false, start + 1), "replayed sequence cannot release a held key");
         check(!rounds.submit(0, 0, key, 3, true, start + 2), "new sequence without release is still a hold");
         check(!rounds.submit(0, 0, key, 4, false, start + 3), "release unlocks but never scores");
@@ -158,13 +161,15 @@ public final class CombatRegression {
         check(!rounds.submit(0, 0, key, 6, true, start + pace), "a rate-limited press remains held until release");
         check(!rounds.submit(0, 0, key, 7, false, start + pace), "real release unlocks the next press");
         check(!rounds.submit(0, 0, key, 5, true, start + pace), "out-of-order press cannot be replayed");
-        check(rounds.submit(0, 0, key, 8, true, start + pace), "inclusive minimum interval counts a fresh edge");
+        check(rounds.score() == 0, "invalid edges and releases leave the clash in place");
+        check(rounds.submit(0, 0, key, 8, true, start + pace) && rounds.score() == 1,
+                "a fresh edge at the inclusive minimum interval pushes again");
         check(!rounds.submit(1, 0, key, 2, false, start + pace), "the opponent's release never scores");
         check(rounds.submit(1, 0, key, 3, true, deadline - 1), "the last nanosecond before expiry counts");
         check(!rounds.submit(0, 0, key, 500, false, deadline), "the same deadline is exclusive for both sides");
         check(!rounds.submit(1, 0, key, 500, false, deadline), "expired edges neither score nor consume a sequence");
-        check(!rounds.advance(deadline - 1) && rounds.score() == 0, "no early settlement");
-        check(rounds.advance(deadline) && rounds.score() == 0, "equal counts tie despite different timing");
+        check(!rounds.advance(deadline - 1) && rounds.score() == 0, "a tied clash keeps the prompt until the deadline");
+        check(rounds.advance(deadline) && rounds.score() == 0, "opening the next window does not score again");
         int next = rounds.key();
         check(next != key, "a new window has a visible arrow change");
         check(!rounds.submit(0, 0, next, 500, true, deadline), "the previous round cannot change the new one");
@@ -173,29 +178,39 @@ public final class CombatRegression {
     }
 
     private static void qteRounds() {
-        var rounds = new ClashRounds(new Random(602));
-        var mirror = new ClashRounds(new Random(602));
-        long now = 100;
+        long start = 100;
         long pace = ClashRounds.MIN_PRESS_INTERVAL_NANOS;
-        check(rounds.advance(now) && mirror.advance(now), "open shared first round");
-        for (int i = 0; i < ClashRounds.WIN_SCORE; i++) {
+        for (int side = 0; side < 2; side++) {
+            var rounds = new ClashRounds(new Random(602));
+            int sign = side == 0 ? 1 : -1;
+            check(rounds.advance(start), "open the first window");
+            int originalKey = rounds.key();
+            check(rounds.submit(side, 0, originalKey, 1, true, start), "the leading side scores");
+            rounds.submit(side, 0, originalKey, 2, false, start + 1);
+            check(rounds.submit(side, 0, originalKey, 3, true, start + pace), "two presses make two pushes in one window");
+            check(rounds.score() == sign * 2, "a double lead moves two steps before the deadline");
+            long next = start + ClashRounds.WINDOW_NANOS;
+            check(rounds.advance(next) && rounds.key() != originalKey && rounds.score() == sign * 2,
+                    "direction changes carry the full signed lead into the new window");
+
             int key = rounds.key();
-            long sequence = 3L * i + 1;
-            check(rounds.index() == i && mirror.index() == i && mirror.key() == key, "deterministic prompt sequence");
-            for (int side = 0; side < 2; side++) {
-                var match = side == 0 ? rounds : mirror;
-                check(match.submit(1 - side, i, key, sequence, true, now), "slower side scores the first tap");
-                check(match.submit(side, i, key, sequence, true, now + pace), "faster side starts later");
-                match.submit(side, i, key, sequence + 1, false, now + 2 * pace);
-                check(match.submit(side, i, key, sequence + 2, true, now + 3 * pace), "faster side makes more taps");
+            long now = next;
+            long sequence = 4;
+            for (int score = 3; score <= ClashRounds.WIN_SCORE; score++) {
+                check(rounds.submit(side, 1, key, sequence++, true, now) && rounds.score() == sign * score,
+                        "each accepted press moves one step toward the side's endpoint");
+                if (score == ClashRounds.WIN_SCORE) break;
+                check(!rounds.advance(now), "a lead short of the endpoint does not finish early");
+                rounds.submit(side, 1, key, sequence++, false, now + 1);
+                now += pace;
             }
-            now += ClashRounds.WINDOW_NANOS;
-            check(rounds.advance(now) && mirror.advance(now), "settle both mirrored rounds");
-            check(rounds.score() == i + 1 && mirror.score() == -i - 1, "higher count advances exactly one step");
+            check(!rounds.submit(1 - side, 1, key, 1, true, now),
+                    "an endpoint cannot be taken back by another input before the next server tick");
+            check(now - next < ClashRounds.WINDOW_NANOS && rounds.advance(now)
+                    && rounds.finished() && rounds.progress() == sign, "the endpoint wins within the current window");
+            check(!rounds.advance(now + ClashRounds.WINDOW_NANOS)
+                    && !rounds.submit(side, 1, key, sequence, true, now), "finished matches ignore input and ticks");
         }
-        check(rounds.finished() && rounds.progress() == 1 && mirror.finished() && mirror.progress() == -1, "signed wins mirror perfectly");
-        check(!rounds.advance(now + ClashRounds.WINDOW_NANOS)
-                && !rounds.submit(0, rounds.index(), rounds.key(), 100, true, now), "finished matches ignore input and ticks");
         var draw = new ClashRounds(new Random(20));
         draw.advance(0);
         for (int i = 0; i < ClashRounds.ROUND_LIMIT; i++) {
@@ -205,13 +220,13 @@ public final class CombatRegression {
                 check(draw.submit(0, i, key, i + 1L, true, open) && draw.submit(1, i, key, i + 1L, true, open + 2),
                         "same number of taps from both sides");
             }
-            check(draw.advance(open + ClashRounds.WINDOW_NANOS) && draw.score() == 0, "equal or zero counts are ties");
+            check(draw.advance(open + ClashRounds.WINDOW_NANOS) && draw.score() == 0, "opposing pushes cancel across windows");
         }
         check(draw.finished(), "a tie terminates after the round limit");
     }
 
     private static void qteDummy() {
-        for (int humanTaps : new int[]{8, 9, 10}) {
+        for (int humanTaps : new int[]{6, 9, 12}) {
             var rounds = new ClashRounds(new Random(32));
             long start = -5_000_000_000L;
             long deadline = start + ClashRounds.WINDOW_NANOS;
@@ -221,14 +236,14 @@ public final class CombatRegression {
                 check(rounds.submit(0, 0, rounds.key(), i * 2L + 1, true, now), "human presses count against the dummy");
                 rounds.submit(0, 0, rounds.key(), i * 2L + 2, false, now + 60_000_000L);
             }
-            if (humanTaps != 10) {
-                // Vary update frequency; replayed ticks do not replay edges.
-                rounds.simulateNpc(1, start + 800_000_000L);
-                rounds.simulateNpc(1, start + 800_000_000L);
-            }
+            rounds.simulateNpc(1, start + 800_000_000L);
+            check(rounds.score() == humanTaps - 2, "each due dummy press pushes back before the window closes");
+            rounds.simulateNpc(1, start + 800_000_000L);
+            check(rounds.score() == humanTaps - 2, "repeated ticks cannot replay dummy presses");
             rounds.simulateNpc(1, deadline + 120_000_000L);
+            check(rounds.score() == humanTaps - 9, "a delayed tick only applies the nine presses inside the window");
             rounds.advance(deadline + 120_000_000L);
-            check(rounds.score() == Integer.compare(humanTaps, 9), "dummy schedules exactly nine legal taps regardless of tick timing");
+            check(rounds.score() == humanTaps - 9, "prompt rotation preserves the net lead against the dummy");
         }
     }
 

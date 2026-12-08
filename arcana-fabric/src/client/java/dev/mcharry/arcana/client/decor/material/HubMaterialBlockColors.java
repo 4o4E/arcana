@@ -6,6 +6,8 @@ import dev.mcharry.arcana.decor.material.circuit.HubMaterialCircuits;
 import dev.mcharry.arcana.decor.material.fixture.HubMaterialFixtures;
 import dev.mcharry.arcana.decor.material.fluid.HubMaterialFluids;
 import dev.mcharry.arcana.decor.material.plants.HubMaterialPlants;
+import dev.mcharry.arcana.decor.material.sample.HubMaterialSamples;
+import dev.mcharry.arcana.decor.material.sapling.HubMaterialSaplings;
 import dev.mcharry.arcana.decor.material.surface.HubMaterialSurfaces;
 import dev.mcharry.arcana.decor.material.tiles.HubMaterialBlockEntities;
 import dev.mcharry.arcana.decor.material.utility.HubMaterialUtilities;
@@ -26,8 +28,8 @@ public final class HubMaterialBlockColors {
     public static void register(BlockColors colors) {
         for (var sources : List.of(HubMaterialBlocks.sources(), HubMaterialBlockEntities.sources(),
                 HubMaterialSurfaces.sources(), HubMaterialCircuits.sources(), HubMaterialFixtures.sources(),
-                HubMaterialPlants.sources(), HubMaterialFluids.sources(), HubMaterialBarrier.sources(),
-                HubMaterialUtilities.sources())) {
+                HubMaterialPlants.sources(), HubMaterialSamples.sources(), HubMaterialSaplings.sources(),
+                HubMaterialFluids.sources(), HubMaterialBarrier.sources(), HubMaterialUtilities.sources())) {
             sources.forEach((id, source) -> {
                 var tints = colors.getTintSources(source.defaultBlockState());
                 if (tints.isEmpty()) return;

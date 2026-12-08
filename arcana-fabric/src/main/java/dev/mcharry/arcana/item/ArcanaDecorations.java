@@ -7,6 +7,9 @@ import dev.mcharry.arcana.decor.material.circuit.HubMaterialCircuits;
 import dev.mcharry.arcana.decor.material.fixture.HubMaterialFixtures;
 import dev.mcharry.arcana.decor.material.fluid.HubMaterialFluids;
 import dev.mcharry.arcana.decor.material.plants.HubMaterialPlants;
+import dev.mcharry.arcana.decor.material.plants.HubMaterialPots;
+import dev.mcharry.arcana.decor.material.sample.HubMaterialSamples;
+import dev.mcharry.arcana.decor.material.sapling.HubMaterialSaplings;
 import dev.mcharry.arcana.decor.material.surface.HubMaterialSurfaces;
 import dev.mcharry.arcana.decor.material.tiles.HubMaterialBlockEntities;
 import dev.mcharry.arcana.decor.material.utility.HubMaterialUtilities;
@@ -75,6 +78,10 @@ final class ArcanaDecorations {
                     HubMaterialCircuits.items().forEach(output::accept);
                     HubMaterialFixtures.items().forEach(output::accept);
                     HubMaterialPlants.items().forEach(output::accept);
+                    output.accept(HubMaterialPots.item());
+                    HubMaterialSamples.items().forEach(output::accept);
+                    output.accept(HubMaterialSamples.patternedRedBanner(parameters.holders()));
+                    HubMaterialSaplings.items().forEach(output::accept);
                     HubMaterialUtilities.items().forEach(output::accept);
                     HubMaterialFluids.items().forEach(output::accept);
                 })

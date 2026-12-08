@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "minecraft:birch_sapling": "arcana:hub_material/birch_sapling",
+    "minecraft:potted_acacia_sapling": "arcana:hub_material/potted_acacia_sapling",
+    "minecraft:potted_birch_sapling": "arcana:hub_material/potted_birch_sapling",
+    "minecraft:potted_spruce_sapling": "arcana:hub_material/potted_spruce_sapling",
+    "minecraft:spruce_sapling": "arcana:hub_material/spruce_sapling"
+  }
+}

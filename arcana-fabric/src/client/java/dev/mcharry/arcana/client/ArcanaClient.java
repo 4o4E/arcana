@@ -6,9 +6,13 @@ import dev.mcharry.arcana.client.book.SpellBookScreen;
 import dev.mcharry.arcana.client.book.SpellKeyBindings;
 import dev.mcharry.arcana.client.book.WheelPage;
 import dev.mcharry.arcana.client.decor.HubDecorClient;
+import dev.mcharry.arcana.client.decor.material.HubArchivePack;
 import dev.mcharry.arcana.client.decor.material.spawnerdecor.HubSpawnerDecorationsClient;
 import dev.mcharry.arcana.client.decor.physical.HubPhysicalDecorClient;
 import dev.mcharry.arcana.client.entity.TrainingDummyRenderer;
+import dev.mcharry.arcana.client.effect.PetrifiedView;
+import dev.mcharry.arcana.client.effect.StoneFragmentParticle;
+import dev.mcharry.arcana.client.effect.StoneMaterial;
 import dev.mcharry.arcana.entity.DecorationInteraction;
 import dev.mcharry.arcana.item.ArcanaItems;
 import dev.mcharry.arcana.net.ArcanaNet;
@@ -40,14 +44,16 @@ public final class ArcanaClient implements ClientModInitializer {
     private static ArcanaNet.State state;
     private static BookNet.Snapshot book;
     private static final ClashPrompt CLASH = new ClashPrompt();
-    private static final HudHints HINTS = new HudHints();
     private static int tick;
     private static InputConstants.Key focusKey;
     private static ClientLevel level;
 
     @Override
     public void onInitializeClient() {
-        StoneTextures.init();
+        HubArchivePack.register();
+        StoneMaterial.init();
+        ClientPlayNetworking.registerGlobalReceiver(ArcanaNet.StoneShatter.TYPE,
+                (payload, context) -> StoneFragmentParticle.burst(context.client(), payload));
         var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("arcana_client", "spells"));
         wheelKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arcana_client.wheel", InputConstants.KEY_R, category));
         pageKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arcana_client.next_page", InputConstants.KEY_J, category));
@@ -57,10 +63,6 @@ public final class ArcanaClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(ArcanaNet.State.TYPE, (payload, context) -> {
             state = payload;
             unlocked = Set.copyOf(payload.unlocked());
-        });
-        ClientPlayNetworking.registerGlobalReceiver(ArcanaNet.HudHint.TYPE, (payload, context) -> {
-            changeLevel(context.client().level);
-            HINTS.update(payload.text(), payload.persistent(), tick);
         });
         ClientPlayNetworking.registerGlobalReceiver(BookNet.Snapshot.TYPE, (payload, context) -> {
             Minecraft client = context.client();
@@ -96,11 +98,11 @@ public final class ArcanaClient implements ClientModInitializer {
         });
         ClientPlayConnectionEvents.JOIN.register((listener, sender, client) -> send(new ArcanaNet.RequestState()));
         ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> {
+            PetrifiedView.reset(client);
             level = null;
             state = null;
             book = null;
             CLASH.clear();
-            HINTS.clear();
             tick = 0;
             unlocked = Set.of();
             focusKey = null;
@@ -111,7 +113,7 @@ public final class ArcanaClient implements ClientModInitializer {
                 (graphics, delta) -> {
                     Minecraft client = Minecraft.getInstance();
                     if (client.gui.screen() == null && client.gui.overlay() == null) {
-                        ArcanaHud.draw(client, graphics, state, CLASH, HINTS.visible(now(client)));
+                        ArcanaHud.draw(client, graphics, state, CLASH);
                     }
                 });
         TrainingDummyRenderer.init();
@@ -122,6 +124,7 @@ public final class ArcanaClient implements ClientModInitializer {
     }
 
     private static void tick(Minecraft client) {
+        PetrifiedView.tick(client);
         changeLevel(client.level);
         if (client.level != null && !client.isPaused()) tick++;
         ClientMotion.expire(tick);
@@ -138,7 +141,6 @@ public final class ArcanaClient implements ClientModInitializer {
     private static void changeLevel(ClientLevel current) {
         if (level != current) {
             level = current;
-            HINTS.clear();
             ClientMotion.clear();
         }
     }

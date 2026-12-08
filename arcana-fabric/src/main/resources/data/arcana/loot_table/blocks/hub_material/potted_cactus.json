@@ -1,0 +1,1 @@
+{"pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"name":"arcana:hub_material/flower_pot","type":"minecraft:item"}],"rolls":1},{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"name":"minecraft:cactus","type":"minecraft:item"}],"rolls":1}],"random_sequence":"minecraft:blocks/potted_cactus","type":"minecraft:block"}

@@ -1,9 +1,9 @@
 package dev.mcharry.arcana.client.decor.material.fluid.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.mcharry.arcana.client.decor.material.fluid.HubWaterRenderAssets;
-import dev.mcharry.arcana.decor.material.fluid.HubMaterialFluids;
 import java.util.Map;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidModel;
@@ -25,12 +25,21 @@ final class HubWaterRenderMixins {
 
     @Mixin(ModelManager.class)
     static abstract class Bake {
+        @Shadow private FluidStateModelSet fluidStateModelSet;
+
         @WrapOperation(method = "lambda$loadModels$1", at = @At(value = "INVOKE",
                 target = "Lnet/minecraft/client/renderer/block/FluidStateModelSet;bake(Lnet/minecraft/client/resources/model/sprite/MaterialBaker;)Ljava/util/Map;"),
                 require = 1, allow = 1)
         private static Map<Fluid, FluidModel> arcana$attachThemedWater(MaterialBaker baker,
                 Operation<Map<Fluid, FluidModel>> nativeBake) {
             return HubWaterRenderAssets.attach(nativeBake.call(baker), baker);
+        }
+
+        @ModifyReturnValue(method = "requiresRender", at = @At("RETURN"), require = 1)
+        private boolean arcana$redrawWaterAppearanceChange(boolean nativeRedraw, BlockState before, BlockState after) {
+            // Invisible block states can share a native model group and the same FluidState (e.g. barriers).
+            return nativeRedraw || (fluidStateModelSet instanceof HubWaterRenderAssets.ModelAccess access
+                    && HubWaterRenderAssets.changesWaterAppearance(access, before, after));
         }
     }
 
@@ -39,8 +48,8 @@ final class HubWaterRenderMixins {
         @Shadow @Final private Map<Fluid, FluidModel> modelByFluid;
 
         @Override
-        public FluidModel arcana$themedWaterModel() {
-            return HubWaterRenderAssets.themedModel(modelByFluid);
+        public FluidModel arcana$themedWaterModel(BlockState host, FluidState fluid) {
+            return HubWaterRenderAssets.themedModel(modelByFluid, host, fluid);
         }
     }
 
@@ -52,9 +61,9 @@ final class HubWaterRenderMixins {
         private FluidModel arcana$selectWaterAppearance(FluidStateModelSet models, FluidState fluid,
                 Operation<FluidModel> nativeModel, BlockAndTintGetter level, BlockPos pos,
                 FluidRenderer.Output output, BlockState block) {
-            // Adjacent vanilla water and waterlogged blocks retain the stock model; face culling stays native.
-            if (HubMaterialFluids.isWater(block) && models instanceof HubWaterRenderAssets.ModelAccess access) {
-                FluidModel themed = access.arcana$themedWaterModel();
+            // Work only on the cell being meshed. Native fluid arguments, geometry and face culling are unchanged.
+            if (models instanceof HubWaterRenderAssets.ModelAccess access) {
+                FluidModel themed = access.arcana$themedWaterModel(block, fluid);
                 if (themed != null) return themed;
             }
             return nativeModel.call(models, fluid);

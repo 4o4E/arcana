@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.SnowyBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -42,14 +43,14 @@ public final class HubMaterialSurfaceGameTests {
     private static final Set<String> IDS = Set.of("bookshelf", "brown_mushroom_block", "chiseled_quartz_block",
         "dead_brain_coral_block", "dead_bubble_coral_block", "dead_fire_coral_block", "dead_horn_coral_block",
         "dead_tube_coral_block", "end_stone", "frosted_ice", "granite", "ice", "melon", "packed_ice",
-        "polished_granite", "red_mushroom_block", "sea_lantern", "smooth_quartz", "snow");
+        "podzol", "polished_granite", "red_mushroom_block", "sea_lantern", "smooth_quartz", "snow");
 
     @GameTest
     public void exactNativeTypesStatesAndBarrierExclusion(GameTestHelper test) {
         var entries = HubMaterialSurfaces.sources();
         test.assertValueEqual(entries.keySet(), IDS.stream().map(HubMaterialSurfaceGameTests::id).collect(Collectors.toSet()),
             "Exact independently audited surface scope");
-        test.assertValueEqual(HubMaterialSurfaces.items().size(), 18, "No fabricated frosted ice item");
+        test.assertValueEqual(HubMaterialSurfaces.items().size(), 19, "No fabricated frosted ice item");
         var level = test.getLevel();
         var at = test.absolutePos(POS);
         int count = 0;
@@ -93,7 +94,7 @@ public final class HubMaterialSurfaceGameTests {
                 count++;
             }
         }
-        test.assertValueEqual(count, 155, "Full native state product");
+        test.assertValueEqual(count, 157, "Full native state product");
         test.assertFalse(entries.containsValue(Blocks.BARRIER), "Particle-only barrier is owned by its separate registrar");
         test.assertFalse(entries.containsValue(Blocks.SNOW_BLOCK), "Snow block is owned by the original 243 only");
         var barrier = Blocks.BARRIER.defaultBlockState();
@@ -103,6 +104,29 @@ public final class HubMaterialSurfaceGameTests {
             test.assertValueEqual(state.getRenderShape(), RenderShape.INVISIBLE, "Barrier remains invisible, wet=" + wet);
             test.assertValueEqual(!state.getFluidState().isEmpty(), wet, "Barrier retains its native waterlogged state");
         }
+        test.succeed();
+    }
+
+    @GameTest
+    public void podzolKeepsNativeSnowStateAndShovelRules(GameTestHelper test) {
+        var node = variant("podzol");
+        var level = test.getLevel();
+        var pos = test.absolutePos(POS);
+        level.setBlockAndUpdate(pos, node.defaultBlockState());
+        test.assertBlockState(POS, node.defaultBlockState().setValue(SnowyBlock.SNOWY, false));
+        for (Block snow : List.of(Blocks.SNOW, variant("snow"))) {
+            level.setBlockAndUpdate(pos.above(), snow.defaultBlockState());
+            test.assertBlockState(POS, node.defaultBlockState().setValue(SnowyBlock.SNOWY, true));
+            level.removeBlock(pos.above(), false);
+            test.assertBlockState(POS, node.defaultBlockState().setValue(SnowyBlock.SNOWY, false));
+        }
+        var player = test.makeMockPlayer(GameType.SURVIVAL);
+        var shovel = new ItemStack(Items.IRON_SHOVEL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, shovel);
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos).relative(Direction.UP, 0.5), Direction.UP, pos, false);
+        test.assertTrue(shovel.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit)).consumesAction(),
+            "Native shovel accepts podzol through the dirt-path tag");
+        test.assertBlockPresent(Blocks.DIRT_PATH, POS);
         test.succeed();
     }
 

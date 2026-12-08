@@ -260,8 +260,8 @@ def index_at(packed, size, padded, index):
     return value & ((1 << width) - 1)
 
 
-def protected_cells(cx, cz, fields):
-    result = guarded_positions(cx, cz, fields)
+def protected_cells(cx, cz, fields, *, native_ticks=False):
+    result = guarded_positions(cx, cz, fields, native_ticks=native_ticks)
     # The plan scanner treats DUMMY as a placeholder, but here it is a stored
     # pending block entity and must keep its original block ID as well.
     for t in members(field(fields, b'block_entities', b'TileEntities'), 10):

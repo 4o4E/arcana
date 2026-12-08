@@ -9,7 +9,7 @@ final class ClashRounds {
     static final int WINDOW_TICKS = 60; // Nominal duration for the existing prompt payload, not a clock.
     static final long MIN_PRESS_INTERVAL_NANOS = TimeUnit.MILLISECONDS.toNanos(50);
     static final int ROUND_LIMIT = 10;
-    static final int WIN_SCORE = 4;
+    static final int WIN_SCORE = 16;
 
     private static final long NPC_INTERVAL = TimeUnit.MILLISECONDS.toNanos(300);
     private static final long NPC_HOLD = TimeUnit.MILLISECONDS.toNanos(70);
@@ -32,6 +32,7 @@ final class ClashRounds {
     int score() { return score; }
     float progress() { return (float) score / WIN_SCORE; }
     boolean finished() { return finished; }
+    private boolean atEnd() { return Math.abs(score) == WIN_SCORE; }
 
     /** Read-only snapshot of the same half-open window used for both sides' input. */
     long remainingNanos(long now) {
@@ -39,10 +40,10 @@ final class ClashRounds {
         return WINDOW_NANOS - Math.clamp(now - openedAt, 0L, WINDOW_NANOS);
     }
 
-    /** Returns true only for a counted press, not for releases or wrong directions. */
+    /** Move the clash one step for each accepted press edge. */
     boolean submit(int side, int round, int key, long sequence, boolean down, long now) {
         long elapsed = now - openedAt;
-        if (side < 0 || side >= sides.length || index < 0 || finished || round != index || key < 0 || key > 3
+        if (side < 0 || side >= sides.length || index < 0 || finished || atEnd() || round != index || key < 0 || key > 3
                 || elapsed < 0 || elapsed >= WINDOW_NANOS) return false;
         Side input = sides[side];
         if (sequence <= input.sequence) return false;
@@ -56,7 +57,7 @@ final class ClashRounds {
         }
         input.held |= mask;
         if (key != key() || input.hasCounted && now - input.lastCounted < MIN_PRESS_INTERVAL_NANOS) return false;
-        input.presses++;
+        score += side == 0 ? 1 : -1;
         input.lastCounted = now;
         input.hasCounted = true;
         return true;
@@ -67,7 +68,7 @@ final class ClashRounds {
         if (index < 0 || finished) return;
         Side input = sides[side];
         long elapsed = Math.min(now - openedAt, WINDOW_NANOS - 1);
-        while (true) {
+        while (!atEnd()) {
             boolean down = (input.npcEdges & 1) == 0;
             long offset = (input.npcEdges / 2 + 1) * NPC_INTERVAL + (down ? 0 : NPC_HOLD);
             if (offset > elapsed) return;
@@ -76,15 +77,14 @@ final class ClashRounds {
         }
     }
 
-    /** Never settle before the deadline, regardless of how many taps arrived. */
+    /** Rotate the prompt at the deadline, or finish as soon as either side reaches the end. */
     boolean advance(long now) {
-        if (finished || index >= 0 && now - openedAt < WINDOW_NANOS) return false;
-        if (index >= 0) {
-            score += Integer.compare(sides[0].presses, sides[1].presses);
-            if (Math.abs(score) >= WIN_SCORE || index + 1 == ROUND_LIMIT) {
-                finished = true;
-                return true;
-            }
+        if (finished) return false;
+        boolean reachedEnd = atEnd();
+        if (!reachedEnd && index >= 0 && now - openedAt < WINDOW_NANOS) return false;
+        if (reachedEnd || index + 1 == ROUND_LIMIT) {
+            finished = true;
+            return true;
         }
         index++;
         openedAt = now;
@@ -92,7 +92,6 @@ final class ClashRounds {
             // The client keeps physical holds across prompts. The server scopes edges to each round
             // so that a release arriving after the prior deadline need not unlock the new round.
             side.held = 0;
-            side.presses = 0;
             side.npcEdges = 0;
         }
         return true;
@@ -103,7 +102,6 @@ final class ClashRounds {
         long lastCounted;
         boolean hasCounted;
         int held;
-        int presses;
         int npcEdges;
     }
 }

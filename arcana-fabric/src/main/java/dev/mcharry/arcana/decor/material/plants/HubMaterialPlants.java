@@ -101,8 +101,7 @@ public final class HubMaterialPlants {
         declarations.forEach((id, source) -> {
             if (!(source instanceof FlowerPotBlock pot)) return;
             // Native FlowerPotBlock maps content to its filled pot in the constructor. An Arcana
-            // content key is new, so vanilla plants keep their original filled pots. Both use the
-            // vanilla empty pot; native unpot, pick-block, and interaction handling need no hook.
+            // content key is new, so vanilla plants keep their original filled pots.
             Block content = Objects.requireNonNull(contents.get(pot.getPotted()), "Missing content for " + id);
             register(id, source, new FlowerPotBlock(content, properties(id, source)));
         });

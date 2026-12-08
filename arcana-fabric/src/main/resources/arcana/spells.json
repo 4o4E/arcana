@@ -50,7 +50,7 @@
     },
     "petrificus_totalus": {
       "name": "统统石化",
-      "description": "使目标在原地石化，直至法术解除。",
+      "description": "使目标从脚到头变成石像，期间无法行动。被命中的玩家会暂时切到第三人称。",
       "delivery": "BOLT",
       "mana": 22,
       "cooldown": 100,
@@ -62,7 +62,7 @@
     },
     "reducto": {
       "name": "粉身碎骨",
-      "description": "击退命中点附近的目标，直接击碎被统统石化的目标。",
+      "description": "击退命中点附近的目标。击碎石像时，体型越大，飞散的碎石越多、越远。碎石十秒后消失。",
       "delivery": "BOLT",
       "mana": 25,
       "cooldown": 100,

@@ -5,7 +5,9 @@
   "mixins": [
     "HubPlantMixins$Pairing",
     "HubPlantMixins$Bonemeal",
-    "HubPlantMixins$ItemComponents"
+    "HubPlantMixins$ItemComponents",
+    "HubPotAccess",
+    "HubPotInteractionMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

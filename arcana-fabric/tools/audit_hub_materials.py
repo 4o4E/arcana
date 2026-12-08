@@ -6,8 +6,9 @@ This does not scan worlds, produce replacement assets, or authorize conversions.
 """
 import argparse
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from functools import cache
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -22,6 +23,8 @@ sys.path.insert(0, str(TOOLS))
 from build_hub_physical_assets import (ArchCompiler, BUILTIN_MODELS, asset, default_uv, dump,
                                        identifier, matches_condition, parse_props, parse_state,
                                        rgba_png, semantic, state_key)
+from inventory_hub_materials import DIMENSION, SCHEMA as INVENTORY_SCHEMA, WORKFLOW_WORLD_ROLE, validate_workflow_world
+from scan_hub_physical import parse_state as parse_palette_state
 
 try:
     from PIL import Image
@@ -94,6 +97,19 @@ def fingerprint(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
             h.update(chunk)
     return {'path': str(path.resolve()), 'sha256': h.hexdigest()}
+
+
+@contextmanager
+def pinned_snapshot_archive(path, expected):
+    # Check the very stream the ZIP reader uses, not a second open of its path.
+    with path.open('rb') as stream:
+        if file_digest(stream, 'sha256').hexdigest() != expected:
+            raise ValueError(f'Canonical archive SHA-256 mismatch: {path}')
+        with ZipFile(stream) as archive:
+            yield archive
+        stream.seek(0)
+        if file_digest(stream, 'sha256').hexdigest() != expected:
+            raise ValueError(f'Canonical archive SHA-256 changed during snapshot audit: {path}')
 
 
 def object_pairs(pairs):
@@ -308,9 +324,15 @@ class Resources:
             # of frames; reuse that exact scalar observation only for the
             # hash-pinned sidecars in this model closure. Validate each frame
             # schedule and its image dimensions below; no general coercion.
-            sidecar_sha = PAINTING_FRAME_EVIDENCE.get(meta_path.removeprefix(PAINTING_METADATA_DIR))
-            if (meta_layer == 'pack' and meta_path.startswith(PAINTING_METADATA_DIR) and sidecar_sha
-                    and hash_bytes(self.read(meta_layer, meta_path)) == sidecar_sha):
+            sidecar_sha = None
+            if meta_layer == 'pack':
+                raw_sha = hash_bytes(self.read(meta_layer, meta_path))
+                recorded_sha = PAINTING_FRAME_EVIDENCE.get(meta_path.removeprefix(PAINTING_METADATA_DIR))
+                moved_painting = (meta_path.startswith('assets/arcana/textures/block/hub_material/')
+                                  and raw_sha in PAINTING_FRAME_EVIDENCE.values())
+                if raw_sha == recorded_sha or moved_painting:
+                    sidecar_sha = raw_sha
+            if sidecar_sha:
                 animation = meta['animation']
                 if (meta.keys() != {'animation'} or animation.keys() != {'frametime', 'frames'}
                         or type(animation['frametime']) is not float or animation['frametime'] != 1.5
@@ -677,7 +699,10 @@ def load_registry(registry):
 
 
 def normalize(raw, version, blocks, states):
-    name, props = canonical(raw)
+    return normalize_parsed(raw, *canonical(raw), version, blocks, states)
+
+
+def normalize_parsed(raw, name, props, version, blocks, states):
     if not name.startswith('minecraft:'):
         return None, 'outside-vanilla-domain'
     # Checked against pinned client DataFixers registrations. All recognized
@@ -712,7 +737,49 @@ def coordinate(value):
     return isinstance(value, list) and len(value) == 3 and all(type(c) is int for c in value)
 
 
-def inventory_rows(inventory, historical=False):
+def snapshot_form_kind(raw, form):
+    """Verify the typed NBT projection matches its canonical state before using it."""
+    encoding = form.get('encoding')
+    common = {'encoding', 'cells', 'example'}
+    if encoding in ('string', 'wrapped_string') and form.keys() == common | {'text'}:
+        if type(form['text']) is str and parse_palette_state(form['text'])[0] == raw:
+            return 'current'
+    elif encoding == 'compound' and form.keys() == common | {'name', 'name_key', 'properties', 'properties_key'}:
+        name, key, props, prop_key = (form[k] for k in ('name', 'name_key', 'properties', 'properties_key'))
+        if (type(name) is str and key in ('Name', 'name', 'id', 'Id')
+                and isinstance(props, list) and prop_key in (None, 'Properties', 'properties')
+                and (prop_key is not None or not props)
+                and all(isinstance(p, list) and len(p) == 2 and all(type(v) is str for v in p) for p in props)
+                and len(dict(props)) == len(props)):
+            # A compound with no Properties key may be carrying an inline state
+            # string. The physical scanner can account for it, but neither known
+            # compound codec interprets such a string as a block identifier.
+            text = name if prop_key is None else state_key(name, dict(props))
+            canonical_text, parsed_name, parsed_props = parse_palette_state(text)
+            if canonical_text == raw and (prop_key is None or (parsed_name == name and parsed_props == dict(props))):
+                if '[' not in name and key == 'id' and prop_key in (None, 'properties'):
+                    return 'current'
+                if '[' not in name and key == 'Name' and prop_key in (None, 'Properties'):
+                    return 'legacy'
+                return 'unsupported'
+    raise ValueError(f'Typed inventory raw form does not match its canonical state: {raw}')
+
+
+def normalize_snapshot(raw, version, part, blocks, states):
+    kinds = {snapshot_form_kind(raw, form) for form in part['raw_forms']}
+    if not raw.startswith('minecraft:'):
+        return None, 'outside-vanilla-domain'
+    required_kind = 'current' if version == VERSION else 'legacy'
+    if kinds != {required_kind}:
+        return None, f'Raw palette form is not supported for DataVersion {version}; expected only {required_kind} forms, found {", ".join(sorted(kinds))}'
+    _, name, props = parse_palette_state(raw)
+    state, reason = normalize_parsed(raw, name, props, version, blocks, states)
+    if version < VERSION and state is None:
+        reason += '; requires fresh native legacy normalization evidence'
+    return state, reason
+
+
+def inventory_rows(inventory, historical=False, *, snapshot=False):
     if historical:
         # The legacy report only has a DV for a witness, not the whole count.
         reps = inventory.get('representatives', {})
@@ -725,13 +792,19 @@ def inventory_rows(inventory, historical=False):
                         'by_version': {'unknown': {'cells': cells, 'example': point,
                                                    'witness_data_version': reps.get(key, {}).get('data_version')}}}
         return
-    if inventory.get('schema') != 'arcana-hub-materials-inventory-v1':
+    if inventory.get('schema') != INVENTORY_SCHEMA:
         raise ValueError('Expected arcana-hub-materials-inventory-v1; historical reports must be explicit')
-    if not inventory.get('complete') or inventory.get('read_errors') != [] or inventory.get('sha256_verified_pre_post') is not True:
+    if (not inventory.get('complete') or (snapshot and inventory['complete'] is not True)
+            or inventory.get('read_errors') != [] or inventory.get('sha256_verified_pre_post') is not True):
         raise ValueError('Isolated inventory is incomplete, has read errors, or did not verify its before/after hashes')
     by_dv = Counter()
     for key, row in inventory['states'].items():
-        name, props = canonical(key)
+        if snapshot:
+            canonical_key, name, props = parse_palette_state(key)
+            if canonical_key != key:
+                raise ValueError(f'Not a canonical state: {key!r}')
+        else:
+            name, props = canonical(key)
         if not int_positive(row['cells']) or not coordinate(row['example']) or not row['by_version']:
             raise ValueError(f'Invalid inventory row: {key}')
         if row.get('name', name) != name or row.get('properties', props) != props:
@@ -742,9 +815,12 @@ def inventory_rows(inventory, historical=False):
                 raise ValueError(f'Invalid DataVersion {dv!r}: {key}')
             if not int_positive(part['cells']) or not coordinate(part['example']):
                 raise ValueError(f'Invalid versioned inventory row: {key}@{dv}')
+            if snapshot and 'raw_forms' not in part:
+                raise ValueError(f'Snapshot inventory requires typed raw forms: {key}@{dv}')
             if 'raw_forms' in part:
                 forms = part['raw_forms']
-                if (not isinstance(forms, list) or any(not int_positive(r['cells']) or not coordinate(r['example']) for r in forms)
+                if (not isinstance(forms, list) or any(not isinstance(r, dict) or not int_positive(r.get('cells'))
+                                                       or not coordinate(r.get('example')) for r in forms)
                         or sum(r['cells'] for r in forms) != part['cells']):
                     raise ValueError(f'Raw form count/coordinate mismatch: {key}@{dv}')
             by_dv[dv] += part['cells']
@@ -936,9 +1012,11 @@ class Audit:
         self.state_proofs.setdefault(token, proof)
         return {'status': status, 'extent': extent, 'proof': token, 'cells': 0, 'example': None, 'by_version': {}}
 
-    def scan(self, inventory, historical=False, legacy=None):
+    def scan(self, inventory, historical=False, legacy=None, *, snapshot=False):
         if legacy is not None and historical:
             raise ValueError('Cannot join exact legacy evidence to a historical inventory')
+        if snapshot and (historical or legacy is not None):
+            raise ValueError('A workflow snapshot cannot reuse historical counts or archived legacy evidence')
         exact, raw_states, summaries = {}, {}, {}
         remaining_legacy = dict(legacy or {})
         for name, block in sorted(self.blocks.items()):
@@ -948,11 +1026,14 @@ class Audit:
                     domains[key].add(value)
             for state in block['states']:
                 exact[state] = self.classify(name, canonical(state)[1], block, domains)
-        for raw, source in inventory_rows(inventory, historical):
+        for raw, source in inventory_rows(inventory, historical, snapshot=snapshot):
             info = {'cells': source['cells'], 'example': source['example'], 'by_version': {}}
             raw_states[raw] = info
             for dv, part in source['by_version'].items():
-                state, reason = normalize(raw, int(dv) if dv != 'unknown' else None, self.blocks, self.native_states)
+                if snapshot:
+                    state, reason = normalize_snapshot(raw, int(dv), part, self.blocks, self.native_states)
+                else:
+                    state, reason = normalize(raw, int(dv) if dv != 'unknown' else None, self.blocks, self.native_states)
                 legacy_proof = remaining_legacy.pop((raw, dv), None)
                 if legacy_proof is not None:
                     if state is not None or part['cells'] != legacy_proof['cells']:
@@ -1007,42 +1088,70 @@ class Audit:
                             'occupied_raw_states': len(raw_states), 'residue': residues, 'by_version': summaries}}
 
 
-def within_build(path, *, must_exist):
+def within_build(path, *, must_exist, snapshot=False):
+    root = BUILD.resolve(strict=snapshot)
+    if snapshot and (not root.is_dir() or root.as_posix() != BUILD.as_posix()):
+        raise ValueError(f'Expected the existing canonical snapshot report directory: {BUILD}')
     value = path.resolve(strict=must_exist)
-    if not value.is_relative_to(BUILD.resolve()) or value.suffix != '.json':
+    if not value.is_relative_to(root) or value.suffix != '.json':
         raise ValueError(f'Expected a JSON path under audit build directory: {path}')
     return value
 
 
-def run(inventory_path, registry_path, output=None, historical=False, legacy_requests=None, legacy_evidence=None):
+def run(inventory_path, registry_path, output=None, historical=False, legacy_requests=None, legacy_evidence=None,
+        *, snapshot_world=None, snapshot_inventory_sha256=None):
+    """Audit the CLI inputs or a caller-locked workflow copy with a fresh inventory pin."""
     if (legacy_requests is None) != (legacy_evidence is None):
         raise ValueError('--legacy-requests and --legacy-evidence must be supplied together')
     if historical and legacy_requests is not None:
         raise ValueError('Legacy evidence is not available for historical count-only inventories')
+    if (snapshot_world is None) != (snapshot_inventory_sha256 is None):
+        raise ValueError('snapshot_world and snapshot_inventory_sha256 must be supplied together')
+    snapshot = snapshot_world is not None
+    if snapshot and (historical or legacy_requests is not None):
+        raise ValueError('A workflow snapshot cannot reuse historical counts or archived legacy evidence')
+    if snapshot and (type(snapshot_inventory_sha256) is not str or not re.fullmatch(r'[0-9a-f]{64}', snapshot_inventory_sha256)):
+        raise ValueError('Expected the workflow snapshot inventory SHA-256 as lowercase hexadecimal')
     if output is None:
-        output = BUILD / ('hub-material-audit-with-legacy.json' if legacy_requests else 'hub-material-audit-native.json')
+        output = BUILD / ('hub-material-audit-workflow.json' if snapshot else 'hub-material-audit-with-legacy.json'
+                          if legacy_requests else 'hub-material-audit-native.json')
     receipt = {'schema': 'arcana-hub-material-audit-v1'}
-    for path, expected in ((PACK, PACK_SHA), (CLIENT, CLIENT_SHA)):
-        if fingerprint(path)['sha256'] != expected:
-            raise ValueError(f'Canonical archive SHA-256 mismatch: {path}')
-    registry_path = within_build(registry_path, must_exist=True)
-    inventory_path = within_build(inventory_path, must_exist=True)
-    output = within_build(output, must_exist=False)
+    if not snapshot:
+        for path, expected in ((PACK, PACK_SHA), (CLIENT, CLIENT_SHA)):
+            if fingerprint(path)['sha256'] != expected:
+                raise ValueError(f'Canonical archive SHA-256 mismatch: {path}')
+    registry_path = within_build(registry_path, must_exist=True, snapshot=snapshot)
+    inventory_path = within_build(inventory_path, must_exist=True, snapshot=snapshot)
+    output = within_build(output, must_exist=False, snapshot=snapshot)
     if output in {registry_path, inventory_path} or not output.name.startswith('hub-material'):
         raise ValueError('Output must be a separate hub-material*.json report')
+    if snapshot and output.exists():
+        raise ValueError(f'Workflow snapshot output must be a fresh report: {output}')
     registry_raw, inventory_raw = registry_path.read_bytes(), inventory_path.read_bytes()
+    inventory_sha = hash_bytes(inventory_raw)
+    if snapshot and inventory_sha != snapshot_inventory_sha256:
+        raise ValueError('Workflow snapshot inventory SHA-256 mismatch')
     registry, inventory = read_json(registry_raw), read_json(inventory_raw)
-    if not historical:
+    if snapshot:
+        if inventory.get('world_role') != WORKFLOW_WORLD_ROLE or inventory.get('dimension') != DIMENSION:
+            raise ValueError('Inventory world role or dimension is not that of a Hub material workflow candidate')
+        world = validate_workflow_world(snapshot_world)
+        if inventory.get('world') != world.as_posix():
+            raise ValueError('Inventory provenance does not match the exact canonical workflow snapshot world')
+    elif inventory.get('world_role') == WORKFLOW_WORLD_ROLE:
+        raise ValueError('Workflow candidate inventories require explicit snapshot world and SHA-256 pins')
+    elif not historical:
         world = Path(inventory['world'])
         if (world.parent.parent != TOOLS.parents[1] or world.name != 'world' or not re.fullmatch(
                 r'fabric-hub(?:16|17)-(?:reopen|stage|candidate)-[a-z0-9_\-]+', world.parent.name)
-                or inventory.get('dimension') != 'minecraft:witchcraft_and_wizardry'):
+                or inventory.get('dimension') != DIMENSION):
             raise ValueError('Inventory provenance is not an isolated Hub post-1.6 candidate under this workspace')
     receipt['basis'] = {'archive': {'path': str(PACK.resolve()), 'sha256': PACK_SHA},
                         'vanilla_client': {'path': str(CLIENT.resolve()), 'sha256': CLIENT_SHA},
-                        'inventory': {'path': str(inventory_path), 'sha256': hash_bytes(inventory_raw)},
+                        'inventory': {'path': str(inventory_path), 'sha256': inventory_sha},
                         'native_registry': {'path': str(registry_path), 'sha256': hash_bytes(registry_raw)},
-                        'inventory_kind': 'historical-report' if historical else 'isolated-post-1.6',
+                        'inventory_kind': ('hub-material-workflow-candidate' if snapshot else
+                                           'historical-report' if historical else 'isolated-post-1.6'),
                         'world': inventory.get('world', inventory.get('region_directory')),
                         'world_role': inventory.get('world_role'), 'dimension': inventory.get('dimension'),
                         'regions': inventory.get('region_files') if historical else len(inventory['regions']),
@@ -1081,9 +1190,19 @@ def run(inventory_path, registry_path, output=None, historical=False, legacy_req
                         'world_access': False, 'migration_authorized': False}
     if legacy is not None:
         receipt['scope']['legacy'] += '; bound individual BlockState DFU cases affect visual comparison only, not full chunk upgrade or promotion'
-    with ZipFile(PACK) as pack, ZipFile(CLIENT) as client:
-        receipt.update(Audit(Resources(client), Resources(client, pack), registry).scan(inventory, historical, legacy))
-    output.write_bytes(dump(receipt))
+    if snapshot:
+        receipt['scope']['legacy'] += ('; visual comparison only, requires the matching typed palette form '
+                                        'and uses only fresh occupied counts')
+        receipt['scope'].update(full_chunk_upgrade_proven=False, promotion_authorized=False)
+        with pinned_snapshot_archive(PACK, PACK_SHA) as pack, pinned_snapshot_archive(CLIENT, CLIENT_SHA) as client:
+            receipt.update(Audit(Resources(client), Resources(client, pack), registry).scan(inventory, snapshot=True))
+        payload = dump(receipt)
+        with output.open('xb') as stream:
+            stream.write(payload)
+    else:
+        with ZipFile(PACK) as pack, ZipFile(CLIENT) as client:
+            receipt.update(Audit(Resources(client), Resources(client, pack), registry).scan(inventory, historical, legacy))
+        output.write_bytes(dump(receipt))
     print(output)
     print(json.dumps(receipt['summary'], sort_keys=True))
     return receipt

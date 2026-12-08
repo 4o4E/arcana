@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "minecraft:cocoa": "arcana:hub_material/cocoa",
+    "minecraft:red_banner": "arcana:hub_material/red_banner",
+    "minecraft:red_wall_banner": "arcana:hub_material/red_wall_banner"
+  },
+  "decorations": {
+    "arcana:hub_material/cocoa_pottery": "arcana:hub_material/cocoa"
+  }
+}

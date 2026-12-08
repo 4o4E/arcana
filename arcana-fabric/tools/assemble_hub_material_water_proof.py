@@ -6,7 +6,6 @@ from run-restored-gametests.py and one cold-water log from the exact same JAR.
 
 import argparse
 from collections import Counter
-from io import BytesIO
 import os
 from pathlib import Path
 import re
@@ -18,7 +17,8 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import plan_hub_material_water as plan
 from plan_hub_material_static import stable_json
-from prove_hub16_save import absolute, check_path
+from probe_hub17_water_cold import VERSION, inspect_release
+from prove_hub16_save import check_path
 from scan_hub_physical import artifact
 
 
@@ -166,24 +166,8 @@ def validate_cold(path, raw, log_sha, jar_sha):
         raise ValueError('cold transcript fixture counts do not cover all inputs and native tick IDs')
 
 
-def release_map(path, expected):
-    path = check_path(absolute(path))
-    before = plan.stamp(path)
-    with path.open('rb') as stream:
-        raw = stream.read(256 * 1024 * 1024 + 1)
-    if len(raw) > 256 * 1024 * 1024 or not plan.is_sha(expected) or plan.digest(raw) != expected:
-        raise ValueError('release JAR does not match its independent SHA-256 pin')
-    with ZipFile(BytesIO(raw)) as archive:
-        names = archive.namelist()
-        for member in ('fabric.mod.json', plan.MAP_ENTRY):
-            if names.count(member) != 1 or archive.getinfo(member).file_size > 65536:
-                raise ValueError('release JAR lacks unambiguous water manifest and map entries')
-        manifest = plan.decode_json(archive.read('fabric.mod.json'))
-        mapping = archive.read(plan.MAP_ENTRY)
-    if (plan.stamp(path) != before or (manifest['id'], manifest['version'], manifest['depends']['minecraft']) !=
-            ('arcana', '1.7.0', '26.3') or plan.decode_json(mapping) != {'sources': {plan.SOURCE: plan.TARGET}}):
-        raise ValueError('release JAR is not the exact water-only Arcana mapping for Minecraft 26.3')
-    return plan.digest(mapping)
+def release_map(path, expected, arcana_version=VERSION):
+    return inspect_release(path, expected, arcana_version)
 
 
 def output(path, extension):
@@ -213,6 +197,7 @@ def main(argv=None):
         parser.add_argument('--' + arg, type=Path, required=True)
     for arg in ('jar', 'suite-log', 'cold-reopen-log'):
         parser.add_argument('--' + arg + '-sha256', required=True)
+    parser.add_argument('--arcana-version', default=VERSION, help='exact stable 1.7.x release (default: %(default)s)')
     args = parser.parse_args(argv)
     try:
         game = output(args.game_test_log, '.log')
@@ -221,7 +206,7 @@ def main(argv=None):
         if registry == proof or args.suite_log_sha256 == args.cold_reopen_log_sha256:
             raise ValueError('GameTest and cold runs and all evidence outputs must be distinct')
         jar_sha = args.jar_sha256
-        map_sha = release_map(args.jar, jar_sha)
+        map_sha = release_map(args.jar, jar_sha, args.arcana_version)
         cold_raw = raw_log(args.cold_reopen_log, args.cold_reopen_log_sha256, 'cold reopen')
         validate_cold(args.cold_reopen_log, cold_raw, args.cold_reopen_log_sha256, jar_sha)
         suite_raw = raw_log(args.suite_log, args.suite_log_sha256, 'full GameTest suite')

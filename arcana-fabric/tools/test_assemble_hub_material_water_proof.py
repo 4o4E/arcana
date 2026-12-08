@@ -1,9 +1,12 @@
 """Offline negative tests; never emit an acceptance receipt or launch Minecraft."""
 
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -78,6 +81,17 @@ class WaterAssemblyTest(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError, 'pinned stock test'):
                         assembly.stock_suite_size(path)
+
+    def test_cli_version_defaults_to_historical_release_and_accepts_an_exact_patch(self):
+        base = ['--jar', 'arcana.jar', '--jar-sha256', self.JAR, '--suite-log', 'suite.log', '--suite-log-sha256', 'b' * 64,
+                '--cold-reopen-log', 'cold.log', '--cold-reopen-log-sha256', 'c' * 64, '--game-test-log', 'game.log',
+                '--target-registry', 'registry.json', '--proof', 'proof.json']
+        for version, options in (('1.7.0', []), ('1.7.2', ['--arcana-version', '1.7.2'])):
+            with (self.subTest(version=version), redirect_stderr(StringIO()), patch.object(assembly, 'output'),
+                  patch.object(assembly, 'release_map', side_effect=ValueError('stop before log reads')) as verify):
+                assembly.output.side_effect = lambda path, _: path
+                self.assertEqual(assembly.main(base + options), 1)
+                verify.assert_called_once_with(Path('arcana.jar'), self.JAR, version)
 
     def test_no_overwrite_on_publication_race(self):
         with TemporaryDirectory() as temp:

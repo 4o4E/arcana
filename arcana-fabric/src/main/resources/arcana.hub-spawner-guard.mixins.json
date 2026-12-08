@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "dev.mcharry.arcana.decor.material.spawnerdecor.guard.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "HubCageChunkMixins$LiveChunk",
+    "HubCageChunkMixins$GenerationWrites",
+    "HubCageChunkMixins$FullChunkDiskPayload",
+    "HubCageCommandMixins$InputTag",
+    "HubCageCommandMixins$BlockPlacement",
+    "HubCageCommandMixins$SetBlockPreflight",
+    "HubCageCommandMixins$FillPreflight",
+    "HubCageCommandMixins$ClonePreflight",
+    "HubCageCommandMixins$TemplatePreflight"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -55,18 +56,17 @@ import net.minecraft.world.phys.shapes.Shapes;
 /** Scoped tests; run only after the utility registrations, mixins, and generated resources are integrated. */
 public final class HubMaterialUtilityGameTests {
     private static final BlockPos POS = new BlockPos(3, 2, 3);
-    private static final Map<String, Integer> STATE_COUNTS = Map.of("chipped_anvil", 4, "ladder", 8, "rail", 20);
+    private static final Map<String, Integer> STATE_COUNTS = Map.of("anvil", 4, "chipped_anvil", 4, "damaged_anvil", 4,
+            "fire", 512, "ladder", 8, "rail", 20);
 
     @GameTest
     public void exactNativeStateProductsTagsAndDrops(GameTestHelper test) {
         var level = test.getLevel();
         var at = test.absolutePos(POS);
-        test.assertValueEqual(HubMaterialUtilities.sources(), Map.of(id("chipped_anvil"), Blocks.CHIPPED_ANVIL,
-            id("ladder"), Blocks.LADDER, id("rail"), Blocks.RAIL), "Exact utility source ownership");
-        test.assertValueEqual(HubMaterialUtilities.items().size(), 3, "One item per utility");
-        for (var excluded : List.of("anvil", "damaged_anvil", "powered_rail")) {
-            test.assertFalse(BuiltInRegistries.BLOCK.containsKey(id(excluded)), "Utility does not claim " + excluded);
-        }
+        test.assertValueEqual(HubMaterialUtilities.sources(), Map.of(id("anvil"), Blocks.ANVIL,
+            id("chipped_anvil"), Blocks.CHIPPED_ANVIL, id("damaged_anvil"), Blocks.DAMAGED_ANVIL,
+            id("fire"), Blocks.FIRE, id("ladder"), Blocks.LADDER, id("rail"), Blocks.RAIL), "Exact utility source ownership");
+        test.assertValueEqual(HubMaterialUtilities.items().size(), 5, "Fire keeps its native no-item behavior");
         HubMaterialUtilities.sources().forEach((id, source) -> {
             var variant = BuiltInRegistries.BLOCK.getValue(id);
             var name = id.getPath().substring("hub_material/".length());
@@ -74,6 +74,10 @@ public final class HubMaterialUtilityGameTests {
             test.assertValueEqual(variant.defaultBlockState(), variant.withPropertiesOf(source.defaultBlockState()), name + " default");
             test.assertValueEqual(variant.getStateDefinition().getPossibleStates().size(), STATE_COUNTS.get(name), name + " state count");
             var item = variant.asItem();
+            if (source == Blocks.FIRE) {
+                test.assertValueEqual(item, Items.AIR, "Fire has no item");
+                return;
+            }
             test.assertValueEqual(BuiltInRegistries.ITEM.getKey(item), id, name + " native block item ID");
             test.assertValueEqual(item.getClass(), source.asItem().getClass(), name + " native block item class");
             test.assertTrue(Objects.equals(new ItemStack(item).get(DataComponents.COOKING_FUEL),
@@ -108,7 +112,9 @@ public final class HubMaterialUtilityGameTests {
 
     @GameTest
     public void repairMenuTakesOutputAndWearsThroughNativeStages(GameTestHelper test) {
-        var anvil = variant("chipped_anvil");
+        var anvil = variant("anvil");
+        var chipped = variant("chipped_anvil");
+        var damaged = variant("damaged_anvil");
         var level = test.getLevel();
         var at = test.absolutePos(POS);
         test.setBlock(POS.below(), Blocks.STONE);
@@ -116,7 +122,7 @@ public final class HubMaterialUtilityGameTests {
         player.setPos(Vec3.atBottomCenterOf(at.south()));
         player.giveExperienceLevels(10);
         var facing = Direction.EAST;
-        for (var current : List.of(Blocks.ANVIL, Blocks.CHIPPED_ANVIL, anvil, Blocks.DAMAGED_ANVIL)) {
+        for (var current : List.of(Blocks.ANVIL, Blocks.CHIPPED_ANVIL, Blocks.DAMAGED_ANVIL, anvil, chipped, damaged)) {
             test.setBlock(POS, current.defaultBlockState().setValue(AnvilBlock.FACING, facing));
             var provider = test.getBlockState(POS).getMenuProvider(level, at);
             test.assertTrue(provider != null, "Anvil provides the native repair menu");
@@ -140,10 +146,11 @@ public final class HubMaterialUtilityGameTests {
             menu.clicked(AnvilMenu.RESULT_SLOT, 0, ContainerInput.PICKUP, player);
             test.assertTrue(menu.getCarried().is(Items.IRON_PICKAXE), "Repair result can be taken");
             test.assertValueEqual(player.experienceLevel, xp - cost, "Native repair XP charge");
-            if (current == Blocks.DAMAGED_ANVIL) {
+            if (current == Blocks.DAMAGED_ANVIL || current == damaged) {
                 test.assertBlockPresent(Blocks.AIR, POS);
             } else {
-                test.assertBlockPresent(current == Blocks.ANVIL ? Blocks.CHIPPED_ANVIL : Blocks.DAMAGED_ANVIL, POS);
+                var advanced = AnvilBlock.damage(current.defaultBlockState());
+                test.assertBlockPresent(advanced.getBlock(), POS);
                 test.assertBlockProperty(POS, AnvilBlock.FACING, facing);
             }
         }
@@ -167,9 +174,28 @@ public final class HubMaterialUtilityGameTests {
                 test.assertValueEqual(falling.getBlockState(), state, "Falling entity carries the registered state");
                 // At 21 blocks the native wear chance is greater than one, so no random branch is left in this check.
                 falling.causeFallDamage(21.0, 1.0f, falling.damageSources().fall());
-                test.assertValueEqual(falling.getBlockState(), Blocks.DAMAGED_ANVIL.withPropertiesOf(state), "Native falling wear advances one stage");
+                 test.assertValueEqual(falling.getBlockState(), variant("damaged_anvil").withPropertiesOf(state), "Native falling wear advances one stage");
                 falling.discard();
             }).thenSucceed();
+    }
+
+    @GameTest
+    public void fireKeepsItsIdentityAndNativeSupport(GameTestHelper test) {
+        var fire = variant("fire");
+        var level = test.getLevel();
+        var pos = test.absolutePos(POS);
+        test.setBlock(POS.below(), Blocks.NETHERRACK);
+        test.setBlock(POS, fire.defaultBlockState().setValue(FireBlock.AGE, 9));
+        test.assertTrue(level.getBlockTicks().hasScheduledTick(pos, fire), "Fire schedules its own block tick");
+        test.setBlock(POS.east(), Blocks.OAK_PLANKS);
+        test.assertBlockPresent(fire, POS);
+        for (var state : Blocks.FIRE.getStateDefinition().getPossibleStates()) {
+            var themed = fire.withPropertiesOf(state);
+            test.assertValueEqual(Blocks.FIRE.withPropertiesOf(themed), state, "Fire properties are bijective");
+            var encoded = BlockState.CODEC.encodeStart(NbtOps.INSTANCE, themed).getOrThrow();
+            test.assertValueEqual(BlockState.CODEC.parse(NbtOps.INSTANCE, encoded).getOrThrow(), themed, "Fire palette round trip");
+        }
+        test.succeed();
     }
 
     @GameTest

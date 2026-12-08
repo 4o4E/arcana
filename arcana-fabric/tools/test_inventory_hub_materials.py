@@ -124,6 +124,36 @@ class MaterialsInventoryTests(unittest.TestCase):
              'example': [-4, -16, 0], 'cells': 2}])
         self.assertEqual(selected_runs(modern, new_data.data, True, {1, 2}), {1: [(11, 1)], 2: [(12, 2)]})
 
+    def test_only_the_programmatic_workflow_scan_accepts_marked_candidate(self):
+        workspace = Path(self.temp).resolve()
+        wrong = workspace / 'fabric-hub-material-run_a' / 'world'
+        candidate = workspace / 'fabric-hub-material-run-a_b'
+        world = candidate / 'world'
+        fixture = world / materials.REGION_SUBPATH
+        fixture.mkdir(parents=True)
+        (fixture / 'r.0.0.mca').write_bytes(bytes(8192))
+        marker = candidate / materials.WORKFLOW_MARKER
+        role = materials.WORKFLOW_WORLD_ROLE
+        with patch.object(materials, 'WORKSPACE', Path(self.temp).resolve()):
+            with self.assertRaisesRegex(ValueError, 'canonical isolated'):
+                materials.scan_materials(wrong, world_role=role)
+            with self.assertRaises(FileNotFoundError):
+                materials.scan_materials(world, world_role=role)
+            marker.write_bytes(materials.WORKFLOW_MARKER_BYTES + b'\n')
+            with self.assertRaisesRegex(ValueError, 'workflow marker'):
+                materials.scan_materials(world, world_role=role)
+            marker.write_bytes(materials.WORKFLOW_MARKER_BYTES)
+            result = materials.scan_materials(world, world_role=role)
+            with self.assertRaisesRegex(ValueError, 'unsupported.*role'):
+                materials.scan_materials(world, world_role='unrecognized')
+            with self.assertRaises(SystemExit) as cli:
+                materials.main(['--world', str(world)])
+            self.assertEqual(cli.exception.code, 2)
+        self.assertTrue(result['complete'], result['read_errors'])
+        self.assertEqual(result['world'], world.as_posix())
+        self.assertEqual(result['world_role'], role)
+        self.assertEqual(materials.scan_materials(world)['world_role'], materials.QA_WORLD_ROLE)
+
     def test_corrupt_packed_index_is_an_error_and_does_not_become_air(self):
         values = [0] * CELLS
         values[3] = 2

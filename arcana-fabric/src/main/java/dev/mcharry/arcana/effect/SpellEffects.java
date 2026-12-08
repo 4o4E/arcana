@@ -6,7 +6,6 @@ import dev.mcharry.arcana.combat.SpellCatalog.Spell;
 import dev.mcharry.arcana.effect.mixin.ItemEntityAccess;
 import dev.mcharry.arcana.entity.ArcanaBroom;
 import dev.mcharry.arcana.item.ArcanaItems;
-import dev.mcharry.arcana.net.ArcanaNet;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -18,10 +17,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
-import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
-import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
-import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -32,7 +27,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -62,9 +56,6 @@ import net.minecraft.world.phys.Vec3;
 public final class SpellEffects {
     private static final Map<ServerLevel, SpellEffects> WORLDS = new IdentityHashMap<>();
     private static final Identifier SCALE = Identifier.fromNamespaceAndPath("arcana", "spell_scale");
-    static final AttachmentType<Boolean> STONE_APPEARANCE = AttachmentRegistry.<Boolean>builder()
-            .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
-            .buildAndRegister(Identifier.fromNamespaceAndPath("arcana", "stone_appearance"));
     private static boolean initialized;
     private final ServerLevel level;
     private final Map<LivingEntity, Long> shields = new IdentityHashMap<>();
@@ -149,7 +140,7 @@ public final class SpellEffects {
         var spell = SpellCatalog.get(id);
         boolean absorbed = e != null && spell != null && spell.delivery() == SpellCatalog.Delivery.BOLT
                 && allowed(caster, target) && e.consumeShield(target);
-        if (absorbed && target instanceof ServerPlayer player) ArcanaNet.hudHint(player, "盔甲护身挡下魔法", false);
+        if (absorbed && target instanceof ServerPlayer player) actionBar(player, "盔甲护身挡下魔法");
         return absorbed;
     }
 
@@ -174,10 +165,6 @@ public final class SpellEffects {
     public static boolean hideFrom(Entity entity, ServerPlayer viewer) {
         var e = existing(entity);
         return e != null && e.bodies.hideFrom(entity, viewer);
-    }
-
-    public static boolean hasStoneAppearance(LivingEntity entity) {
-        return ((AttachmentTarget) entity).hasAttached(STONE_APPEARANCE);
     }
 
     public static boolean restrained(LivingEntity entity) {
@@ -721,6 +708,9 @@ public final class SpellEffects {
     static void tell(LivingEntity to, String text) {
         if (to instanceof ServerPlayer player) player.sendSystemMessage(Component.literal("[星辉] " + text));
     }
+
+    static void actionBar(ServerPlayer player, String text) { player.sendOverlayMessage(Component.literal(text)); }
+
     private record Zone(Vec3 center, long until, int color) {}
     private record Bleed(LivingEntity caster, long until, double amount) {}
     private record Pull(LivingEntity caster, long until) {}

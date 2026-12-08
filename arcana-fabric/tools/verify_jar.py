@@ -78,7 +78,18 @@ def verify_extensions(jar, names, expected):
     print(f'ARCANA_HUB16_JAR_OK: {len(sources)} native terrain blocks and {len(ids)} real furniture states in the heightmap tag')
 
 
-def verify(path, migration_map=None, physical_map=None, restored_map=None, extended_map=None):
+def verify_hub_archive(jar, names, archive):
+    prefix = 'resourcepacks/hub_archive/'
+    with ZipFile(archive) as pack:
+        expected = {name for name in pack.namelist() if not name.endswith('/')}
+        present = {name.removeprefix(prefix) for name in names if name.startswith(prefix) and not name.endswith('/')}
+        assert expected and present == expected, 'bundled Hub resource inventory differs'
+        for name in sorted(expected):
+            assert jar.read(prefix + name) == pack.read(name), name
+    print(f'ARCANA_HUB_ARCHIVE_JAR_OK: {len(expected)} bundled resources')
+
+
+def verify(path, migration_map=None, physical_map=None, restored_map=None, extended_map=None, hub_archive=None):
     verified_restored = json.loads(restored_map.read_text(encoding='utf-8')) if restored_map else None
     verified_extended = json.loads(extended_map.read_text(encoding='utf-8')) if extended_map else None
     terrain_ids = {block for mapping in (verified_restored, verified_extended) if mapping
@@ -88,6 +99,8 @@ def verify(path, migration_map=None, physical_map=None, restored_map=None, exten
         names = set(members)
         assert len(members) == len(names), 'duplicate archive entries'
         assert jar.testzip() is None, 'archive CRC mismatch'
+        if hub_archive:
+            verify_hub_archive(jar, names, hub_archive)
         assert not any(name.startswith('assets/minecraft/') for name in names), 'vanilla asset override'
         for name in names:
             if name.startswith('arcana/hub-material-') and name.endswith('-map.json'):
@@ -166,5 +179,6 @@ if __name__ == '__main__':
     p.add_argument('--physical-map', type=Path, help='Mapping used for the native terrain block conversion')
     p.add_argument('--restored-map', type=Path, help='Mapping for stateful restored Hub blocks')
     p.add_argument('--extended-map', type=Path, help='Mapping for the additional native Hub terrain blocks')
+    p.add_argument('--hub-archive', type=Path, help='Hub resource pack embedded in the release')
     args = p.parse_args()
-    verify(args.jar, args.migration_map, args.physical_map, args.restored_map, args.extended_map)
+    verify(args.jar, args.migration_map, args.physical_map, args.restored_map, args.extended_map, args.hub_archive)

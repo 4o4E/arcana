@@ -135,6 +135,9 @@ public final class Combat {
         Clash clash = session.byCaster.get(player.getUUID());
         if (clash == null || clash.id != match || !clash.valid()) return;
         int side = clash.a.caster == player ? 0 : clash.b.caster == player ? 1 : -1;
+        if (side < 0) return;
+        // Apply any earlier dummy presses before a player can reach the winning position.
+        clash.simulateNpc(now);
         clash.rounds.submit(side, round, key, sequence, down, now);
     }
 
@@ -673,7 +676,7 @@ public final class Combat {
     }
 
     private static void message(LivingEntity caster, String text) {
-        if (caster instanceof ServerPlayer player && !player.hasDisconnected()) ArcanaNet.hudHint(player, text, false);
+        if (caster instanceof ServerPlayer player && !player.hasDisconnected()) player.sendSystemMessage(Component.literal(text), true);
     }
 
     private record Chant(LivingEntity caster, ServerLevel level, Spell spell, int rank, ItemStack wand, long start) {}
@@ -804,6 +807,7 @@ public final class Combat {
         final long start;
         final ClashRounds rounds;
         private long lastClock;
+        private int shownScore;
 
         Clash(long id, Projectile a, Projectile b, Vec3 contactA, Vec3 contactB, long start, RandomGenerator random) {
             this.id = id;
@@ -834,10 +838,12 @@ public final class Combat {
                 }
                 return true;
             }
-            if (!(a.caster instanceof ServerPlayer)) rounds.simulateNpc(0, now);
-            if (!(b.caster instanceof ServerPlayer)) rounds.simulateNpc(1, now);
+            simulateNpc(now);
             boolean changed = rounds.advance(now);
-            if (rounds.finished()) return false;
+            if (rounds.finished()) {
+                if (shownScore != rounds.score()) showBeams(age);
+                return false;
+            }
             if (changed) {
                 if (rounds.index() == 0) {
                     SpellVisuals.endBolt(a.level, a);
@@ -846,10 +852,19 @@ public final class Combat {
                 send(true);
             }
             if (changed || now - lastClock >= CLOCK_INTERVAL_NANOS) sendClock(System.nanoTime());
-            if (changed || age % 2 == 0) {
-                SpellVisuals.clash(a.level, this, a.spell.id(), b.spell.id(), hand(a.caster), hand(b.caster), center(), (int) (age - ATTRACT_TICKS));
-            }
+            if (changed || shownScore != rounds.score() || age % 2 == 0) showBeams(age);
             return true;
+        }
+
+        void simulateNpc(long now) {
+            if (!(a.caster instanceof ServerPlayer)) rounds.simulateNpc(0, now);
+            if (!(b.caster instanceof ServerPlayer)) rounds.simulateNpc(1, now);
+        }
+
+        private void showBeams(long age) {
+            shownScore = rounds.score();
+            SpellVisuals.clash(a.level, this, a.spell.id(), b.spell.id(),
+                    hand(a.caster), hand(b.caster), center(), (int) (age - ATTRACT_TICKS));
         }
 
         void send(boolean active) {

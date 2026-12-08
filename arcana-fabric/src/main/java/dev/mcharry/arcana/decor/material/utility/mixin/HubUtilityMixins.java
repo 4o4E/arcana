@@ -2,15 +2,19 @@ package dev.mcharry.arcana.decor.material.utility.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.mcharry.arcana.decor.material.utility.HubMaterialUtilities;
 import net.minecraft.world.damagesource.FallLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.AnvilBlock;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Extend the specific 26.3 singleton checks that are not already handled by a native class or tag. */
 final class HubUtilityMixins {
@@ -20,11 +24,18 @@ final class HubUtilityMixins {
 
     @Mixin(AnvilBlock.class)
     static abstract class AnvilWear {
-        // Both AnvilMenu and FallingBlockEntity use this. Keep the native facing and transition to vanilla damaged anvil.
-        @WrapOperation(method = "damage", at = @At(value = "INVOKE", target = IS_BLOCK, ordinal = 1))
-        private static boolean arcana$wearChippedAnvil(BlockState state, Object expected, Operation<Boolean> original) {
-            return original.call(state, expected)
-                || (expected == Blocks.CHIPPED_ANVIL && HubMaterialUtilities.isChippedAnvil(state));
+        @Inject(method = "damage", at = @At("HEAD"), cancellable = true)
+        private static void arcana$wearAnvil(BlockState state, CallbackInfoReturnable<BlockState> result) {
+            var next = HubMaterialUtilities.wearAnvil(state);
+            if (next != null) result.setReturnValue(next);
+        }
+    }
+
+    @Mixin(FireBlock.class)
+    static abstract class FireSpread {
+        @ModifyReturnValue(method = "getStateWithAge", at = @At("RETURN"))
+        private BlockState arcana$keepRestoredFlame(BlockState next) {
+            return HubMaterialUtilities.retainFire((Block) (Object) this, next);
         }
     }
 

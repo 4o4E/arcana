@@ -30,6 +30,7 @@ __pycache__/
 *.jar
 !/arcana-fabric/gradle/wrapper/gradle-wrapper.jar
 *.zip
+!/arcana-fabric/gradle/hub-archive/arcana-hub.zip
 *.mrpack
 *.mp4
 *.webm

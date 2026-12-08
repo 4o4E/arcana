@@ -45,9 +45,30 @@ jobs:
             --migration-map arcana-fabric/src/main/resources/arcana/hub-decoration-map.json \
             --physical-map arcana-fabric/src/main/resources/arcana/hub-physical-map.json \
             --restored-map arcana-fabric/src/main/resources/arcana/hub-restored-map.json \
-            --extended-map arcana-fabric/src/main/resources/arcana/hub-extended-map.json
+            --extended-map arcana-fabric/src/main/resources/arcana/hub-extended-map.json \
+            --hub-archive arcana-fabric/gradle/hub-archive/arcana-hub.zip
         env:
           ARCANA_VERSION: ${{ steps.version.outputs.arcana }}
+      - name: Run Fabric GameTests on the production JAR
+        run: |
+          bash arcana-fabric/gradlew -p arcana-fabric --no-daemon runProductionGameTests -PskipClientInstall
+          python - <<'PY'
+          from pathlib import Path
+          from runpy import run_path
+
+          suite_count = run_path('arcana-fabric/tools/run-restored-gametests.py')['suite_count']
+          log = Path('arcana-fabric/build/game-test-run/logs/latest.log')
+          count = suite_count(log.read_bytes())
+          print(f'All {count} required Fabric GameTests passed.')
+          PY
+      - name: Upload Fabric GameTest log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: arcana-gametest-log
+          path: arcana-fabric/build/game-test-run/logs/latest.log
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Build the scene catalog
         run: python storybook/site.py --output storybook/build/catalog
       - name: Export client and server packages

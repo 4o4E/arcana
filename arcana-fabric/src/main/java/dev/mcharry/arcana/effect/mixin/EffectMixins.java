@@ -2,10 +2,14 @@ package dev.mcharry.arcana.effect.mixin;
 
 import dev.mcharry.arcana.effect.SpellEffects;
 import dev.mcharry.arcana.effect.SpellTerrain;
+import dev.mcharry.arcana.effect.Petrification;
 import dev.mcharry.arcana.effect.TrackingRefresh;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -69,11 +73,21 @@ public final class EffectMixins {
     }
 
     @Mixin(LivingEntity.class)
-    public abstract static class LivingState {
-        @Inject(method = "isPickable", at = @At("HEAD"), cancellable = true)
-        private void arcana$targetStoneThroughProxy(CallbackInfoReturnable<Boolean> cir) {
-            var self = (LivingEntity) (Object) this;
-            if (self.level().isClientSide() && SpellEffects.hasStoneAppearance(self)) cir.setReturnValue(false);
+    public abstract static class LivingState implements Petrification {
+        @Unique private static final EntityDataAccessor<Integer> ARCANA_STONE =
+                SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.INT);
+
+        @Inject(method = "defineSynchedData", at = @At("TAIL"))
+        private void arcana$defineStoneProgress(SynchedEntityData.Builder builder, CallbackInfo ci) {
+            builder.define(ARCANA_STONE, 0);
+        }
+
+        @Override public int arcana$stoneProgress() {
+            return ((LivingEntity) (Object) this).getEntityData().get(ARCANA_STONE);
+        }
+
+        @Override public void arcana$stoneProgress(int progress) {
+            ((LivingEntity) (Object) this).getEntityData().set(ARCANA_STONE, progress);
         }
 
         @Inject(method = "isPushable", at = @At("HEAD"), cancellable = true)
@@ -128,22 +142,25 @@ public final class EffectMixins {
             if (!SpellEffects.restrained(player)) return;
             ci.cancel();
             if (awaitingPositionFromClient != null) return;
-            boolean compelled = SpellEffects.compelled(player);
             float yaw = packet.getYRot(player.getYRot());
             float pitch = packet.getXRot(player.getXRot());
             if (!Float.isFinite(yaw) || !Float.isFinite(pitch)) return;
-            if (!compelled && packet.hasRotation()) {
-                player.setYRot(yaw);
-                player.setYHeadRot(yaw);
-                player.setXRot(Math.clamp(pitch, -90, 90));
-            }
             var client = new Vec3(packet.getX(player.getX()), packet.getY(player.getY()), packet.getZ(player.getZ()));
             long now = player.level().getGameTime();
             if (now >= arcana$nextMovementCorrection && (client.distanceToSqr(player.position()) > 1e-4
-                    || compelled && (yaw != player.getYRot() || pitch != player.getXRot()))) {
+                    || yaw != player.getYRot() || pitch != player.getXRot())) {
                 arcana$nextMovementCorrection = now + 4;
                 teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
             }
+        }
+
+        @Inject(method = {"handleUseItem", "handleUseItemOn", "handleInteract", "handlePlayerAction",
+                "handlePlayerCommand", "handleSetCarriedItem", "handleContainerClick"},
+                at = @At(value = "INVOKE",
+                    target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V",
+                    shift = At.Shift.AFTER), cancellable = true)
+        private void arcana$preventStoneActions(CallbackInfo ci) {
+            if (Petrification.progress(player) != 0) ci.cancel();
         }
     }
 

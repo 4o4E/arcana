@@ -7,6 +7,7 @@ water planner's cold witness, not a GameTest, registry, or migration approval.
 import argparse
 from collections import Counter
 from contextlib import contextmanager
+from io import BytesIO
 import os
 from pathlib import Path
 import re
@@ -14,6 +15,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import time
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import plan_hub_material_water as plan
@@ -199,6 +201,13 @@ def local_loader(work):
 
 
 class WaterConsole(Console):
+    def is_fatal(self, line):
+        # JNA reports this Windows metrics lookup during SystemReport startup.
+        if re.fullmatch(r'\[\d\d:\d\d:\d\d\] \[main/ERROR\]: Unable to locate English counter names in registry '
+                        r'Perflib 009\. Counters may need to be rebuilt:', line):
+            return False
+        return super().is_fatal(line)
+
     def record(self, line):
         # The planner uses splitlines(); indent every logical line, not just stdout's lines.
         for fragment in line.splitlines() or ['']:
@@ -206,7 +215,7 @@ class WaterConsole(Console):
 
 
 @contextmanager
-def boot(work, java, launcher, game, log, phase):
+def boot(work, java, launcher, game, log, phase, *, arcana_version=VERSION):
     free_port(PORT)
     log.write(f'=== {phase} / {HOST}:{PORT} ===\n')
     console = WaterConsole(work, java, log, launcher=launcher, java_args=(
@@ -214,7 +223,7 @@ def boot(work, java, launcher, game, log, phase):
         '-Dminecraft.api.discovery.host=http://127.0.0.1:1', '-Doshi.util.wmi.timeout=3500'))
     try:
         console.expect(lambda line: f'Loading Minecraft {MINECRAFT} with Fabric Loader ' in line, 'Fabric 26.3', 90)
-        console.expect(lambda line: line.strip() == f'- arcana {VERSION}', 'pinned Arcana release listed', 90)
+        console.expect(lambda line: line.strip() == f'- arcana {arcana_version}', 'pinned Arcana release listed', 90)
         console.expect(lambda line: line.endswith(f'Starting Minecraft server on {HOST}:{PORT}'), 'loopback binding', 150)
         console.expect(lambda line: line.endswith(f'Preparing level "{WORLD}"'), 'private fixture world', 45)
         console.expect(lambda line: line.endswith('For help, type "help"'), 'server ready', 150)
@@ -245,7 +254,7 @@ def verify_runtime(console, block):
         require(console, f'{OVERWORLD}execute if block {coords(pos)} {expected}', 'Test passed')
 
 
-def exercise(work, java, staged, expected_sha, log):
+def exercise(work, java, staged, expected_sha, log, *, arcana_version=VERSION):
     world = work / WORLD
     if os.path.lexists(world):
         raise ValueError('private fixture world already exists')
@@ -253,7 +262,7 @@ def exercise(work, java, staged, expected_sha, log):
     if sha256(staged) != expected_sha:
         raise ValueError('installed release changed before the initial boot')
     log.write(f'Staged Arcana JAR SHA-256: {expected_sha}\n')
-    with boot(work, java, launcher, game, log, 'native placement and save') as console:
+    with boot(work, java, launcher, game, log, 'native placement and save', arcana_version=arcana_version) as console:
         for pos, neighbor in NEIGHBORS.items():
             place(console, pos, neighbor)
         for pos, (level, _) in FIXTURES.items():
@@ -279,7 +288,7 @@ def exercise(work, java, staged, expected_sha, log):
         raise ValueError('fixture bytes or installed release changed before cold reopen')
     log.write(f'Fixture chunk SHA-256: first save {plan.digest(original)}, converted input {plan.digest(staged_payload)}\n')
 
-    with boot(work, java, launcher, game, log, 'independent cold reopen and resave') as console:
+    with boot(work, java, launcher, game, log, 'independent cold reopen and resave', arcana_version=arcana_version) as console:
         verify_runtime(console, plan.TARGET)
         # Dirty the same chunk without touching the tested coordinates. A sentinel
         # absent from the first save makes it impossible to verify stale input bytes.
@@ -301,20 +310,36 @@ def exercise(work, java, staged, expected_sha, log):
         'native_fluid_tick_ids_preserved': True, 'vanilla_neighbor_ids_preserved': True})
 
 
-def inspect_release(jar, expected):
-    if not plan.is_sha(expected) or sha256(jar) != expected:
-        raise ValueError('the exact Arcana 1.7.0 release JAR SHA-256 is required')
-    manifest = plan.decode_json(zip_entry(jar, 'fabric.mod.json'))
-    raw_map = zip_entry(jar, plan.MAP_ENTRY)
-    if ((manifest.get('id'), manifest.get('version'), manifest['depends'].get('minecraft')) != ('arcana', VERSION, MINECRAFT)
-            or plan.decode_json(raw_map) != {'sources': {plan.SOURCE: plan.TARGET}}):
-        raise ValueError('release does not have the exact 26.3 Arcana water mapping')
+def inspect_release(jar, expected, arcana_version=VERSION):
+    jar = check_path(absolute(jar))
+    if not re.fullmatch(r'1\.7\.(?:0|[1-9][0-9]*)', arcana_version) or jar.name != f'arcana-{arcana_version}.jar':
+        raise ValueError('expected a stable Arcana 1.7.x version and its exact arcana-<version>.jar filename')
+    if not plan.is_sha(expected):
+        raise ValueError(f'the exact Arcana {arcana_version} release JAR SHA-256 is required')
+    before = plan.stamp(jar)
+    with jar.open('rb') as stream:
+        raw = stream.read(256 * 1024 * 1024 + 1)
+    if len(raw) > 256 * 1024 * 1024 or plan.digest(raw) != expected:
+        raise ValueError('release JAR does not match its independent SHA-256 pin')
+    # Inspect only the bytes that were hashed; don't reopen an unbound ZIP after hashing.
+    with ZipFile(BytesIO(raw)) as archive:
+        names = archive.namelist()
+        for entry in ('fabric.mod.json', plan.MAP_ENTRY):
+            if names.count(entry) != 1 or archive.getinfo(entry).file_size > 65536:
+                raise ValueError('release JAR lacks unambiguous water manifest and map entries')
+        manifest = plan.decode_json(archive.read('fabric.mod.json'))
+        raw_map = archive.read(plan.MAP_ENTRY)
+    if (plan.stamp(jar) != before or (manifest['id'], manifest['version'], manifest['depends']['minecraft']) !=
+            ('arcana', arcana_version, MINECRAFT) or plan.decode_json(raw_map) != {'sources': {plan.SOURCE: plan.TARGET}}):
+        raise ValueError(f'release JAR is not the exact Arcana {arcana_version} water-only mapping for Minecraft {MINECRAFT}')
+    return plan.digest(raw_map)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jar', required=True, type=Path)
     parser.add_argument('--jar-sha256', required=True)
+    parser.add_argument('--arcana-version', default=VERSION, help='exact stable 1.7.x release (default: %(default)s)')
     parser.add_argument('--log', required=True, type=Path, help='new .log directly in arcana-fabric/build')
     args = parser.parse_args(argv)
     try:
@@ -323,13 +348,13 @@ def main(argv=None):
         check_path(path.parent, directory=True)
         if path.suffix != '.log' or os.path.lexists(path):
             raise ValueError('choose a fresh .log path directly under project build/')
-        inspect_release(jar, args.jar_sha256)
+        inspect_release(jar, args.jar_sha256, args.arcana_version)
         free_port(PORT)
         with path.open('x', encoding='utf-8', newline='\n', buffering=1) as log:
             with TemporaryDirectory(prefix='arcana-hub17-water-cold-') as temp:
                 work = check_path(absolute(temp), directory=True)
-                staged = stage(TEMPLATE, None, jar, work, args.jar_sha256, PORT, arcana=VERSION, world=WORLD)
-                witness = exercise(work, java, staged, args.jar_sha256, log)
+                staged = stage(TEMPLATE, None, jar, work, args.jar_sha256, PORT, arcana=args.arcana_version, world=WORLD)
+                witness = exercise(work, java, staged, args.jar_sha256, log, arcana_version=args.arcana_version)
             log.write(MARKER + stable_json(witness) + '\n')
         print(f'Cold water witness: {path}\nSHA-256: {sha256(path)}')
         return 0

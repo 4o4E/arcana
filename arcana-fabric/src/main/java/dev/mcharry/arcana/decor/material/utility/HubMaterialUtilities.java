@@ -1,6 +1,7 @@
 package dev.mcharry.arcana.decor.material.utility;
 
 import com.google.gson.JsonParser;
+import dev.mcharry.arcana.decor.material.utility.mixin.HubFireAccess;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,6 +36,9 @@ public final class HubMaterialUtilities {
     private static final Map<Identifier, Block> SOURCES = new LinkedHashMap<>();
     private static final List<BlockItem> ITEMS = new ArrayList<>();
     private static Block chippedAnvil;
+    private static Block anvil;
+    private static Block damagedAnvil;
+    private static Block fire;
     private static Block ladder;
 
     private HubMaterialUtilities() {}
@@ -41,8 +46,8 @@ public final class HubMaterialUtilities {
     public static void init() {
         if (!SOURCES.isEmpty()) throw new IllegalStateException("Hub material utilities registered twice");
         var declared = declarations();
-        // The other anvil stages already have owners; powered rail has no occupied audit state.
-        if (!Set.copyOf(declared.values()).equals(Set.of(Blocks.CHIPPED_ANVIL, Blocks.LADDER, Blocks.RAIL))) {
+        if (!Set.copyOf(declared.values()).equals(Set.of(Blocks.ANVIL, Blocks.CHIPPED_ANVIL, Blocks.DAMAGED_ANVIL,
+                Blocks.FIRE, Blocks.LADDER, Blocks.RAIL))) {
             throw new IllegalStateException("Unexpected source set in " + MAP);
         }
         for (var id : declared.keySet()) {
@@ -52,8 +57,11 @@ public final class HubMaterialUtilities {
         }
         declared.forEach((id, source) -> {
             var variant = registerBlock(id, source);
-            registerItem(id, source, variant);
+            if (source != Blocks.FIRE) registerItem(id, source, variant);
+            if (source == Blocks.ANVIL) anvil = variant;
             if (source == Blocks.CHIPPED_ANVIL) chippedAnvil = variant;
+            if (source == Blocks.DAMAGED_ANVIL) damagedAnvil = variant;
+            if (source == Blocks.FIRE) fire = variant;
             if (source == Blocks.LADDER) ladder = variant;
             SOURCES.put(id, source);
         });
@@ -67,8 +75,14 @@ public final class HubMaterialUtilities {
         return Collections.unmodifiableList(ITEMS);
     }
 
-    public static boolean isChippedAnvil(BlockState state) {
-        return state.getBlock() == chippedAnvil;
+    public static BlockState wearAnvil(BlockState state) {
+        if (state.getBlock() == anvil) return chippedAnvil.withPropertiesOf(state);
+        if (state.getBlock() == chippedAnvil) return damagedAnvil.withPropertiesOf(state);
+        return null;
+    }
+
+    public static BlockState retainFire(Block source, BlockState state) {
+        return source == fire && state.is(Blocks.FIRE) ? fire.withPropertiesOf(state) : state;
     }
 
     public static boolean isLadder(BlockState state) {
@@ -103,11 +117,19 @@ public final class HubMaterialUtilities {
 
     private static Block registerBlock(Identifier id, Block source) {
         var key = ResourceKey.create(Registries.BLOCK, id);
-        var properties = Block.Properties.ofFullCopy(source).setId(key)
-            .overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, id.withPrefix("blocks/"))));
+        var properties = Block.Properties.ofFullCopy(source).setId(key);
+        if (source != Blocks.FIRE) {
+            properties.overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, id.withPrefix("blocks/"))));
+        }
         Block variant;
-        if (source == Blocks.CHIPPED_ANVIL) variant = new AnvilBlock(properties);
-        else if (source == Blocks.LADDER) variant = new LadderBlock(properties);
+        if (source instanceof AnvilBlock) variant = new AnvilBlock(properties);
+        else if (source == Blocks.FIRE) {
+            variant = new FireBlock(properties);
+            var vanilla = (HubFireAccess) source;
+            var restored = (HubFireAccess) variant;
+            restored.arcana$setIgniteOdds(vanilla.arcana$getIgniteOdds());
+            restored.arcana$setBurnOdds(vanilla.arcana$getBurnOdds());
+        } else if (source == Blocks.LADDER) variant = new LadderBlock(properties);
         // RailState, carts and dispensers already recognize native BaseRailBlock + the centralized rails tag.
         else if (source == Blocks.RAIL) variant = new RailBlock(properties);
         else throw new IllegalStateException("No native utility factory for " + id);

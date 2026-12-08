@@ -68,15 +68,17 @@ public final class EffectGameTests {
         test.assertTrue(target.getAttributeValue(Attributes.SCALE) > scale, "Target scales up");
         cast(caster, "petrificus_totalus", target);
         test.assertTrue(SpellEffects.silenced(target, "basic") && target.isNoAi(), "Stone disables movement, AI and casting");
-        test.assertTrue(SpellEffects.hasStoneAppearance(target), "Stone appears on the original entity");
+        test.assertValueEqual(Petrification.progress(target), 1, "The render transition begins at the feet");
         var aliases = test.getLevel().getEntitiesOfClass(Interaction.class, target.getBoundingBox().inflate(1),
                 proxy -> SpellEffects.resolveTarget(proxy) == target);
         test.assertValueEqual(1, aliases.size(), "Stone proxy is hittable as the true target");
+        test.runAtTickTime(26, () -> test.assertValueEqual(Petrification.progress(target),
+            Petrification.ANIMATION_TICKS + 1, "The full model becomes stone during the hold"));
         test.runAtTickTime(95, () -> {
             test.assertValueEqual(scale, target.getAttributeValue(Attributes.SCALE), "Scale returns to base");
             test.assertTrue(!SpellEffects.silenced(target, "basic") && !target.isNoAi(), "Stone expiry restores former AI and casting");
-            test.assertTrue(!SpellEffects.hasStoneAppearance(target), "Stone appearance is removed on expiry");
             test.assertTrue(aliases.getFirst().isRemoved(), "Proxy is removed on expiry");
+            test.assertValueEqual(Petrification.progress(target), 0, "The render transition clears on expiry");
             test.succeed();
         });
     }
@@ -85,11 +87,18 @@ public final class EffectGameTests {
     public void stoneShattersUnderReducto(GameTestHelper test) {
         var caster = test.spawnWithNoFreeWill(EntityTypes.VILLAGER, 1, 1, 1);
         var target = test.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, 2, 1, 2);
+        var small = test.spawnWithNoFreeWill(EntityTypes.SILVERFISH, 2, 1, 3);
+        var smallDebris = new StoneDebris(small.getBbWidth(), small.getBbHeight());
+        var largeDebris = new StoneDebris(target.getBbWidth(), target.getBbHeight());
+        test.assertTrue(smallDebris.count() < largeDebris.count() && smallDebris.speed() < largeDebris.speed()
+            && smallDebris.fragmentSize() < largeDebris.fragmentSize(), "Larger statues scatter more and larger pieces farther");
         cast(caster, "petrificus_totalus", target);
         cast(caster, "reducto", target);
         test.assertTrue(!target.isAlive(), "Reducto shatters the stone through hurt immunity");
         test.assertTrue(!SpellEffects.silenced(target, "basic"), "Shattering immediately removes the stone");
-        test.assertTrue(!SpellEffects.hasStoneAppearance(target), "Shattering leaves no stone appearance");
+        var items = test.getLevel().getEntitiesOfClass(ItemEntity.class, target.getBoundingBox().inflate(2),
+            item -> item.getItem().is(Items.COBBLESTONE) || SpellEffects.isProxy(item));
+        test.assertTrue(items.isEmpty(), "Stone shards are visual particles and never enter the item or proxy tables");
         test.succeed();
     }
 

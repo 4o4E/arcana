@@ -1,6 +1,9 @@
 {
   "sources": {
+    "minecraft:anvil": "arcana:hub_material/anvil",
     "minecraft:chipped_anvil": "arcana:hub_material/chipped_anvil",
+    "minecraft:damaged_anvil": "arcana:hub_material/damaged_anvil",
+    "minecraft:fire": "arcana:hub_material/fire",
     "minecraft:ladder": "arcana:hub_material/ladder",
     "minecraft:rail": "arcana:hub_material/rail"
   }

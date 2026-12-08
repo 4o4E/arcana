@@ -2,6 +2,7 @@ package dev.mcharry.arcana.item;
 
 import dev.mcharry.arcana.book.SpellBook;
 import dev.mcharry.arcana.entity.TrainingDummy;
+import dev.mcharry.arcana.travel.FlooAtlas;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -33,6 +34,9 @@ public final class ArcanaItems {
         ItemCatalog.addLore(wandProperties, "wand", ".origin", ".wood", ".length", ".core");
         defaultWand = register("wand", WandItem::new, wandProperties);
         ItemCatalog.register();
+        var atlasProperties = new Item.Properties().stacksTo(1);
+        ItemCatalog.addLore(atlasProperties, "floo_atlas", ".description");
+        register("floo_atlas", FlooAtlas::new, atlasProperties);
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.arcana.items"))
                 .icon(ArcanaItems::wand)

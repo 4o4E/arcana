@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"elements":[{"faces":{"north":{"texture":"#fire","uv":[16,0,0,16]},"south":{"texture":"#fire","uv":[16,0,0,16]}},"from":[0,0,0.01],"shade_direction_override":"up","to":[16,22.4,0.01]}],"textures":{"particle":"#fire"}}

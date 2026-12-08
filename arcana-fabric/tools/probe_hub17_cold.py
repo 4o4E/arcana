@@ -26,13 +26,15 @@ def sha(path):
         return file_digest(stream, 'sha256').hexdigest()
 
 
-def copy_runtime(work, jar, expected):
+def copy_runtime(work, jar, expected, version='1.7.0'):
     template = ROOT / 'fabric-server'
+    if not re.fullmatch(r'1\.7\.(?:0|[1-9]\d*)', version) or jar.name != f'arcana-{version}.jar':
+        raise ValueError('Expected the exact candidate version and archive name.')
     if not re.fullmatch(r'[0-9a-f]{64}', expected) or sha(jar) != expected:
         raise ValueError('The exact native-tested JAR SHA-256 is required.')
     with ZipFile(jar) as archive:
         manifest = json.loads(archive.read('fabric.mod.json'))
-    if (manifest.get('id'), manifest.get('version'), manifest['depends'].get('minecraft')) != ('arcana', '1.7.0', '26.3'):
+    if (manifest.get('id'), manifest.get('version'), manifest['depends'].get('minecraft')) != ('arcana', version, '26.3'):
         raise ValueError('Wrong or unofficial Arcana archive.')
     for name in ('fabric-server-launch.jar', 'eula.txt'):
         shutil.copyfile(template / name, work / name)
@@ -122,6 +124,7 @@ def main():
     for name in ('jar', 'gametest-log', 'proposal', 'log', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--jar-sha256', required=True)
+    parser.add_argument('--arcana-version', default='1.7.0', help='exact candidate manifest version')
     args = parser.parse_args()
     if args.output.exists() or args.log.exists():
         parser.error('The log and receipt paths must be new.')
@@ -131,7 +134,7 @@ def main():
     java = ROOT / 'runtime/java25/bin/java.exe'
     with TemporaryDirectory(prefix='arcana-hub17-cold-') as path, args.log.open('x', encoding='utf-8') as log:
         work = Path(path)
-        copy_runtime(work, args.jar, args.jar_sha256)
+        copy_runtime(work, args.jar, args.jar_sha256, args.arcana_version)
         with redirect_stdout(log):
             print('ARCANA_HUB17_COLD_JAR_SHA256 ' + args.jar_sha256, flush=True)
             exercise(work, java, pairs, profiles)

@@ -4,7 +4,6 @@ import dev.mcharry.arcana.combat.Combat;
 import dev.mcharry.arcana.combat.SpellCatalog;
 import dev.mcharry.arcana.entity.TrainingDummy;
 import dev.mcharry.arcana.item.ArcanaItems;
-import dev.mcharry.arcana.net.ArcanaNet;
 import dev.mcharry.arcana.visual.SpellVisuals;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -33,29 +32,23 @@ final class SpellFocus {
 
     void launch(ServerPlayer player, int rank, double range, double speed) {
         clearCaster(player);
-        Link link = crucioLink(player, rank, range, speed);
-        links.put(player, link);
-        showHint(link);
-    }
-
-    private Link crucioLink(ServerPlayer player, int rank, double range, double speed) {
         long travel = (long) Math.ceil(range / speed) + 3;
         var spell = SpellCatalog.get(CRUCIO);
-        return new Link(player, CRUCIO, rank, Math.clamp(Math.min(range, 17 + (rank - 1) * .4), 3, 28),
-                level.getGameTime() + travel, Math.clamp(spell.duration(rank), 20, 100));
+        links.put(player, new Link(player, CRUCIO, rank, Math.clamp(Math.min(range, 17 + (rank - 1) * .4), 3, 28),
+                level.getGameTime() + travel, Math.clamp(spell.duration(rank), 20, 100)));
+        SpellEffects.actionBar(player, "钻心剜骨 · 按住右键准备续伤");
     }
 
     void hit(ServerPlayer player, LivingEntity target, int rank) {
         Link link = links.get(player);
         if (link == null || link.lift() || link.rank != rank || link.target != null) {
             var spell = SpellCatalog.get(CRUCIO);
-            clearCaster(player);
-            link = crucioLink(player, rank, spell.range(), spell.speed());
-            links.put(player, link);
+            launch(player, rank, spell.range(), spell.speed());
+            link = links.get(player);
         }
         link.target = target;
         link.readyUntil = level.getGameTime() + WINDOW;
-        showHint(link);
+        SpellEffects.actionBar(player, link.held ? "钻心剜骨 · 正在引导" : "钻心剜骨命中 · 2 秒内按住右键续伤");
     }
 
     void prepareLift(ServerPlayer player, LivingEntity living, int rank, int duration, Vec3 impact) {
@@ -73,33 +66,26 @@ final class SpellFocus {
         }
         if (target == null && living != null && (living instanceof ServerPlayer || living instanceof Mob)
                 && !(living instanceof TrainingDummy) && !SpellEffects.boss(living) && SpellEffects.canAffect(player, living)) target = living;
-        if (target == null) { ArcanaNet.hudHint(player, "请瞄准掉落物或可漂浮的生物", false); return; }
+        if (target == null) { SpellEffects.actionBar(player, "请瞄准掉落物或可漂浮的生物"); return; }
         clearCaster(player);
         Link link = new Link(player, LIFT, rank, range, level.getGameTime() + WINDOW, Math.clamp(duration, 20, 200));
         link.target = target;
         link.depth = Math.clamp(target.getBoundingBox().getCenter().distanceTo(eye), 2, range - .5);
         links.put(player, link);
-        showHint(link);
+        SpellEffects.actionBar(player, "已锁定目标 · 按住右键，用视线操控");
     }
 
     void action(ServerPlayer player, int action) {
         Link link = links.get(player);
         if (link == null) return;
         long now = level.getGameTime();
-        if (action == 1) {
-            if (link.held) {
-                pause(link);
-                if (now >= link.readyUntil) clearCaster(player);
-                else showHint(link);
-            }
-            return;
-        }
+        if (action == 1) { pause(link); return; }
         if (!validCaster(link) || !link.held && now >= link.readyUntil || link.target != null && !validTarget(link)) return;
         if (action == 0 && !link.held) {
             link.held = true;
             link.nextPulse = now;
             link.nextDamage = now;
-            showHint(link);
+            SpellEffects.actionBar(player, link.lift() ? "正在操控 · 滚轮调整远近" : "钻心剜骨 · 正在引导");
         } else if (link.held && link.lift() && (action == 2 || action == 3)) {
             link.depth = Math.clamp(link.depth + (action == 2 ? 1.1 : -1.1), 2, link.range - .5);
         }
@@ -112,21 +98,7 @@ final class SpellFocus {
     void clearCaster(LivingEntity caster) {
         if (caster instanceof ServerPlayer player) {
             Link link = links.remove(player);
-            if (link != null) {
-                pause(link);
-                ArcanaNet.hudHint(player, "", true);
-            }
-        }
-    }
-
-    private static void showHint(Link link) {
-        String hint;
-        if (link.lift()) hint = link.held ? "正在操控 · 滚轮调整远近" : "已锁定目标 · 按住右键操控";
-        else if (link.target == null) hint = "钻心剜骨 · 可提前按住右键续伤";
-        else hint = link.held ? "钻心剜骨 · 正在引导" : "钻心剜骨命中 · 按住右键续伤";
-        if (!hint.equals(link.hint)) {
-            link.hint = hint;
-            ArcanaNet.hudHint(link.player, hint, true);
+            if (link != null) pause(link);
         }
     }
 
@@ -167,7 +139,7 @@ final class SpellFocus {
                 double cost = owner == null || owner.equals(link.player.getUUID()) ? 1 : 1.3;
                 if (Combat.mana(link.player) + 1e-8 < cost) {
                     clearCaster(link.player);
-                    ArcanaNet.hudHint(link.player, "蓝量不足，引导已结束", false);
+                    SpellEffects.actionBar(link.player, "蓝量不足，引导已结束");
                     continue;
                 }
                 Combat.drainMana(link.player, cost);
@@ -212,7 +184,6 @@ final class SpellFocus {
         long readyUntil, nextPulse, nextDamage, nextSound;
         int remaining;
         boolean held;
-        String hint = "";
         double depth;
         Link(ServerPlayer player, String id, int rank, double range, long readyUntil, int remaining) {
             this.player = player; this.id = id; this.rank = rank; this.range = range;

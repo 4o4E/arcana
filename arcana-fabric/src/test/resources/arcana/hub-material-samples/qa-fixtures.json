@@ -1,0 +1,19 @@
+{
+  "inventory": "hub-materials-inventory.json (verified post-1.6 QA reopen, minecraft:witchcraft_and_wizardry, DataVersion 5023)",
+  "native_audit": "hub-material-audit-native.json",
+  "banners": [
+    {"state":"minecraft:red_wall_banner", "selected":true, "entity":"{id:\"minecraft:banner\",x:602,y:75,z:253,keepPacked:0b,components:{},patterns:[{color:\"black\",pattern:\"minecraft:gradient_up\"}]}", "support":"minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]"},
+    {"state":"minecraft:red_wall_banner[facing=east]", "selected":true, "entity":"{id:\"minecraft:banner\",x:601,y:75,z:251,keepPacked:0b,components:{},patterns:[{color:\"black\",pattern:\"minecraft:gradient_up\"}]}", "support":"minecraft:oak_door[facing=west,half=upper,hinge=right,open=false,powered=false]"},
+    {"state":"minecraft:red_wall_banner[facing=south]", "selected":true, "entity":"{id:\"minecraft:banner\",x:751,y:42,z:47,keepPacked:0b,components:{},patterns:[{color:\"black\",pattern:\"minecraft:gradient_up\"}]}", "support":"arcana:hub_restored/oak_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]"},
+    {"state":"minecraft:red_wall_banner[facing=west]", "selected":true, "entity":"{id:\"minecraft:banner\",x:607,y:75,z:251,keepPacked:0b,components:{},patterns:[{color:\"black\",pattern:\"minecraft:gradient_up\"}]}", "support":"minecraft:oak_door[facing=east,half=upper,hinge=left,open=false,powered=false]"},
+    {"state":"minecraft:red_wall_banner[facing=west]", "selected":false, "entity":"{id:\"minecraft:banner\",x:642,y:71,z:305,keepPacked:0b,components:{}}"}
+  ],
+  "cocoa": [
+    {"position":[5292,100,2483], "state":"minecraft:cocoa[age=0,facing=south]", "support":"arcana:hub_block/stripped_jungle_log/03ee2cb505be8582", "crop":true},
+    {"position":[318,12,363], "state":"minecraft:cocoa", "support":"minecraft:spruce_sapling", "crop":false},
+    {"position":[307,11,352], "state":"minecraft:cocoa[age=0,facing=east]", "support":"minecraft:fern", "crop":false},
+    {"position":[731,29,227], "state":"minecraft:cocoa[age=1,facing=south]", "support":"minecraft:black_concrete_powder", "crop":false},
+    {"position":[657,40,257], "state":"minecraft:cocoa[age=2,facing=north]", "support":"arcana:hub_restored/lapis_ore", "crop":false},
+    {"position":[665,84,300], "state":"minecraft:cocoa[age=2,facing=west]", "support":"minecraft:air", "crop":false}
+  ]
+}

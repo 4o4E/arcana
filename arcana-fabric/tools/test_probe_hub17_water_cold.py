@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import threading
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from migration_codec import compound, encode_nbt, number, string
@@ -95,6 +96,56 @@ class WaterColdFixtureTest(unittest.TestCase):
         console.lock, console.log = threading.Lock(), io.StringIO()
         console.record(cold.MARKER + '{}\u2028' + cold.MARKER + '{}')
         self.assertFalse(any(line.startswith(cold.MARKER) for line in console.log.getvalue().splitlines()))
+
+    def test_release_checks_exact_patch_name_manifest_map_and_hash(self):
+        def release(path, version, *, minecraft='26.3', mapping=None):
+            mapping = mapping if mapping is not None else {'sources': {cold.plan.SOURCE: cold.plan.TARGET}}
+            with ZipFile(path, 'w') as jar:
+                jar.writestr('fabric.mod.json', cold.stable_json({'id': 'arcana', 'version': version,
+                                                                  'depends': {'minecraft': minecraft}}))
+                jar.writestr(cold.plan.MAP_ENTRY, cold.stable_json(mapping))
+            return cold.sha256(path), cold.plan.digest(cold.stable_json(mapping).encode('utf-8'))
+
+        with TemporaryDirectory() as temp:
+            base = Path(temp).resolve()
+            old, current = (base / f'arcana-{v}.jar' for v in ('1.7.0', '1.7.2'))
+            old_sha, old_map = release(old, '1.7.0')
+            sha, map_sha = release(current, '1.7.2')
+            self.assertEqual(cold.inspect_release(old, old_sha), old_map)
+            self.assertEqual(cold.inspect_release(current, sha, '1.7.2'), map_sha)
+            for version in ('1.8.0', '1.7.02', '1.7.2-rc.1', '1.7.2+dev', '1.7.2٢'):
+                with self.subTest(version=version), self.assertRaisesRegex(ValueError, 'exact arcana-<version>'):
+                    cold.inspect_release(current, sha, version)
+            with self.assertRaisesRegex(ValueError, 'exact arcana-<version>'):
+                cold.inspect_release(current, sha)  # no implicit guessing of nondefault version
+            sources = base / 'arcana-1.7.2-sources.jar'
+            sources.write_bytes(current.read_bytes())
+            with self.assertRaisesRegex(ValueError, 'exact arcana-<version>'):
+                cold.inspect_release(sources, sha, '1.7.2')
+            with self.assertRaisesRegex(ValueError, 'SHA-256 pin'):
+                cold.inspect_release(current, old_sha, '1.7.2')
+            for version, minecraft, mapping in (('1.7.0', '26.3', None), ('1.7.2', '26.2', None),
+                                                 ('1.7.2', '26.3', {'sources': {}})):
+                sha, _ = release(current, version, minecraft=minecraft, mapping=mapping)
+                with self.subTest(version=version, minecraft=minecraft, mapping=mapping), \
+                        self.assertRaisesRegex(ValueError, 'exact Arcana 1.7.2 water-only mapping'):
+                    cold.inspect_release(current, sha, '1.7.2')
+
+    def test_cli_passes_requested_release_to_verification_staging_and_exercise(self):
+        with TemporaryDirectory() as temp, redirect_stderr(io.StringIO()):
+            base = Path(temp).resolve()
+            jar, log = base / 'arcana-1.7.2.jar', base / 'failure.log'
+            jar.touch()
+            with (patch.multiple(cold, JAVA=jar), patch.object(cold, 'artifact', return_value=log),
+                  patch.object(cold, 'free_port'), patch.object(cold, 'inspect_release') as verify,
+                  patch.object(cold, 'stage', return_value=jar) as stage,
+                  patch.object(cold, 'exercise', side_effect=RuntimeError('stop before boot')) as exercise):
+                self.assertEqual(cold.main(['--jar', str(jar), '--jar-sha256', '0' * 64, '--log', str(log),
+                                            '--arcana-version', '1.7.2']), 1)
+            verify.assert_called_once_with(jar, '0' * 64, '1.7.2')
+            self.assertEqual(stage.call_args.kwargs['arcana'], '1.7.2')
+            self.assertEqual(exercise.call_args.kwargs['arcana_version'], '1.7.2')
+            self.assertNotIn(cold.MARKER, log.read_text(encoding='utf-8'))
 
     def test_failed_exercise_leaves_no_acceptance_marker(self):
         with TemporaryDirectory() as temp, redirect_stderr(io.StringIO()):

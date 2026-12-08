@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "brown_dye",
+  "ingredients": ["arcana:hub_material/cocoa_beans"],
+  "result": {"id": "minecraft:brown_dye"}
+}

@@ -290,12 +290,15 @@ class Console:
         with self.lock:
             self.log.write(line + '\n')
 
+    def is_fatal(self, line):
+        return '/ERROR]' in line or '/FATAL]' in line or 'Mixin apply failed' in line
+
     def read(self):
         try:
             for raw in self.proc.stdout:
                 line = raw.rstrip()
                 self.record(line)
-                if '/ERROR]' in line or '/FATAL]' in line or 'Mixin apply failed' in line:
+                if self.is_fatal(line):
                     self.errors.append(line)
                 self.lines.put(line)
         except OSError as error:

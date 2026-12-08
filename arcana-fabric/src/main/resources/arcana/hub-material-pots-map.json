@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "minecraft:flower_pot": "arcana:hub_material/flower_pot",
+    "minecraft:potted_cactus": "arcana:hub_material/potted_cactus",
+    "minecraft:potted_dark_oak_sapling": "arcana:hub_material/potted_dark_oak_sapling",
+    "minecraft:potted_jungle_sapling": "arcana:hub_material/potted_jungle_sapling",
+    "minecraft:potted_oak_sapling": "arcana:hub_material/potted_oak_sapling"
+  }
+}

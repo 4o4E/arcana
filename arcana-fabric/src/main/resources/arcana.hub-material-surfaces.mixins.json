@@ -9,7 +9,8 @@
     "HubSurfaceIdentityMixins$MushroomFaces",
     "HubSurfaceIdentityMixins$FrostNeighbors",
     "HubSurfaceIdentityMixins$MelonStem",
-    "HubSurfaceItemComponentsMixin"
+    "HubSurfaceItemComponentsMixin",
+    "SnowyBlockInvoker"
   ],
   "injectors": { "defaultRequire": 1 }
 }

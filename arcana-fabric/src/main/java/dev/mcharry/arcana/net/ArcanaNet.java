@@ -2,6 +2,7 @@ package dev.mcharry.arcana.net;
 
 import dev.mcharry.arcana.Arcana;
 import dev.mcharry.arcana.combat.Combat;
+import dev.mcharry.arcana.effect.StoneDebris;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -14,6 +15,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 
 public final class ArcanaNet {
     private static final int MAX_ID = 64;
@@ -34,7 +36,7 @@ public final class ArcanaNet {
         outgoing.register(QteClock.TYPE, QteClock.CODEC);
         outgoing.register(Motion.TYPE, Motion.CODEC);
         outgoing.register(FinisherMotion.TYPE, FinisherMotion.CODEC);
-        outgoing.register(HudHint.TYPE, HudHint.CODEC);
+        outgoing.register(StoneShatter.TYPE, StoneShatter.CODEC);
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Combat.sync(handler.player));
         ServerPlayNetworking.registerGlobalReceiver(Cast.TYPE, (p, c) -> Combat.cast(c.player(), p.spell));
@@ -52,10 +54,6 @@ public final class ArcanaNet {
 
     public static void state(ServerPlayer player, List<String> unlocked, double mana, double maxMana) {
         send(player, new State(List.copyOf(unlocked), mana, maxMana));
-    }
-
-    public static void hudHint(ServerPlayer player, String text, boolean persistent) {
-        send(player, new HudHint(text, persistent));
     }
 
     public static void qte(ServerPlayer player, long match, int round, int key, int window, float progress, boolean active) {
@@ -91,6 +89,14 @@ public final class ArcanaNet {
 
     private static void send(ServerPlayer player, CustomPacketPayload packet) {
         if (ServerPlayNetworking.canSend(player, packet.type())) ServerPlayNetworking.send(player, packet);
+    }
+
+    public static void stoneShatter(LivingEntity statue, Vec3 feet, StoneDebris size, long seed) {
+        var packet = new StoneShatter(feet, size, seed);
+        for (ServerPlayer viewer : PlayerLookup.tracking(statue)) {
+            if (viewer != statue) send(viewer, packet);
+        }
+        if (statue instanceof ServerPlayer player && !player.hasDisconnected()) send(player, packet);
     }
 
     private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> type(String path) {
@@ -176,16 +182,6 @@ public final class ArcanaNet {
         @Override public Type<QteClock> type() { return TYPE; }
     }
 
-    /** Persistent focus state, or a short event notice in Arcana's HUD. An empty focus clears it. */
-    public record HudHint(String text, boolean persistent) implements CustomPacketPayload {
-        public static final Type<HudHint> TYPE = ArcanaNet.type("hud_hint");
-        private static final StreamCodec<FriendlyByteBuf, HudHint> CODEC = StreamCodec.of((buf, p) -> {
-            buf.writeUtf(p.text, 128);
-            buf.writeBoolean(p.persistent);
-        }, buf -> new HudHint(buf.readUtf(128), buf.readBoolean()));
-        @Override public Type<HudHint> type() { return TYPE; }
-    }
-
     public record Motion(int entity, String id, int ticks, int combo) implements CustomPacketPayload {
         public static final Type<Motion> TYPE = ArcanaNet.type("motion");
         private static final StreamCodec<FriendlyByteBuf, Motion> CODEC = StreamCodec.of((buf, p) -> {
@@ -206,5 +202,19 @@ public final class ArcanaNet {
             buf.writeByte(p.variant);
         }, buf -> new FinisherMotion(buf.readVarInt(), buf.readUnsignedByte(), buf.readUnsignedByte()));
         @Override public Type<FinisherMotion> type() { return TYPE; }
+    }
+
+    public record StoneShatter(Vec3 feet, StoneDebris size, long seed) implements CustomPacketPayload {
+        public static final Type<StoneShatter> TYPE = ArcanaNet.type("stone_shatter");
+        private static final StreamCodec<FriendlyByteBuf, StoneShatter> CODEC = StreamCodec.of((buf, p) -> {
+            buf.writeDouble(p.feet.x);
+            buf.writeDouble(p.feet.y);
+            buf.writeDouble(p.feet.z);
+            buf.writeFloat(p.size.width());
+            buf.writeFloat(p.size.height());
+            buf.writeLong(p.seed);
+        }, buf -> new StoneShatter(new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble()),
+                new StoneDebris(buf.readFloat(), buf.readFloat()), buf.readLong()));
+        @Override public Type<StoneShatter> type() { return TYPE; }
     }
 }

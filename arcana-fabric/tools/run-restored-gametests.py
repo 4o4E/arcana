@@ -46,7 +46,10 @@ def main():
     parser.add_argument('--jar', required=True, type=Path)
     parser.add_argument('--jar-sha256', help='Optional independent SHA-256 pin for the release JAR')
     parser.add_argument('--log', required=True, type=Path)
+    parser.add_argument('--native-hub-registry', action='store_true', help='Record the verified packaged Arcana native state registry')
     args = parser.parse_args()
+    if args.native_hub_registry and args.jar_sha256 is None:
+        parser.error('The registry observer requires an independent --jar-sha256 pin.')
     release, log = args.jar.resolve(strict=True), args.log.resolve()
     if log.exists():
         parser.error('The log path already exists.')
@@ -98,6 +101,7 @@ def main():
         argfile = work_dir / 'server.args'
         write_args(argfile, ['-Xms256M', '-Xmx1800M', '--enable-native-access=ALL-UNNAMED', '-Duser.language=en',
                              '-Dfile.encoding=UTF-8', '-Dfabric-api.gametest', '-Dfabric.gameJarPath=' + COMMON.as_posix(),
+                             *(['-Darcana.hub.native.registry=true'] if args.native_hub_registry else []),
                              '-Djava.net.useSystemProxies=false', '-Dminecraft.api.discovery.host=http://127.0.0.1:1',
                              '-classpath', ';'.join(p.as_posix() for p in (COMMON, *base)),
                              'net.fabricmc.loader.impl.launch.knot.KnotServer', 'nogui'])

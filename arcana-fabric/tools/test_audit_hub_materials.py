@@ -1,11 +1,12 @@
 """Tests for audit_hub_materials. Run directly with python -IB."""
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stdout
 from copy import deepcopy
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import struct
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -13,6 +14,7 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit_hub_materials as audit
+import inventory_hub_materials as materials
 
 
 def png(rgba=(20, 40, 60, 255), indexed=False, interlaced=False):
@@ -381,6 +383,139 @@ class LegacyBinding(unittest.TestCase):
         with patch.dict(case, {'normalized_snbt': case['normalized_snbt'][:-2] + ',distance:"7"}}'}):
             with self.assertRaisesRegex(ValueError, 'Invalid native normalized SNBT property'):
                 self.bind()
+
+
+class WorkflowSnapshot(unittest.TestCase):
+    def setUp(self):
+        workspace = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        build = workspace / 'arcana-fabric' / 'build'
+        build.mkdir(parents=True)
+        self.world = workspace / 'fabric-hub-material-run-test_01' / 'world'
+        self.world.mkdir(parents=True)
+        (self.world.parent / materials.WORKFLOW_MARKER).write_bytes(materials.WORKFLOW_MARKER_BYTES)
+        self.inventory_path = build / 'hub-material-inventory-test.json'
+        self.registry_path = build / 'hub-material-registry-test.json'
+        self.output = build / 'hub-material-audit-test.json'
+        self.pack, self.client = workspace / 'overlay.zip', workspace / 'client.jar'
+        with ZipFile(self.pack, 'w') as pack:
+            pack.writestr(sprite('block/fixture'), png((120, 0, 0, 255)))
+        torch = 'minecraft:wall_torch'
+        self.torch_state = torch + '[facing=north]'
+        registry = {'schema': 'arcana-vanilla-block-states-v1', 'minecraft': '26.3', 'data_version': 5023,
+                    'state_count': 2, 'blocks': {name: {'states': [state], 'default_state': state}
+                    for name, state in [('minecraft:short_grass', 'minecraft:short_grass'), (torch, self.torch_state)]}}
+        self.registry_path.write_bytes(doc(registry))
+        with ZipFile(self.client, 'w') as client:
+            for key, payload in (atlases() | {member('blockstates', name): doc({'variants': {'': variant('fixture')}})
+                    for name in ('short_grass', 'wall_torch')} | {
+                    member('models', 'block/fixture'): doc(model('block/fixture')),
+                    sprite('block/fixture'): png()}).items():
+                client.writestr(key, payload)
+        self.enterContext(patch.object(materials, 'WORKSPACE', workspace))
+        self.enterContext(patch.multiple(audit, BUILD=build, PACK=self.pack, CLIENT=self.client,
+                                         PACK_SHA=audit.hash_bytes(self.pack.read_bytes()),
+                                         CLIENT_SHA=audit.hash_bytes(self.client.read_bytes())))
+        self.enterContext(redirect_stdout(StringIO()))
+        self.inventory = {'schema': materials.SCHEMA, 'complete': True, 'read_errors': [], 'sha256_verified_pre_post': True,
+                          'world': self.world.as_posix(), 'world_role': materials.WORKFLOW_WORLD_ROLE,
+                          'dimension': materials.DIMENSION, 'regions': {}, 'states': {}, 'occupied_state_count': 0,
+                          'stored_cells': 0, 'cells_by_data_version': {}}
+        self.add('minecraft:grass', '2578', self.compound('Name', 'minecraft:grass', None, [], 2))
+        self.add('minecraft:grass', '5023', {'encoding': 'string', 'text': 'minecraft:grass', 'cells': 3})
+        self.add(torch, '5023', {'encoding': 'string', 'text': torch, 'cells': 4})
+        self.add(torch, '2578', self.compound('Name', torch, None, [], 5))
+        self.add(self.torch_state, '5023', {'encoding': 'wrapped_string', 'text': self.torch_state, 'cells': 6},
+                 self.compound('id', torch, 'properties', [['facing', 'north']], 7))
+        self.add(self.torch_state, '2578', self.compound('Name', torch, 'Properties', [['facing', 'north']], 8))
+        self.add(self.torch_state, '2580', self.compound('id', torch, 'properties', [['facing', 'north']], 9))
+        self.add('minecraft:short_grass', '5023', self.compound('Name', 'minecraft:short_grass', None, [], 10),
+                 {'encoding': 'string', 'text': 'minecraft:short_grass', 'cells': 11})
+
+    def compound(self, key, name, props_key, props, cells):
+        return {'encoding': 'compound', 'name_key': key, 'name': name, 'properties_key': props_key,
+                'properties': props, 'cells': cells}
+
+    def add(self, key, dv, *forms):
+        pos = [1, 2, 3]
+        cells = sum(f['cells'] for f in forms)
+        states = self.inventory['states']
+        row = states.setdefault(key, {'cells': 0, 'example': pos, 'by_version': {}})
+        row['cells'] += cells
+        row['by_version'][dv] = {'cells': cells, 'example': pos, 'raw_forms': [f | {'example': pos} for f in forms]}
+        self.inventory['occupied_state_count'] = len(states)
+        self.inventory['stored_cells'] += cells
+        totals = self.inventory['cells_by_data_version']
+        totals[dv] = totals.get(dv, 0) + cells
+
+    def run_snapshot(self, **overrides):
+        raw = doc(self.inventory)
+        self.inventory_path.write_bytes(raw)
+        kwargs = {'snapshot_world': self.world, 'snapshot_inventory_sha256': audit.hash_bytes(raw)}
+        return audit.run(self.inventory_path, self.registry_path, self.output, **(kwargs | overrides))
+
+    def test_audits_fresh_current_and_old_typed_forms_without_guessing(self):
+        report = self.run_snapshot()
+        self.assertEqual(self.output.read_bytes(), audit.dump(report))
+        self.assertEqual(report['basis']['world'], self.world.as_posix())
+        self.assertEqual(report['basis']['world_role'], materials.WORKFLOW_WORLD_ROLE)
+        self.assertEqual(report['basis']['inventory_kind'], 'hub-material-workflow-candidate')
+        self.assertFalse(report['scope']['migration_authorized'])
+        self.assertFalse(report['scope']['full_chunk_upgrade_proven'])
+        self.assertFalse(report['scope']['promotion_authorized'])
+        self.assertEqual(report['summary']['residue']['cells'], 65)
+        self.assertEqual(report['summary']['residue']['changed_cells'], 27)
+        self.assertEqual(report['summary']['residue']['unresolved_cells'], 38)
+        states = report['raw_states']
+        self.assertIn('LegacyBlockRenameFix 3692', states['minecraft:grass']['by_version']['2578']['reason'])
+        self.assertIn('requires fresh native legacy normalization evidence', states['minecraft:wall_torch']['by_version']['2578']['reason'])
+        self.assertIn('expected only legacy forms', states[self.torch_state]['by_version']['2580']['reason'])
+        self.assertIn('expected only current forms', states['minecraft:short_grass']['by_version']['5023']['reason'])
+        self.assertEqual(report['states'][self.torch_state]['cells'], 25)
+        before = self.output.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'fresh report'):
+            self.run_snapshot()
+        self.assertEqual(self.output.read_bytes(), before)
+
+    def test_requires_role_canonical_world_exact_inventory_and_pinned_archives(self):
+        with self.assertRaisesRegex(ValueError, 'supplied together'):
+            self.run_snapshot(snapshot_inventory_sha256=None)
+        with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+            self.run_snapshot(snapshot_inventory_sha256='0' * 64)
+        with self.assertRaisesRegex(ValueError, 'reuse historical counts'):
+            self.run_snapshot(historical=True)
+        with self.assertRaisesRegex(ValueError, 'archived legacy evidence'):
+            self.run_snapshot(legacy_requests=self.inventory_path, legacy_evidence=self.inventory_path)
+        with self.assertRaisesRegex(ValueError, 'explicit snapshot world'):
+            audit.run(self.inventory_path, self.registry_path, self.output)
+        with self.assertRaisesRegex(ValueError, 'canonical isolated'):
+            self.run_snapshot(snapshot_world=self.world.parent / '..' / self.world.parent.name / 'world')
+        with patch.dict(self.inventory, {'world': self.world.parent.as_posix() + '/./world'}):
+            with self.assertRaisesRegex(ValueError, 'exact canonical workflow snapshot world'):
+                self.run_snapshot()
+        with patch.dict(self.inventory, {'world_role': materials.QA_WORLD_ROLE}):
+            with self.assertRaisesRegex(ValueError, 'world role'):
+                self.run_snapshot()
+        outside = self.world / self.output.name
+        with patch.object(self, 'output', outside):
+            with self.assertRaisesRegex(ValueError, 'under audit build directory'):
+                self.run_snapshot()
+        self.assertFalse(outside.exists())
+        for field in ('PACK_SHA', 'CLIENT_SHA'):
+            with self.subTest(field=field), patch.object(audit, field, '0' * 64):
+                with self.assertRaisesRegex(ValueError, 'Canonical archive SHA-256 mismatch'):
+                    self.run_snapshot()
+        self.assertFalse(self.output.exists())
+
+    def test_missing_or_inconsistent_typed_evidence_never_publishes(self):
+        part = self.inventory['states'][self.torch_state]['by_version']['5023']
+        with patch.dict(part):
+            del part['raw_forms']
+            with self.assertRaisesRegex(ValueError, 'requires typed raw forms'):
+                self.run_snapshot()
+        with patch.dict(part['raw_forms'][0], {'text': 'minecraft:short_grass'}):
+            with self.assertRaisesRegex(ValueError, 'does not match its canonical state'):
+                self.run_snapshot()
+        self.assertFalse(self.output.exists())
 
 
 if __name__ == '__main__':

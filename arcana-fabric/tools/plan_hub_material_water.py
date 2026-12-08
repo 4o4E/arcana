@@ -326,7 +326,7 @@ def transform(payload, position, external, observed, outcomes):
                 row['retained'][reason] += cells
                 continue
             if guards is None:
-                guards = protected_cells(*position, chunk.fields)
+                guards = protected_cells(*position, chunk.fields, native_ticks=True)
             blocked = {}
             for at, entries in guards.get(sy, {}).items():
                 if index_at(section.packed, len(old), section.padded, at) != i:

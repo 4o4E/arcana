@@ -26,6 +26,12 @@ SCHEMA = 'arcana-hub-materials-inventory-v1'
 DIMENSION = 'minecraft:witchcraft_and_wizardry'
 REGION_SUBPATH = Path('dimensions/minecraft/witchcraft_and_wizardry/region')
 QA_WORLD = Path('E:/MCharry/fabric-hub16-reopen-ddq1lyax/world')
+QA_WORLD_ROLE = 'verified_post_1_6_qa_reopen'
+WORKFLOW_WORLD_ROLE = 'hub_material_workflow_candidate'
+WORKSPACE = Path(__file__).resolve().parents[2]
+WORKFLOW_DIRECTORY = re.compile(r'fabric-hub-material-run-[a-z0-9_]+\Z')
+WORKFLOW_MARKER = '.arcana-hub-material-workflow'
+WORKFLOW_MARKER_BYTES = b'arcana-hub-material-workflow-v1\n'
 OUTPUT = BUILD / 'hub-materials-inventory.json'
 EXTERNAL = re.compile(r'c\.(-?\d+)\.(-?\d+)\.mcc\Z')
 NO_STATE_FIELDS = {b'Y', b'y', b'BlockLight', b'SkyLight', b'block_light', b'sky_light', b'biomes'}
@@ -46,6 +52,29 @@ def validate_qa_world():
     for directory in (*reversed(world.parents), world):
         independent(directory, directory=True)
     return world
+
+
+def validate_workflow_world(world):
+    """Check an orchestrator-marked isolated copy; the caller holds its lock and pins."""
+    world = Path(world)
+    if (not world.is_absolute() or world.name != 'world' or world.parent.parent != WORKSPACE
+            or not WORKFLOW_DIRECTORY.fullmatch(world.parent.name)):
+        raise ValueError(f'expected a canonical isolated Hub material workflow world: {world}')
+    for directory in (*reversed(world.parents), world):
+        independent(directory, directory=True)
+    resolved = world.resolve(strict=True)
+    if world.as_posix() != resolved.as_posix():
+        raise ValueError(f'expected canonical spelling of Hub material workflow world: {world}')
+    marker = world.parent / WORKFLOW_MARKER
+    signature = file_signature(independent(marker))
+    with marker.open('rb') as stream:
+        if (file_signature(os.fstat(stream.fileno())) != signature
+                or stream.read(len(WORKFLOW_MARKER_BYTES) + 1) != WORKFLOW_MARKER_BYTES
+                or file_signature(os.fstat(stream.fileno())) != signature):
+            raise ValueError(f'incorrect or changed Hub material workflow marker: {marker}')
+    if file_signature(independent(marker)) != signature:
+        raise ValueError(f'changed Hub material workflow marker: {marker}')
+    return resolved
 
 
 def region_directory(world):
@@ -254,9 +283,14 @@ class RawObserver:
         return self.states
 
 
-def scan_materials(world):
-    """Read a known copy and return detailed counts; diagnostics are never success."""
-    world = world.absolute()
+def scan_materials(world, *, world_role=QA_WORLD_ROLE):
+    """Read a known copy; the workflow caller must hold its isolation lock and pins."""
+    if world_role == WORKFLOW_WORLD_ROLE:
+        world = validate_workflow_world(world)
+    elif world_role == QA_WORLD_ROLE:
+        world = world.absolute()
+    else:
+        raise ValueError(f'unsupported Hub material inventory world role: {world_role!r}')
     directory = region_directory(world)
     before = anvil_snapshot(directory)
     references = {}
@@ -284,7 +318,7 @@ def scan_materials(world):
     sidecars = defaultdict(list)
     for name, region in references.items():
         sidecars[region].append(name)
-    return {'schema': SCHEMA, 'world': world.as_posix(), 'world_role': 'verified_post_1_6_qa_reopen',
+    return {'schema': SCHEMA, 'world': world.as_posix(), 'world_role': world_role,
             'dimension': DIMENSION, 'complete': not errors,
             'sha256_verified_pre_post': before == after, 'read_errors': errors,
             'regions': {name: dict(before[name], **{k: v for k, v in by_region.get(name, {}).items()

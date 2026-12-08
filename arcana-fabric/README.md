@@ -5,7 +5,7 @@ Arcana 的魔杖和法术系统从 Paper 0.3.13 迁移到 Minecraft Java **26.3 
 ## 安装
 
 - 客户端及 Fabric 服务端均使用 **Java 25**、Minecraft **26.3**、Fabric Loader **0.20.1** 或同版本游戏可用的更新 Loader。
-- 从 [GitHub Release](https://github.com/4o4E/arcana/releases/latest) 获取同版本客户端 `.mrpack` 和服务端 ZIP。手动安装时，客户端和服务端的 `mods/` 都要放同版本 Arcana Jar 与 `fabric-api-0.167.0+26.3.jar`。
+- 将同版本 Arcana（`arcana-1.7.1.jar`）和 `fabric-api-0.167.0+26.3.jar` 放到双方的 `mods/`。不要把模组放到 Paper 的 `plugins/`，也不需要同时加载旧 Paper 资源包。
 - 两个创造栏分别是 **Arcana**（魔杖、法术卷轴、学院装备、扫帚及练习木桩生成蛋等）和 **Arcana 装饰**（桌、椅、长凳、公告板、广告牌等）。装饰可用独立 `arcana:` ID 放置，不会替换原版道具。Paper 主城的装饰可在离线世界副本中迁移为原生装饰实体，原存档和 Paper 的玩家技能数据不改动。
 
 ## 操作
@@ -18,8 +18,8 @@ Arcana 的魔杖和法术系统从 Paper 0.3.13 迁移到 Minecraft Java **26.3 
 | 学习法术 | 使用对应卷轴；再次学习可升级。管理员也可用 `/arcana unlock <法术ID> [玩家] [等级]`。 |
 | 普通攻击 | 持杖左键打出四连。前三段动作固定，第四段随机转身或用杖尖画圈，两种收招都在同一时点发射。普攻优先消去相向飞来的敌方普攻，不会触发法术对波。 |
 | 持续法术 | 使用后按右键引导、松开右键停止。漂浮引导时可用滚轮调整距离。 |
-| 统统石化 | 目标原地禁锢，原外观上覆盖半透明圆石纹理；自然解除后恢复原外观。粉身碎骨仍能击碎目标。 |
-| QTE 对波 | 双方每轮看到同一个方向键 **↑ → ↓ ←**，在 3 秒内反复按下并松开。边框会对正确按下作出反馈，外圈只显示本轮剩余时间，不显示胜负推进。有效次数多的一方推进，平手不推进；长按不会加分。 |
+| 统统石化 | 石化从脚向上蔓延，保留原模型和皮肤细节。粉身碎骨命中石化目标后会生成翻滚、反弹的立体碎片，约 10 秒后消失。 |
+| QTE 对波 | 双方每轮看到同一个方向键 **↑ → ↓ ←**，在 3 秒内反复按下并松开。每次有效按下提示键，光束交点立即向对手推进一步。对手按对会推回一步，换键时保留当前位置。推到末端获胜，长按只算一次。边框提示按键，外圈显示本轮剩余时间。 |
 | 测试木桩 | 可用生成蛋，或管理员执行 `/arcana testnpc spawn`（按执行时的朝向生成）。`status`、`pause`、`resume`、`remove` 操作附近的木桩。木桩默认沿固定方向每约 5 秒施放一级阿瓦达。 |
 | Arcana 装饰家具 | 工作桌是装饰块，右键不打开合成。右键可坐的座面入座；原版工作台保持正常合成。 |
 | 骑扫帚 | 对地面使用扫帚放置，右键上车；前进随视角俯仰、跳跃键上升，潜行下车。对本人未载人的扫帚潜行右键可收回。对扫帚架使用扫帚可停放，空手右键取回。扫帚飞来会尝试把 48 格内最近的合格扫帚召至身边。 |
@@ -27,7 +27,9 @@ Arcana 的魔杖和法术系统从 Paper 0.3.13 迁移到 Minecraft Java **26.3 
 
 ## 构建及本地测试
 
-在 `arcana-fabric/` 下用 Java 25 执行 `.\gradlew.bat build`（其它系统使用 `bash ./gradlew build`），成品在 `build/libs/`。`check` 会验证法术书交互、成品内图标，以及法术表、存档、连段、弹道和 QTE。构建默认不安装；只有通过 `-PclientModsDir` 指定本机实例的 `mods/` 目录时，才在验证后安装并将旧版备份到实例的 `mod-backups/`。装饰来源是只读的 Paper 世界及 Arcana Resources 1.13.3；导入脚本在 `tools/`，只在需要重新生成资产时运行。
+在 `arcana-fabric/` 下用 Java 25 执行 `.\gradlew.bat build`（其它系统使用 `bash ./gradlew build`），成品在 `build/libs/`。通过 `-PclientModsDir` 指定实例的 `mods/` 后，构建会在验证通过时安装并备份旧版。主城资源从仓库内的 `gradle/hub-archive/arcana-hub.zip` 打包。需要用原始资源重新生成时，在配置好本地输入的工作区运行 `buildHubArchive`。
+
+运行 `runProductionGameTests` 可在 `build/game-test-run/` 中用正式 JAR 执行独立的 Fabric GameTests。
 
 法术书和轮盘共用的 44 张图标与书页装帧是独立的客户端资源。修改 `tools/spellbook_sources/` 或装帧生成器后可运行 `python -I tools/make_spellbook_art.py` 重新生成，用 `--check` 校对生成结果。
 

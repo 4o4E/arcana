@@ -448,9 +448,9 @@ def current_wire(data, section, position):
     return b'palette' in nested and b'BlockStates' not in nested
 
 
-def guards_for(data, position):
+def guards_for(data, position, *, native_ticks=False):
     try:
-        return protected_cells(*position, data.fields)
+        return protected_cells(*position, data.fields, native_ticks=native_ticks)
     except IO_ERRORS:
         # Imported saves can contain malformed cross-chunk tick records; this
         # chunk is diagnostically readable, but nothing in it is safe to edit.

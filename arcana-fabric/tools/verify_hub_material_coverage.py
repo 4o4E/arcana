@@ -39,6 +39,17 @@ def is_sha(value):
     return isinstance(value, str) and SHA.fullmatch(value) is not None
 
 
+def material_status(audit, row):
+    status = row.get('status')
+    if status == 'native-render':
+        exact = audit['states'][row['canonical_state']]
+        proof = audit['proofs'][exact['proof']]
+        if (proof['static_status'] == 'unchanged' and proof['native_direct_touch'] is False
+                and proof['native_direct_unresolved'] is False):
+            return 'unchanged'
+    return status
+
+
 def check(audit, inventory, pack_digest, inventory_digest, audit_digest, native=None, jar_digest=None):
     if audit.get('schema') != 'arcana-hub-material-audit-v1' or inventory.get('dimension') != HUB:
         raise ValueError('Expected a full Arcana material audit of the Hub dimension.')
@@ -95,7 +106,7 @@ def check(audit, inventory, pack_digest, inventory_digest, audit_digest, native=
         elif state not in AIR:
             # Same-id stateful render dependencies need a positively unchanged
             # result. Unknown, fallback, and native-render-only aren't passes.
-            pending = sum(row['cells'] for row in by_version.values() if row.get('status') != 'unchanged')
+            pending = sum(row['cells'] for row in by_version.values() if material_status(audit, row) != 'unchanged')
             vanilla_unsettled += pending
             if pending and len(examples) < 8:
                 examples.append({'state': state, 'cells': pending, 'example': observed.get('example')})

@@ -1,6 +1,7 @@
 package dev.mcharry.arcana.decor.material.surface;
 
 import com.google.gson.JsonParser;
+import dev.mcharry.arcana.decor.material.surface.mixin.SnowyBlockInvoker;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -66,6 +67,7 @@ public final class HubMaterialSurfaces {
             Map.entry(Blocks.ICE, IceBlock::new),
             Map.entry(Blocks.MELON, Block::new),
             Map.entry(Blocks.PACKED_ICE, Block::new),
+            Map.entry(Blocks.PODZOL, SnowyBlockInvoker::arcana$create),
             Map.entry(Blocks.POLISHED_GRANITE, Block::new),
             Map.entry(Blocks.RED_MUSHROOM_BLOCK, HugeMushroomBlock::new),
             Map.entry(Blocks.SEA_LANTERN, Block::new),

@@ -505,7 +505,7 @@ def load_map(path):
     return rules, kept, hashlib.sha256(raw).hexdigest()
 
 
-def guarded_positions(cx, cz, fields):
+def guarded_positions(cx, cz, fields, *, native_ticks=False):
     """Read only stored entities and pending ticks; keys use the plan's cell order."""
     guards = defaultdict(lambda: defaultdict(list))
     for kind, keys in (
@@ -517,6 +517,10 @@ def guarded_positions(cx, cz, fields):
             entry = compound(tag)
             x, y, z = (integer(entry.get(c)) for c in (b'x', b'y', b'z'))
             if (x // 16, z // 16) != (cx, cz):
+                # SerializableChunkData filters current saved tick lists by owner chunk.
+                # Keep the record bytes in the chunk; it cannot guard a local cell.
+                if native_ticks and kind in ('block_tick', 'fluid_tick') and keys[0] in fields:
+                    continue
                 raise ValueError(f'{kind} at {(x, y, z)} does not belong to chunk {(cx, cz)}')
             ref = entry.get(b'id' if kind == 'block_entity' else b'i')
             ident = ref.value() if ref is not None and ref.kind == 8 else None
