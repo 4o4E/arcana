@@ -27,4 +27,4 @@ python storybook/encode_spells.py <录制输出目录> --out storybook/build/pub
 
 ## 发布录像
 
-新版本只发布 `spell-<id>-<视角>.mp4`（960×540、24 fps）。把附件公共目录填到 [`catalog.json`](catalog.json) 的 `spellAssets`，在 `spells` 中列出已录制的法术 ID。关键场景按 [`scenes.json`](scenes.json) 维护说明，录像在 `scenes` 登记，每个视角直接填写 MP4 地址。只在 `entryChanges` 记录该版本的条目变化：使用场景 ID 或 `spell-<法术ID>`，未变更的条目不填。Git 只保留代码、说明和实录索引，媒体放在 GitHub Release。
+新版本只发布 `spell-<id>-<视角>.mp4`（960×540、24 fps）。把附件公共目录填到 [`catalog.json`](catalog.json) 的 `spellAssets`，在 `spells` 中列出已录制的法术 ID。关键场景按 [`scenes.json`](scenes.json) 维护说明，录像在 `scenes` 登记，每个视角直接填写 MP4 地址。 单段多镜头场景在 `scenes.json` 中设置 `"view": "overview"`，并填写 `overview` 的 MP4 地址。只在 `entryChanges` 记录该版本的条目变化：使用场景 ID 或 `spell-<法术ID>`，未变更的条目不填。Git 只保留代码、说明和实录索引，媒体放在 GitHub Release。

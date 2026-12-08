@@ -54,21 +54,22 @@ def version_label(release):
     return f'Fabric {release["version"]}' + (' · 里程碑' if release['milestone'] else '')
 
 
-def comparison(route, title, description, releases, recordings, kind):
+def comparison(route, title, description, releases, recordings, kind, views=VIEWS):
+    columns = len(views)
     bodies = []
     for release, (note, take) in zip(releases, recordings, strict=True):
         version = release['version']
         change = f'<p>{escape(note)}</p>' if note else ''
-        bodies.append(f'<tbody data-version="{version}" hidden><tr><th colspan="2" scope="rowgroup">'
+        bodies.append(f'<tbody data-version="{version}" hidden><tr><th colspan="{columns}" scope="rowgroup">'
                       f'<strong>{version_label(release)}</strong>{change}</th></tr><tr>')
         if take is None:
-            bodies.append(f'<td class="missing" colspan="2">该版本未发布此{kind}的实录。</td>')
+            bodies.append(f'<td class="missing" colspan="{columns}">该版本未发布此{kind}的实录。</td>')
         else:
-            for view, name in VIEWS:
+            for view, name in views:
                 media = render_media(take[view], name, version)
                 bodies.append(f'<td data-view="{view}">{media}</td>')
         bodies.append('</tr></tbody>')
-    headings = ''.join(f'<th scope="col">{name}</th>' for _, name in VIEWS)
+    headings = ''.join(f'<th scope="col">{name}</th>' for _, name in views)
     empty = '请选择要对比的版本。' if releases else '暂无发行实录。'
     return (f'<article id="{route}" data-take data-title="{escape(title, quote=True)}" hidden><template>'
             f'<div>{description}<div class="table-wrap"><table aria-label="{escape(title, quote=True)}版本对比">'
@@ -85,7 +86,8 @@ def scene_comparison(scene, releases):
     for release in releases:
         take = release['scenes'].get(sid)
         recordings.append((release.get('entryChanges', {}).get(sid), take))
-    return comparison(sid, scene['title'], summary, releases, recordings, '场景')
+    views = (('overview', '场景实录'),) if scene.get('view') == 'overview' else VIEWS
+    return comparison(sid, scene['title'], summary, releases, recordings, '场景', views)
 
 
 def spell_views(release, key):
@@ -104,7 +106,7 @@ def spell_comparison(sid, spell, releases):
     return comparison(f'spell-{sid}', spell['name'], description, releases, recordings, '法术')
 
 
-def render_changes(releases):
+def render_changes(releases, scenes):
     entries = []
     for i, release in enumerate(releases):
         changes = release.get('changes', [])
@@ -116,7 +118,9 @@ def render_changes(releases):
             comparison = (f'<p><a href="https://github.com/4o4E/arcana/compare/{before}...{after}">'
                           '查看源码差异</a></p>')
         items = ''.join(f'<li>{escape(change)}</li>' for change in changes)
-        entries.append(f'<h3>Fabric {release["version"]}</h3><ul>{items}</ul>{comparison}')
+        recordings = [(scene['id'], scene['title']) for scene in scenes if scene['id'] in release['scenes']]
+        footage = entry_list(recordings) if recordings else ''
+        entries.append(f'<h3>Fabric {release["version"]}</h3><ul>{items}</ul>{footage}{comparison}')
     return (('<section id="changes" data-route-section="版本变化" hidden><h2>版本变化</h2>'
              + ''.join(entries) + '</section>') if entries else '')
 
@@ -157,7 +161,7 @@ def build(out, catalog):
             raise ValueError(f'{release["version"]}: no release content or unknown scene or spell ID')
         filmed_spells.update(footage)
 
-    changes_html = render_changes(releases)
+    changes_html = render_changes(releases, scenes)
     changes_link = entry_list([('changes', '版本变化')]) if changes_html else ''
     controls = ''.join(f'<label><input type="checkbox" value="{r["version"]}"{" checked" if i < 2 else ""}>{r["version"]}</label>'
                        for i, r in enumerate(releases))

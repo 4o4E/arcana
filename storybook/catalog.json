@@ -1,5 +1,24 @@
 [
   {
+    "version": "1.7.9",
+    "commit": "05fb1586dfd668e8b8c4948a10a3733819d25e54",
+    "milestone": false,
+    "changes": [
+      "统统石化从脚向上蔓延，目标逐渐变成灰白石像，原模型与皮肤上的五官、衣纹和花纹仍可辨认。",
+      "粉身碎骨生成会翻滚和反弹的立体石块。碎片约 10 秒后消失，体型越大的目标碎片越多、越大，飞得越远。"
+    ],
+    "entryChanges": {
+      "spell-petrificus_totalus": "石化从脚向上蔓延，保留玩家与怪物的原模型和皮肤细节。",
+      "spell-reducto": "击碎石像后迸出会翻滚、撞地反弹的立体碎片。",
+      "petrification-shatter": "先展示玩家石化及解除，再展示尸壳和劫掠兽碎裂。"
+    },
+    "scenes": {
+      "petrification-shatter": {
+        "overview": "https://github.com/4o4E/arcana/releases/download/storybook-v1.7.9/arcana-1.7.9-petrification.mp4"
+      }
+    }
+  },
+  {
     "version": "1.7.1",
     "commit": "81bcb3a32d7f4859488a7b8294aec6ddafc18bd2",
     "milestone": false,
@@ -125,7 +144,7 @@
   {
     "version": "0.0.1",
     "commit": "6033eb61124f37219877e9b455461bf9a65ec19d",
-    "milestone": false,
+    "milestone": true,
     "spellAssets": "https://github.com/4o4E/arcana/releases/download/v0.0.1/",
     "scenes": {
       "wheel-cast": {
