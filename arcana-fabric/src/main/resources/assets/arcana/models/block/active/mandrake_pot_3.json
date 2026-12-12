@@ -1,0 +1,245 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/moss_block",
+    "pot": "minecraft:block/terracotta",
+    "rim": "minecraft:block/red_terracotta",
+    "soil": "minecraft:block/rooted_dirt",
+    "leaf": "minecraft:block/moss_block",
+    "fresh": "minecraft:block/lime_terracotta",
+    "bark": "minecraft:block/oak_log",
+    "dark": "minecraft:block/dark_oak_log",
+    "root": "minecraft:block/stripped_birch_log",
+    "eye": "minecraft:block/black_concrete",
+    "fang": "minecraft:block/bone_block_side",
+    "bloom": "minecraft:block/pink_wool",
+    "pod": "minecraft:block/lime_wool",
+    "mark": "minecraft:block/honeycomb_block"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        5,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#pot"
+        },
+        "down": {
+          "texture": "#pot"
+        },
+        "north": {
+          "texture": "#pot"
+        },
+        "south": {
+          "texture": "#pot"
+        },
+        "east": {
+          "texture": "#pot"
+        },
+        "west": {
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        4,
+        3
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        6,
+        4
+      ],
+      "to": [
+        12,
+        6.3,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#soil"
+        },
+        "down": {
+          "texture": "#soil"
+        },
+        "north": {
+          "texture": "#soil"
+        },
+        "south": {
+          "texture": "#soil"
+        },
+        "east": {
+          "texture": "#soil"
+        },
+        "west": {
+          "texture": "#soil"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "to": [
+        10,
+        7,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#root"
+        },
+        "down": {
+          "texture": "#root"
+        },
+        "north": {
+          "texture": "#root"
+        },
+        "south": {
+          "texture": "#root"
+        },
+        "east": {
+          "texture": "#root"
+        },
+        "west": {
+          "texture": "#root"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        7,
+        7
+      ],
+      "to": [
+        8,
+        8,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fresh"
+        },
+        "down": {
+          "texture": "#fresh"
+        },
+        "north": {
+          "texture": "#fresh"
+        },
+        "south": {
+          "texture": "#fresh"
+        },
+        "east": {
+          "texture": "#fresh"
+        },
+        "west": {
+          "texture": "#fresh"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        7,
+        6
+      ],
+      "to": [
+        13,
+        9,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        },
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        7,
+        8
+      ],
+      "to": [
+        9,
+        10,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        },
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        }
+      }
+    }
+  ]
+}

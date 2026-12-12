@@ -29,7 +29,23 @@
       "dev.mcharry.arcana.travel.FlooAtlasGameTests",
       "dev.mcharry.arcana.decor.restored.RestoredTrapdoorGameTests",
       "dev.mcharry.arcana.decor.restored.RestoredMineralGameTests",
-      "dev.mcharry.arcana.decor.restored.RestoredPaletteGameTests"
+      "dev.mcharry.arcana.decor.restored.RestoredPaletteGameTests",
+      "dev.mcharry.arcana.beast.bird.FieldBirdGameTests",
+      "dev.mcharry.arcana.beast.den.DenBeastGameTests",
+      "dev.mcharry.arcana.beast.reserve.ReserveBeastGameTests",
+      "dev.mcharry.arcana.beast.sky.SkyBeastGameTests",
+      "dev.mcharry.arcana.nature.FieldGuideGameTests",
+      "dev.mcharry.arcana.beast.coast.CoastBeastGameTests",
+      "dev.mcharry.arcana.beast.marsh.MarshBeastGameTests",
+      "dev.mcharry.arcana.beast.wood.WoodBeastGameTests",
+      "dev.mcharry.arcana.herb.crop.HerbCropGameTests",
+      "dev.mcharry.arcana.beast.classroom.ClassroomBeastGameTests",
+      "dev.mcharry.arcana.beast.lake.LakeBeastGameTests",
+      "dev.mcharry.arcana.beast.trail.TrailBeastGameTests",
+      "dev.mcharry.arcana.herb.active.ActiveHerbGameTests",
+      "dev.mcharry.arcana.beast.aerie.AerieBeastGameTests",
+      "dev.mcharry.arcana.beast.vale.ValeBeastGameTests",
+      "dev.mcharry.arcana.nature.permit.FieldPermitGameTests"
     ]
   },
   "depends": { "arcana": "*", "fabric-gametest-api-v1": "*" }

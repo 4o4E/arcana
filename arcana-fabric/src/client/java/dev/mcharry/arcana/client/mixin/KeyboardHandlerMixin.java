@@ -3,6 +3,7 @@ package dev.mcharry.arcana.client.mixin;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.mcharry.arcana.client.ArcanaClient;
 import dev.mcharry.arcana.client.effect.PetrifiedView;
+import dev.mcharry.arcana.client.effect.PossessionView;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
@@ -24,6 +25,6 @@ abstract class KeyboardHandlerMixin {
             callback.cancel();
             return;
         }
-        if (ArcanaClient.keyboard(minecraft, window, action, event)) callback.cancel();
+        if (!PossessionView.blocksActions(minecraft) && ArcanaClient.keyboard(minecraft, window, action, event)) callback.cancel();
     }
 }

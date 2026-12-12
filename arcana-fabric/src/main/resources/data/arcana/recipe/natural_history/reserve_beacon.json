@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:redstone",
+    "minecraft:copper_ingot",
+    "minecraft:glass"
+  ],
+  "result": {
+    "id": "arcana:reserve_beacon"
+  }
+}

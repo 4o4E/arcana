@@ -75,6 +75,8 @@ final class SpellFocus {
         SpellEffects.actionBar(player, "已锁定目标 · 按住右键，用视线操控");
     }
 
+    boolean hasLink(ServerPlayer player) { return links.containsKey(player); }
+
     void action(ServerPlayer player, int action) {
         Link link = links.get(player);
         if (link == null) return;

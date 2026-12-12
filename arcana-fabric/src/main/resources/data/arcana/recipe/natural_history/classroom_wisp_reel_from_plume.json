@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:string",
+    "arcana:fwooper_plume"
+  ],
+  "result": {
+    "id": "arcana:classroom_wisp_reel"
+  }
+}

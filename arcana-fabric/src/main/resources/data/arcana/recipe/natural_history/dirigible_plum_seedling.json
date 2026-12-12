@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "arcana:dirigible_plum_seedling"
+  }
+}

@@ -1,6 +1,7 @@
 package dev.mcharry.arcana.client;
 
 import dev.mcharry.arcana.net.ArcanaNet;
+import dev.mcharry.arcana.client.effect.PossessionView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -14,9 +15,12 @@ final class ArcanaHud {
 
     static void draw(Minecraft client, GuiGraphicsExtractor gui, ArcanaNet.State state, ClashPrompt clash) {
         if (client.player == null || !client.player.isAlive()) return;
-        if (state != null && ArcanaClient.holdingWand(client)) {
+        if (PossessionView.active()) {
+            gui.centeredText(client.font, PossessionView.exitHint(), gui.guiWidth() / 2, gui.guiHeight() - 100, 0xFFE1D9FF);
+        }
+        if (state != null && (PossessionView.active() || ArcanaClient.holdingWand(client))) {
             int x = gui.guiWidth() / 2;
-            int y = gui.guiHeight() - 58;
+            int y = gui.guiHeight() - 76;
             double max = Double.isFinite(state.maxMana()) ? Math.max(0, state.maxMana()) : 0;
             double mana = Double.isFinite(state.mana()) ? Math.clamp(state.mana(), 0, max) : 0;
             float progress = max > 0 ? (float) (mana / max) : 0;

@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": ["minecraft:paper", "minecraft:diamond", "minecraft:emerald_block", "minecraft:gold_ingot"],
+  "result": { "id": "arcana:adoption_voucher", "count": 1 }
+}

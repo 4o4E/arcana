@@ -14,7 +14,6 @@ import java.util.Set;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -26,7 +25,6 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.item.ItemStack;
@@ -42,18 +40,21 @@ final class SpellBodies {
     private final Map<LivingEntity, Shape> shapes = new IdentityHashMap<>();
     private final Map<LivingEntity, Stone> stones = new IdentityHashMap<>();
     private final Set<LivingEntity> shattered = Collections.newSetFromMap(new IdentityHashMap<>());
-    private final Map<LivingEntity, Compulsion> controls = new IdentityHashMap<>();
+    final Possessions possessions;
     private final Map<Entity, LivingEntity> aliases = new IdentityHashMap<>();
     private final Set<Entity> proxies = Collections.newSetFromMap(new IdentityHashMap<>());
     private final Set<Mob> restoreAi = Collections.newSetFromMap(new IdentityHashMap<>());
 
-    SpellBodies(ServerLevel level) { this.level = level; }
+    SpellBodies(ServerLevel level) {
+        this.level = level;
+        possessions = new Possessions(level, this);
+    }
 
     boolean isProxy(Entity entity) { return proxies.contains(entity); }
     boolean ownsAiOverride(Mob mob) { return restoreAi.contains(mob); }
     boolean petrified(LivingEntity entity) { var stone = stones.get(entity); return stone != null && stone.until > level.getGameTime(); }
-    boolean compelled(LivingEntity entity) { var control = controls.get(entity); return control != null && control.until > level.getGameTime(); }
-    boolean restrained(LivingEntity entity) { return petrified(entity) || compelled(entity); }
+    boolean compelled(LivingEntity entity) { return possessions.target(entity); }
+    boolean restrained(LivingEntity entity) { return petrified(entity) || possessions.involved(entity); }
     LivingEntity alias(Entity proxy) { return aliases.get(proxy); }
 
     LivingEntity resolve(Entity hit) {
@@ -71,7 +72,7 @@ final class SpellBodies {
     }
 
     boolean stone(LivingEntity target, int ticks) {
-        if (ticks <= 0) return false;
+        if (ticks <= 0 || possessions.involved(target)) return false;
         long until = level.getGameTime() + ticks;
         var old = stones.get(target);
         if (old != null && !old.hitbox.isRemoved()) {
@@ -93,16 +94,10 @@ final class SpellBodies {
         return true;
     }
 
-    boolean compel(LivingEntity caster, LivingEntity target, int rank, int ticks) {
-        if (ticks <= 0 || petrified(target)) return false;
-        controls.put(target, new Compulsion(caster, .43 + (rank - 1) * .012, level.getGameTime() + ticks));
-        immobilize(target);
-        SpellEffects.tell(target, "魂魄出窍 · 正在被操控");
-        return true;
-    }
-
-    private void immobilize(LivingEntity target) {
+    void immobilize(LivingEntity target) {
         target.stopRiding();
+        target.setShiftKeyDown(false);
+        target.setSprinting(false);
         target.fallDistance = 0;
         SpellEffects.velocity(target, Vec3.ZERO);
         if (target instanceof Mob mob) {
@@ -111,13 +106,15 @@ final class SpellBodies {
             if (!mob.isNoAi()) { restoreAi.add(mob); mob.setNoAi(true); }
         }
         if (target instanceof ServerPlayer player) {
+            player.setLastClientInput(net.minecraft.world.entity.player.Input.EMPTY);
+            player.setKnownMovement(Vec3.ZERO);
             Combat.cancelChant(player);
             if (player.isUsingItem()) player.stopUsingItem();
         }
     }
 
     void disguise(LivingEntity target, EntityType<? extends Mob> type, int ticks) {
-        if (ticks <= 0 || petrified(target)) return;
+        if (ticks <= 0 || petrified(target) || possessions.involved(target)) return;
         clearShape(target);
         var proxy = type.create(level, EntitySpawnReason.TRIGGERED);
         if (proxy == null) return;
@@ -126,16 +123,6 @@ final class SpellBodies {
         shapes.put(target, new Shape(proxy, level.getGameTime() + ticks));
         if (!registerProxy(proxy, target)) shapes.remove(target);
         else refreshTracking(target);
-    }
-
-    Mob guardian(Vec3 position, double scale) {
-        var wolf = EntityTypes.WOLF.create(level, EntitySpawnReason.TRIGGERED);
-        if (wolf == null) return null;
-        setupMob(wolf, position);
-        wolf.setGlowingTag(true);
-        wolf.setCustomName(Component.literal("守护神"));
-        wolf.getAttribute(Attributes.SCALE).setBaseValue(scale);
-        return registerProxy(wolf, null) ? wolf : null;
     }
 
     private static void setupMob(Mob mob, Vec3 position) {
@@ -202,20 +189,7 @@ final class SpellBodies {
             target.fallDistance = 0;
         }
         shattered.removeIf(Entity::isRemoved);
-        for (var entry : List.copyOf(controls.entrySet())) {
-            var target = entry.getKey(); var control = entry.getValue();
-            if (!validHere(control.caster) || !SpellEffects.canAffect(control.caster, target) || now >= control.until) { clearControl(target); continue; }
-            if (now % 2 != 0) continue;
-            Vec3 offset = control.caster.position().subtract(target.position()).multiply(1, 0, 1);
-            double distance = offset.length();
-            if (distance <= 1.2) continue;
-            Vec3 step = offset.scale(Math.min(control.step, distance - 1.2) / distance);
-            Vec3 next = target.position().add(step);
-            if (!SpellTerrain.loaded(level, next) || !level.getWorldBorder().isWithinBounds(net.minecraft.core.BlockPos.containing(next))
-                    || !level.noCollision(target, target.getBoundingBox().move(step))) continue;
-            SpellEffects.velocity(target, Vec3.ZERO);
-            move(target, next, (float) Math.toDegrees(Math.atan2(-step.x, step.z)), target.getXRot());
-        }
+        possessions.tick(now);
         proxies.removeIf(entity -> {
             if (!entity.isRemoved()) return false;
             aliases.remove(entity);
@@ -244,11 +218,17 @@ final class SpellBodies {
 
     private boolean validHere(LivingEntity entity) { return SpellEffects.valid(entity) && entity.level() == level; }
 
-    void clear(LivingEntity target) { clearShape(target); clearStone(target); clearControl(target); }
+    void clear(LivingEntity target) { possessions.clear(target); clearShape(target); clearStone(target); }
 
-    private void clearShape(LivingEntity target) {
+    void clearShape(LivingEntity target) {
         Shape shape = shapes.remove(target);
         if (shape != null) { removeProxy(shape.mob); refreshTracking(target); }
+    }
+
+    boolean cureStone(LivingEntity target) {
+        if (!petrified(target)) return false;
+        clearStone(target);
+        return true;
     }
 
     private void clearStone(LivingEntity target) {
@@ -260,8 +240,7 @@ final class SpellBodies {
         }
     }
 
-    private void clearControl(LivingEntity target) { if (controls.remove(target) != null) restoreAi(target); }
-    private void restoreAi(LivingEntity target) { if (target instanceof Mob mob && restoreAi.remove(mob)) mob.setNoAi(false); }
+    void restoreAi(LivingEntity target) { if (target instanceof Mob mob && restoreAi.remove(mob)) mob.setNoAi(false); }
 
     private void refreshTracking(Entity entity) {
         if (entity.isRemoved()) return;
@@ -272,7 +251,7 @@ final class SpellBodies {
     void shutdown() {
         for (var target : List.copyOf(stones.keySet())) clearStone(target);
         for (var target : List.copyOf(shapes.keySet())) clearShape(target);
-        for (var target : List.copyOf(controls.keySet())) clearControl(target);
+        possessions.shutdown();
         for (var proxy : List.copyOf(proxies)) removeProxy(proxy);
         shattered.clear();
     }
@@ -290,5 +269,4 @@ final class SpellBodies {
             this.until = until;
         }
     }
-    private record Compulsion(LivingEntity caster, double step, long until) {}
 }

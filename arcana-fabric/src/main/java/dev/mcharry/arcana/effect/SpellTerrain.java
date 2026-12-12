@@ -73,11 +73,11 @@ public final class SpellTerrain {
             var e = SpellEffects.existing(level);
             if (e != null) e.terrain.unload(chunk);
         });
-        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, entity) -> !SpellEffects.compelled(player) && !temporary(level, pos));
-        UseItemCallback.EVENT.register((player, level, hand) -> SpellEffects.compelled(player) ? InteractionResult.FAIL : InteractionResult.PASS);
-        UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> SpellEffects.compelled(player) ? InteractionResult.FAIL : InteractionResult.PASS);
+        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, entity) -> !SpellEffects.actionsLocked(player) && !temporary(level, pos));
+        UseItemCallback.EVENT.register((player, level, hand) -> SpellEffects.actionsLocked(player) ? InteractionResult.FAIL : InteractionResult.PASS);
+        UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> SpellEffects.actionsLocked(player) ? InteractionResult.FAIL : InteractionResult.PASS);
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> player instanceof ServerPlayer serverPlayer
-                && (SpellEffects.compelled(serverPlayer) || temporary(level, hit.getBlockPos())
+                && (SpellEffects.actionsLocked(serverPlayer) || temporary(level, hit.getBlockPos())
                 || temporary(level, hit.getBlockPos().relative(hit.getDirection()))) ? InteractionResult.FAIL : InteractionResult.PASS);
     }
 

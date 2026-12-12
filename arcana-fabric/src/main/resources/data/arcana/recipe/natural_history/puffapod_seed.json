@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:pink_petals",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "arcana:puffapod_seed"
+  }
+}

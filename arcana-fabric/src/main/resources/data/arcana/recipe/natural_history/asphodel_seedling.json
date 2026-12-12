@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:white_tulip"
+  ],
+  "result": {
+    "id": "arcana:asphodel_seedling"
+  }
+}

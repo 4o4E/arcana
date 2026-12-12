@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:oak_log",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "arcana:snargaluff_stump"
+  }
+}

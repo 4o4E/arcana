@@ -2,6 +2,7 @@ package dev.mcharry.arcana.item;
 
 import dev.mcharry.arcana.book.SpellBook;
 import dev.mcharry.arcana.entity.TrainingDummy;
+import dev.mcharry.arcana.entity.Dementor;
 import dev.mcharry.arcana.travel.FlooAtlas;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,6 +45,7 @@ public final class ArcanaItems {
                     ITEMS.forEach(output::accept);
                     output.accept(SpellBook.item());
                     output.accept(TrainingDummy.SPAWN_EGG);
+                    output.accept(Dementor.SPAWN_EGG);
                 })
                 .build());
         ArcanaDecorations.init();

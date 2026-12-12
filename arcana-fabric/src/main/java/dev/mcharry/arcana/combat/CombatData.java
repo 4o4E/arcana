@@ -3,6 +3,7 @@ package dev.mcharry.arcana.combat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.mcharry.arcana.book.BookProfile;
+import dev.mcharry.arcana.entity.PatronusForm;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -49,7 +50,8 @@ final class CombatData extends SavedData {
                 Codec.unboundedMap(Codec.STRING, Codec.intRange(1, SpellCatalog.MAX_RANK))
                         .optionalFieldOf("ranks", Map.of()).forGetter(p -> p.ranks),
                 Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("cooldowns", Map.of()).forGetter(p -> p.cooldowns),
-                BookProfile.CODEC.optionalFieldOf("spell_book").forGetter(p -> Optional.of(p.spellBook))
+                BookProfile.CODEC.optionalFieldOf("spell_book").forGetter(p -> Optional.of(p.spellBook)),
+                Codec.STRING.optionalFieldOf("patronus").forGetter(p -> Optional.ofNullable(p.patronus).map(PatronusForm::id))
         ).apply(instance, Profile::new));
 
         double mana;
@@ -57,16 +59,18 @@ final class CombatData extends SavedData {
         final Map<String, Integer> ranks;
         final Map<String, Long> cooldowns;
         final BookProfile spellBook;
+        PatronusForm patronus;
 
-        private Profile() { this(MAX_MANA, -REGEN_DELAY, Map.of(), Map.of(), Optional.of(BookProfile.fresh())); }
+        private Profile() { this(MAX_MANA, -REGEN_DELAY, Map.of(), Map.of(), Optional.of(BookProfile.fresh()), Optional.empty()); }
 
         private Profile(double mana, long lastSpend, Map<String, Integer> ranks, Map<String, Long> cooldowns,
-                        Optional<BookProfile> spellBook) {
+                        Optional<BookProfile> spellBook, Optional<String> patronus) {
             this.mana = Double.isFinite(mana) ? Math.clamp(mana, 0, MAX_MANA) : MAX_MANA;
             this.lastSpend = lastSpend;
             this.ranks = new LinkedHashMap<>(ranks);
             this.cooldowns = new HashMap<>(cooldowns);
             this.spellBook = spellBook.orElseGet(BookProfile::legacy);
+            this.patronus = patronus.map(PatronusForm::byId).orElse(null);
         }
     }
 }

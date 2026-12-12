@@ -10,12 +10,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -30,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
@@ -70,8 +69,7 @@ public final class SpellEffects {
     private final Map<LivingEntity, Bleed> bleeds = new IdentityHashMap<>();
     private final Map<LivingEntity, Pull> pulls = new IdentityHashMap<>();
     private final Map<LivingEntity, Signal> signals = new IdentityHashMap<>();
-    private final Map<LivingEntity, Patronus> guardians = new IdentityHashMap<>();
-    private final List<Wave> waves = new ArrayList<>();
+    private final Map<LivingEntity, PatronusWard> guardians = new IdentityHashMap<>();
     final SpellTerrain terrain;
     final SpellBodies bodies;
     final SpellFocus focus;
@@ -87,6 +85,10 @@ public final class SpellEffects {
         if (initialized) return;
         initialized = true;
         SpellTerrain.init();
+        net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((message, sender, parameters) -> {
+            var effects = existing(sender);
+            return effects == null || effects.bodies.possessions.chat(sender, message);
+        });
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
             var effects = WORLDS.get(level);
             if (effects != null) effects.tick();
@@ -141,13 +143,16 @@ public final class SpellEffects {
         boolean absorbed = e != null && spell != null && spell.delivery() == SpellCatalog.Delivery.BOLT
                 && allowed(caster, target) && e.consumeShield(target);
         if (absorbed && target instanceof ServerPlayer player) actionBar(player, "盔甲护身挡下魔法");
+        if (absorbed && "imperio".equals(id) && caster instanceof ServerPlayer player) Possessions.tell(player, "shield");
         return absorbed;
     }
 
     /** The legacy blast/elemental tile change occurs even if a shield stops the incoming bolt. */
     public static void blockedTerrainImpact(ServerLevel level, LivingEntity caster, String id, int rank, Vec3 impact) {
         if (impact != null && valid(caster) && caster.level() == level) {
-            state(level).terrain.affect(caster, id, impact, Math.clamp(rank, 1, SpellCatalog.MAX_RANK));
+            if (!dev.mcharry.arcana.herb.active.ActiveHerbs.spellAt(level, caster, id, impact)) {
+                state(level).terrain.affect(caster, id, impact, Math.clamp(rank, 1, SpellCatalog.MAX_RANK));
+            }
         }
     }
 
@@ -172,9 +177,43 @@ public final class SpellEffects {
         return e != null && e.bodies.restrained(entity);
     }
 
+    public static boolean curePetrification(LivingEntity target) {
+        var effects = existing(target);
+        return effects != null && effects.bodies.cureStone(target);
+    }
+
     public static boolean compelled(LivingEntity entity) {
         var e = existing(entity);
         return e != null && e.bodies.compelled(entity);
+    }
+
+    public static boolean possessionParticipant(LivingEntity entity) {
+        var effects = existing(entity);
+        return effects != null && effects.bodies.possessions.involved(entity);
+    }
+
+    public static boolean possessionConflict(ServerPlayer caster, LivingEntity target) {
+        String reason = state(caster.level()).bodies.possessions.conflict(caster, target);
+        if (reason == null) return false;
+        Possessions.tell(caster, reason);
+        return true;
+    }
+
+    public static void possessionMiss(ServerPlayer caster) { Possessions.tell(caster, "miss"); }
+
+    public static void possessionInput(ServerPlayer caster, dev.mcharry.arcana.net.PossessionNet.Control input) {
+        var effects = existing(caster);
+        if (effects != null) effects.bodies.possessions.input(caster, input);
+    }
+
+    public static boolean movementLocked(LivingEntity entity) {
+        var effects = existing(entity);
+        return effects != null && effects.bodies.restrained(entity) && !effects.bodies.possessions.moves(entity);
+    }
+
+    public static boolean actionsLocked(LivingEntity entity) {
+        var effects = existing(entity);
+        return effects != null && effects.bodies.restrained(entity) && !effects.bodies.possessions.acts(entity);
     }
 
     public static boolean suppressTarget(Mob mob) {
@@ -190,12 +229,39 @@ public final class SpellEffects {
 
     public static void focus(ServerPlayer player, int action) {
         var e = existing(player);
-        if (e != null) e.focus.action(player, action);
+        if (e == null) return;
+        var guardian = e.guardians.get(player);
+        if (guardian != null && (action == 1 || !e.focus.hasLink(player))) guardian.input(player, action);
+        if (action < 4) e.focus.action(player, action);
+    }
+
+    public static void dismissPatronus(LivingEntity caster) {
+        var e = existing(caster);
+        if (e != null) e.clearGuardian(caster);
+    }
+
+    public static boolean reviveWithPatronus(LivingEntity entity, DamageSource source) {
+        if (!(entity instanceof ServerPlayer player) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        var e = existing(player);
+        var guardian = e == null ? null : e.guardians.get(player);
+        if (guardian == null || !guardian.rescue(player)) return false;
+        e.clearGuardian(player);
+        return true;
     }
 
     public static void apply(ServerLevel level, LivingEntity caster, String id, int rank, LivingEntity target, Vec3 impact) {
         Spell spell = SpellCatalog.get(id);
         if (spell == null || !valid(caster) || caster.level() != level) return;
+        if (id.equals("imperio")) {
+            var effects = state(level);
+            if (caster instanceof ServerPlayer player && effects.bodies.possessions.begin(player, target)) {
+                effects.focus.clearCaster(target);
+                effects.focus.clearCaster(caster);
+                effects.focus.releaseTarget(target);
+                effects.focus.releaseTarget(caster);
+            }
+            return;
+        }
         if (target != null && !allowed(caster, target)) target = null;
         Vec3 point = impact == null ? caster.getEyePosition().add(caster.getViewVector(1).scale(.8)) : impact;
         state(level).apply(caster, spell, Math.clamp(rank, 1, SpellCatalog.MAX_RANK), target, point);
@@ -204,6 +270,7 @@ public final class SpellEffects {
     private void apply(LivingEntity caster, Spell spell, int rank, LivingEntity target, Vec3 point) {
         int ticks = spell.duration(rank);
         if (spell.delivery() == SpellCatalog.Delivery.BOLT) {
+            if (target == null && dev.mcharry.arcana.herb.active.ActiveHerbs.spellAt(level, caster, spell.id(), point)) return;
             bolt(caster, spell, rank, target, point, ticks);
             return;
         }
@@ -218,13 +285,22 @@ public final class SpellEffects {
             }
             case "protego" -> mark(shields, caster, ticks);
             case "expecto_patronum" -> {
-                summonGuardian(caster, rank, ticks, spell.color());
-                potion(caster, MobEffects.ABSORPTION, ticks, rank >= 10 ? 1 : 0);
+                clearGuardian(caster);
+                focus.clearCaster(caster);
+                guardians.put(caster, new PatronusWard(level, caster, rank));
             }
             case "fidelius_charm" -> mark(secrets, caster, ticks);
             case "protego_totalum" -> zones.put(caster, new Zone(caster.position(), until(ticks), spell.color()));
             case "alohomora" -> terrain.openDoor(caster, point, spell.range(), ticks);
-            case "lumos" -> lights.computeIfAbsent(caster, k -> new Light(spell.color()));
+            case "lumos" -> {
+                lights.computeIfAbsent(caster, k -> new Light(spell.color()));
+                var eye = caster.getEyePosition();
+                var hit = level.clip(new ClipContext(eye, eye.add(caster.getViewVector(1).scale(6)),
+                        ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, caster));
+                if (hit.getType() == HitResult.Type.BLOCK) {
+                    dev.mcharry.arcana.herb.active.ActiveHerbs.spellAt(level, caster, "lumos", hit.getLocation());
+                }
+            }
             case "nox" -> extinguish(caster);
             case "accio" -> accio(caster, rank);
             case "accio_broom" -> {
@@ -297,9 +373,6 @@ public final class SpellEffects {
                 potion(target, MobEffects.WEAKNESS, ticks, 1);
                 if (caster instanceof ServerPlayer player) focus.hit(player, target, rank);
                 else bleed(caster, target, ticks, amount * .25);
-            }
-            case "imperio" -> {
-                if (bodies.compel(caster, target, rank, ticks)) focus.clearCaster(target);
             }
             case "stupefy" -> {
                 potion(target, MobEffects.BLINDNESS, ticks, 0);
@@ -493,51 +566,9 @@ public final class SpellEffects {
         if (canAffect(caster, target)) bodies.disguise(target, type, ticks);
     }
 
-    private void summonGuardian(LivingEntity caster, int rank, int ticks, int color) {
-        clearGuardian(caster);
-        double scale = 1 + (rank - 1) * .045;
-        Mob guardian = bodies.guardian(guardianPosition(caster, scale), scale);
-        if (guardian != null) guardians.put(caster, new Patronus(guardian, level.getGameTime(), until(ticks), scale, 7 + (rank - 1) * .4, color));
-    }
-
-    private Vec3 guardianPosition(LivingEntity caster, double scale) {
-        Vec3 origin = caster.position();
-        Vec3 forward = horizontal(caster);
-        for (double distance = 2.05 + (scale - 1) * .83; distance >= .45; distance -= .4) {
-            var point = origin.add(forward.scale(distance));
-            if (SpellTerrain.loaded(level, point) && clearRay(level, caster, origin.add(0, .5, 0), point.add(0, .5, 0))) return point;
-        }
-        return origin;
-    }
-
     private void clearGuardian(LivingEntity caster) {
-        Patronus previous = guardians.remove(caster);
-        if (previous != null) bodies.removeProxy(previous.mob);
-    }
-
-    private boolean advanceWave(Wave wave, long now) {
-        long age = now - wave.started;
-        if (age > 12 || !valid(wave.caster) || wave.caster.level() != level) return true;
-        if (age % 2 != 0) return false;
-        double radius = Math.max(.65, wave.range * age / 12);
-        double previous = age <= 2 ? 0 : wave.range * (age - 2) / 12;
-        Vec3 crest = wave.origin.add(0, .75, 0);
-        for (int i = -6; i <= 6; i++) {
-            double angle = i * Math.PI / 12;
-            var spot = crest.add(wave.forward.yRot((float) angle).scale(radius));
-            dust(level, spot, wave.color, .95f, 2, .04);
-        }
-        for (var target : level.getEntitiesOfClass(LivingEntity.class, box(wave.origin, radius, 2.5, radius))) {
-            if (!(target instanceof Enemy || target instanceof ServerPlayer) || !canAffect(wave.caster, target)
-                    || wave.hit.contains(target.getUUID())) continue;
-            Vec3 offset = target.position().subtract(wave.origin).multiply(1, 0, 1);
-            double distance = offset.length();
-            if (offset.dot(wave.forward) < -1e-8 || distance < previous || distance > radius
-                    || !clearRay(level, wave.caster, crest, target.getBoundingBox().getCenter())) continue;
-            wave.hit.add(target.getUUID());
-            if (damage(level, wave.caster, target, 1) && target.isAlive()) push(wave.origin, target, 1.15, .30);
-        }
-        return false;
+        PatronusWard previous = guardians.remove(caster);
+        if (previous != null) previous.discard();
     }
 
     private void extinguish(LivingEntity caster) {
@@ -585,21 +616,11 @@ public final class SpellEffects {
             removeScale(e.getKey());
             return true;
         });
-        for (var caster : List.copyOf(guardians.keySet())) {
-            var pet = guardians.get(caster);
-            if (now > pet.until || !validHere(caster) || !pet.mob.isAlive()) { clearGuardian(caster); continue; }
-            if (now > pet.started && (now - pet.started) % 40 == 0) {
-                waves.add(new Wave(caster, caster.position(), horizontal(caster), pet.range, pet.color, now));
-            }
-            if (now % 4 == 0) {
-                var point = guardianPosition(caster, pet.scale);
-                pet.mob.setPos(point);
-                pet.mob.setYRot(caster.getYRot());
-                pet.mob.setYHeadRot(caster.getYRot());
-                dust(level, point.add(0, pet.mob.getBbHeight() * .5, 0), pet.color, .8f, 10, .34 * pet.scale);
-            }
-        }
-        waves.removeIf(wave -> advanceWave(wave, now));
+        guardians.values().removeIf(guardian -> {
+            if (guardian.tick()) return false;
+            guardian.discard();
+            return true;
+        });
         if (now % 2 == 0) pulls.entrySet().removeIf(e -> {
             var target = e.getKey(); var pull = e.getValue();
             if (now >= pull.until || !validHere(pull.caster) || !canAffect(pull.caster, target) || !pull.caster.hasLineOfSight(target)) return true;
@@ -714,14 +735,6 @@ public final class SpellEffects {
     private record Zone(Vec3 center, long until, int color) {}
     private record Bleed(LivingEntity caster, long until, double amount) {}
     private record Pull(LivingEntity caster, long until) {}
-    private record Patronus(Mob mob, long started, long until, double scale, double range, int color) {}
-    private static final class Wave {
-        final LivingEntity caster; final Vec3 origin, forward; final double range; final int color; final long started;
-        final Set<UUID> hit = new HashSet<>();
-        Wave(LivingEntity caster, Vec3 origin, Vec3 forward, double range, int color, long started) {
-            this.caster = caster; this.origin = origin; this.forward = forward; this.range = range; this.color = color; this.started = started;
-        }
-    }
     private static final class Light {
         final int color; boolean started; long appliedAt; MobEffectInstance nightVision;
         Light(int color) { this.color = color; }

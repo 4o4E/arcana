@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_bars",
+    "minecraft:iron_bars",
+    "minecraft:string",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "arcana:pixie_ribbon_cage"
+  }
+}

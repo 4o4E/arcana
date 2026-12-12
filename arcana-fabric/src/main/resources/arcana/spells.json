@@ -26,12 +26,12 @@
     },
     "imperio": {
       "name": "魂魄出窍",
-      "description": "接管目标的行动，使玩家失去控制或让生物暂停 AI，并迫使目标向施咒者靠近。",
+      "description": "命中后目标的灵魂离体再附身。施咒者可接管移动、视角和动作，并持续消耗魔力，耗尽或主动退出后恢复控制。",
       "delivery": "BOLT",
       "mana": 42,
       "cooldown": 200,
-      "damage": 3,
-      "duration": 65,
+      "damage": 0,
+      "duration": 0,
       "color": "#BE96FA",
       "speed": 0.95,
       "range": 26
@@ -170,7 +170,7 @@
     },
     "expecto_patronum": {
       "name": "呼神护卫",
-      "description": "召唤守护神并获得吸收护盾。每 2 秒向前方 180° 发出一道扩散的冲击波，造成 1 点伤害并击退。",
+      "description": "咏唱结束向前释放冲击波，长按右键持续守护。Lv.3 成形并随等级长大。Lv.15 起，首次引导有 50% 概率开启 25–50 格的半球光罩。底缘沿地面扩散，每 2 秒消耗 8 法力，触罩的摄魂怪逃离后消散。",
       "delivery": "SELF",
       "mana": 30,
       "cooldown": 180,

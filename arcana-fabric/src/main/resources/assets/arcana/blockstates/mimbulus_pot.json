@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "phase=0": {
+      "model": "arcana:legacy/minecraft/custom/plants/mimbulus_mimbletonia"
+    },
+    "phase=1": {
+      "model": "arcana:legacy/minecraft/custom/plants/mimbulus_mimbletonia"
+    },
+    "phase=2": {
+      "model": "arcana:legacy/minecraft/custom/plants/mimbulus_mimbletonia"
+    },
+    "phase=3": {
+      "model": "arcana:legacy/minecraft/custom/plants/mimbulus_mimbletonia"
+    }
+  }
+}

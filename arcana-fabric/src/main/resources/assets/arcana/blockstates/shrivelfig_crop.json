@@ -1,0 +1,68 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "age": "0"
+      },
+      "apply": {
+        "model": "arcana:block/herb/shrivelfig_0_west"
+      }
+    },
+    {
+      "when": {
+        "east_age": "0"
+      },
+      "apply": {
+        "model": "arcana:block/herb/shrivelfig_0_east"
+      }
+    },
+    {
+      "when": {
+        "age": "1"
+      },
+      "apply": {
+        "model": "arcana:block/herb/shrivelfig_1_west"
+      }
+    },
+    {
+      "when": {
+        "east_age": "1"
+      },
+      "apply": {
+        "model": "arcana:block/herb/shrivelfig_1_east"
+      }
+    },
+    {
+      "when": {
+        "age": "2"
+      },
+      "apply": {
+        "model": "arcana:block/herb/shrivelfig_2_west"
+      }
+    },
+    {
+      "when": {
+        "east_age": "2"
+      },
+      "apply": {
+        "model": "arcana:block/herb/shrivelfig_2_east"
+      }
+    },
+    {
+      "when": {
+        "age": "3"
+      },
+      "apply": {
+        "model": "arcana:block/herb/shrivelfig_3_west"
+      }
+    },
+    {
+      "when": {
+        "east_age": "3"
+      },
+      "apply": {
+        "model": "arcana:block/herb/shrivelfig_3_east"
+      }
+    }
+  ]
+}

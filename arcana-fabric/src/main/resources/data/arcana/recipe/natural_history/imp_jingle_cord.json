@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:string",
+    "minecraft:gold_nugget",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "arcana:imp_jingle_cord"
+  }
+}

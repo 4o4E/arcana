@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "arcana:dittany_crop",
+    "arcana:gillyweed_crop",
+    "arcana:bubotuber_crop",
+    "arcana:shrivelfig_crop",
+    "arcana:fluxweed_crop",
+    "arcana:knotgrass_crop",
+    "arcana:hellebore_crop",
+    "arcana:valerian_crop",
+    "arcana:asphodel_crop",
+    "arcana:wormwood_crop",
+    "arcana:dirigible_plum_crop",
+    "arcana:mallowsweet_crop"
+  ]
+}

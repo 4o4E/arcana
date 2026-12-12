@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:beetroot_seeds",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "arcana:chomping_cabbage_crop"
+  }
+}

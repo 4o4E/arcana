@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "minecraft:block/chiseled_stone_bricks"
+    },
+    "age=1": {
+      "model": "minecraft:block/mossy_stone_bricks"
+    },
+    "age=2": {
+      "model": "minecraft:block/chiseled_tuff_bricks"
+    }
+  }
+}

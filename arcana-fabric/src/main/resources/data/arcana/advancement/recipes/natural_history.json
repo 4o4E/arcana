@@ -1,0 +1,46 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wheat_seeds"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_seeds"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "arcana:natural_history/dittany_seedling",
+      "arcana:natural_history/gillyweed_seedling",
+      "arcana:natural_history/bubotuber_seedling",
+      "arcana:natural_history/shrivelfig_seedling",
+      "arcana:natural_history/fluxweed_seedling",
+      "arcana:natural_history/knotgrass_seedling",
+      "arcana:natural_history/hellebore_seedling",
+      "arcana:natural_history/valerian_seedling",
+      "arcana:natural_history/asphodel_seedling",
+      "arcana:natural_history/wormwood_seedling",
+      "arcana:natural_history/dirigible_plum_seedling",
+      "arcana:natural_history/mallowsweet_seedling",
+      "arcana:natural_history/mandrake_pot",
+      "arcana:natural_history/devils_snare",
+      "arcana:natural_history/venomous_tentacula",
+      "arcana:natural_history/chomping_cabbage_crop",
+      "arcana:natural_history/whomping_willow_knot",
+      "arcana:natural_history/mimbulus_pot",
+      "arcana:natural_history/snargaluff_stump",
+      "arcana:natural_history/puffapod_seed",
+      "arcana:natural_history/field_guide",
+      "arcana:natural_history/vale_quest_boulder"
+    ]
+  }
+}

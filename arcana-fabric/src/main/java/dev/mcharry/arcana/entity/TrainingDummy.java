@@ -96,6 +96,7 @@ public final class TrainingDummy extends PathfinderMob {
     public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel)) return;
+        if (dev.mcharry.arcana.effect.SpellEffects.compelled(this)) return;
         if (anchor == null) bind(position(), getYRot(), getXRot());
         if (!ArcanaItems.isWand(getMainHandItem())) setItemSlot(EquipmentSlot.MAINHAND, ArcanaItems.wand());
         if (tickCount % 20 == 0) mana = Math.min(MAX_MANA, mana + MANA_REGEN);

@@ -9,6 +9,7 @@ import dev.mcharry.arcana.client.effect.StoneMaterial;
 import dev.mcharry.arcana.client.effect.StoneMesh;
 import dev.mcharry.arcana.client.effect.StoneRenderState;
 import dev.mcharry.arcana.effect.Petrification;
+import dev.mcharry.arcana.effect.SoulAppearance;
 import java.util.Map;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.SubmitNodeCollection;
@@ -25,6 +26,7 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.UvMapping;
@@ -43,11 +45,14 @@ public final class PetrificationRenderMixins {
     static abstract class State implements StoneRenderState {
         @Unique private float arcana$fraction = -1;
         @Unique private float arcana$baseY;
+        @Unique private float arcana$soul = -1;
 
         @Override public float arcana$stoneFraction() { return arcana$fraction; }
         @Override public void arcana$stoneFraction(float fraction) { arcana$fraction = fraction; }
         @Override public float arcana$feetY() { return arcana$baseY; }
         @Override public void arcana$feetY(float y) { arcana$baseY = y; }
+        @Override public float arcana$soulFraction() { return arcana$soul; }
+        @Override public void arcana$soulFraction(float fraction) { arcana$soul = fraction; }
     }
 
     @Mixin(EntityRenderer.class)
@@ -57,6 +62,9 @@ public final class PetrificationRenderMixins {
             int progress = entity instanceof LivingEntity living ? Petrification.progress(living) : 0;
             float fraction = progress == 0 ? -1 : Math.min(1, (progress - 1 + delta) / Petrification.ANIMATION_TICKS);
             ((StoneRenderState) state).arcana$stoneFraction(fraction);
+            int soul = entity instanceof LivingEntity living ? SoulAppearance.phase(living) : 0;
+            ((StoneRenderState) state).arcana$soulFraction(soul > 0
+                    ? Math.min(1, (soul - 1 + delta) / SoulAppearance.RISE_TICKS) : -1);
         }
     }
 
@@ -98,13 +106,30 @@ public final class PetrificationRenderMixins {
                 int light, int overlay, int tint, UvMapping mapping, int outline, Operation<Void> submit) {
             float stone = state instanceof StoneRenderState surface ? surface.arcana$stoneFraction() : -1;
             if (stone < 1) submit.call(model, state, pose, type, light, overlay, tint, mapping, outline);
-            if (stone < 0) return;
+            float soul = state instanceof StoneRenderState surface ? surface.arcana$soulFraction() : -1;
+            if (stone < 0 && soul < 0) return;
 
             var setup = (SetupAccess) (Object) ((TypeAccess) (Object) type).arcana$setup();
             Object texture = setup.arcana$textures().get("Sampler0");
             if (texture instanceof TextureAccess binding) {
-                var material = StoneMaterial.forTexture(binding.arcana$location(), setup.arcana$layering(), type.outline().isPresent());
-                submit.call(model, state, pose, material, light, OverlayTexture.NO_OVERLAY, tint, mapping, outline);
+                if (stone >= 0) {
+                    var material = StoneMaterial.forTexture(binding.arcana$location(), setup.arcana$layering(), type.outline().isPresent());
+                    submit.call(model, state, pose, material, light, OverlayTexture.NO_OVERLAY, tint, mapping, outline);
+                }
+                if (soul > 0 && soul < 1 && state instanceof EntityRenderState entity) {
+                    float lift = (float) Math.sin(Math.PI * soul);
+                    int alpha = (int) (180 * lift);
+                    pose.pushPose();
+                    try {
+                        var matrix = pose.last().pose();
+                        matrix.m31(matrix.m31() + lift * Math.max(.45f, entity.boundingBoxHeight * .85f));
+                        var ghost = RenderTypes.entityTranslucent(binding.arcana$location(), false);
+                        submit.call(model, state, pose, ghost, light, OverlayTexture.NO_OVERLAY,
+                                alpha << 24 | 0xc4afff, mapping, 0);
+                    } finally {
+                        pose.popPose();
+                    }
+                }
             }
         }
     }

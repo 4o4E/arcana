@@ -3,6 +3,7 @@ package dev.mcharry.arcana.effect.mixin;
 import dev.mcharry.arcana.effect.SpellEffects;
 import dev.mcharry.arcana.effect.SpellTerrain;
 import dev.mcharry.arcana.effect.Petrification;
+import dev.mcharry.arcana.effect.SoulAppearance;
 import dev.mcharry.arcana.effect.TrackingRefresh;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -66,20 +67,32 @@ public final class EffectMixins {
             if (SpellEffects.isProxy((Entity) (Object) this)) cir.setReturnValue(false);
         }
 
+        // All ride paths converge here, including forced rides and interactions run on behalf of the body.
+        @Inject(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z", at = @At("HEAD"), cancellable = true)
+        private void arcana$denyPossessionRide(Entity vehicle, boolean force, boolean sendEvent, CallbackInfoReturnable<Boolean> cir) {
+            if ((Object) this instanceof LivingEntity rider && SpellEffects.possessionParticipant(rider)
+                    || vehicle instanceof LivingEntity mount && SpellEffects.possessionParticipant(mount)) {
+                cir.setReturnValue(false);
+            }
+        }
+
         @Inject(method = "move", at = @At("HEAD"), cancellable = true)
         private void arcana$immobilized(MoverType type, Vec3 movement, CallbackInfo ci) {
-            if ((Object) this instanceof LivingEntity living && SpellEffects.restrained(living)) ci.cancel();
+            if ((Object) this instanceof LivingEntity living && SpellEffects.movementLocked(living)) ci.cancel();
         }
     }
 
     @Mixin(LivingEntity.class)
-    public abstract static class LivingState implements Petrification {
+    public abstract static class LivingState implements Petrification, SoulAppearance {
         @Unique private static final EntityDataAccessor<Integer> ARCANA_STONE =
+                SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.INT);
+        @Unique private static final EntityDataAccessor<Integer> ARCANA_SOUL =
                 SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.INT);
 
         @Inject(method = "defineSynchedData", at = @At("TAIL"))
         private void arcana$defineStoneProgress(SynchedEntityData.Builder builder, CallbackInfo ci) {
             builder.define(ARCANA_STONE, 0);
+            builder.define(ARCANA_SOUL, 0);
         }
 
         @Override public int arcana$stoneProgress() {
@@ -88,6 +101,14 @@ public final class EffectMixins {
 
         @Override public void arcana$stoneProgress(int progress) {
             ((LivingEntity) (Object) this).getEntityData().set(ARCANA_STONE, progress);
+        }
+
+        @Override public int arcana$soulPhase() {
+            return ((LivingEntity) (Object) this).getEntityData().get(ARCANA_SOUL);
+        }
+
+        @Override public void arcana$soulPhase(int phase) {
+            ((LivingEntity) (Object) this).getEntityData().set(ARCANA_SOUL, phase);
         }
 
         @Inject(method = "isPushable", at = @At("HEAD"), cancellable = true)
@@ -124,7 +145,7 @@ public final class EffectMixins {
     public abstract static class PlayerState {
         @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
         private void arcana$preventAttack(Entity hit, CallbackInfo ci) {
-            if (SpellEffects.restrained((Player) (Object) this)) ci.cancel();
+            if (SpellEffects.actionsLocked((Player) (Object) this)) ci.cancel();
         }
     }
 
@@ -154,13 +175,15 @@ public final class EffectMixins {
             }
         }
 
-        @Inject(method = {"handleUseItem", "handleUseItemOn", "handleInteract", "handlePlayerAction",
-                "handlePlayerCommand", "handleSetCarriedItem", "handleContainerClick"},
+        @Inject(method = {"handleUseItem", "handleUseItemOn", "handleInteract", "handlePlayerAction", "handleAttack", "handlePunch",
+                "handlePickItemFromBlock", "handlePickItemFromEntity", "handleContainerButtonClick",
+                "handlePlaceRecipe", "handleSetCreativeModeSlot", "handlePlayerAbilities",
+                "handlePlayerCommand", "handleSetCarriedItem", "handleContainerClick", "handleMoveVehicle", "handlePlayerInput"},
                 at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V",
                     shift = At.Shift.AFTER), cancellable = true)
-        private void arcana$preventStoneActions(CallbackInfo ci) {
-            if (Petrification.progress(player) != 0) ci.cancel();
+        private void arcana$preventRestrainedActions(CallbackInfo ci) {
+            if (SpellEffects.actionsLocked(player)) ci.cancel();
         }
     }
 

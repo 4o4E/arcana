@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "arcana:asphodel_root"
+  ],
+  "result": {
+    "id": "arcana:asphodel_root_powder"
+  }
+}

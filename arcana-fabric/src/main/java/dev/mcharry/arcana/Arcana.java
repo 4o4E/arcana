@@ -23,6 +23,11 @@ import dev.mcharry.arcana.decor.restored.HubRestoredBlocks;
 import dev.mcharry.arcana.effect.SpellEffects;
 import dev.mcharry.arcana.entity.ArcanaBroom;
 import dev.mcharry.arcana.entity.DecorationInteraction;
+import dev.mcharry.arcana.entity.Dementor;
+import dev.mcharry.arcana.entity.Patronus;
+import dev.mcharry.arcana.entity.PatronusWave;
+import dev.mcharry.arcana.entity.PatronusShield;
+import dev.mcharry.arcana.effect.DementorAura;
 import dev.mcharry.arcana.entity.TrainingDummy;
 import dev.mcharry.arcana.gear.Quidditch;
 import dev.mcharry.arcana.item.ArcanaItems;
@@ -42,6 +47,11 @@ public final class Arcana implements ModInitializer {
     @Override
     public void onInitialize() {
         TrainingDummy.init();
+        Dementor.init();
+        Patronus.init();
+        PatronusWave.init();
+        PatronusShield.init();
+        DementorAura.init();
         SpellBook.init();
         ArcanaItems.init();
         FlooAtlas.registerCommands();
@@ -68,6 +78,26 @@ public final class Arcana implements ModInitializer {
         Quidditch.init();
         SpellVisuals.init();
         SpellEffects.init();
+        dev.mcharry.arcana.nature.FieldGuide.init(() -> {
+            dev.mcharry.arcana.herb.active.ActiveHerbs.init();
+            dev.mcharry.arcana.herb.active.ActiveHerbs.setStoneCure(SpellEffects::curePetrification);
+            dev.mcharry.arcana.herb.crop.HerbCrops.init();
+            dev.mcharry.arcana.beast.wood.WoodBeasts.init();
+            dev.mcharry.arcana.beast.sky.SkyBeasts.init();
+            dev.mcharry.arcana.beast.marsh.MarshBeasts.init();
+            dev.mcharry.arcana.beast.reserve.ReserveBeasts.init();
+            dev.mcharry.arcana.beast.bird.FieldBirds.init();
+            dev.mcharry.arcana.beast.trail.TrailBeasts.init();
+            dev.mcharry.arcana.beast.coast.CoastBeasts.init();
+            dev.mcharry.arcana.beast.den.DenBeasts.init();
+            dev.mcharry.arcana.beast.aerie.AerieBeasts.init();
+            dev.mcharry.arcana.beast.classroom.ClassroomBeasts.init();
+            dev.mcharry.arcana.beast.vale.ValeBeasts.init();
+            dev.mcharry.arcana.beast.lake.LakeBeasts.init();
+            dev.mcharry.arcana.nature.permit.FieldPermits.init();
+            dev.mcharry.arcana.nature.FieldLessons.init();
+            dev.mcharry.arcana.nature.care.NatureCare.init();
+        });
         ArcanaNet.init();
         Combat.init();
     }

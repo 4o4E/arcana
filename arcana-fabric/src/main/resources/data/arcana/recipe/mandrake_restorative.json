@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "arcana:mature_mandrake_root",
+    "minecraft:honey_bottle",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "arcana:mandrake_restorative"
+  }
+}

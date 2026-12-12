@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:flower_pot",
+    "minecraft:beetroot"
+  ],
+  "result": {
+    "id": "arcana:mandrake_pot"
+  }
+}

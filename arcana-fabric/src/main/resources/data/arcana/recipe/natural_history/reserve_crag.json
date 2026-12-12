@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cobblestone",
+    "minecraft:cobblestone",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "arcana:reserve_crag"
+  }
+}

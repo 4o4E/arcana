@@ -12,11 +12,13 @@ import dev.mcharry.arcana.combat.CombatData.Profile;
 import dev.mcharry.arcana.combat.SpellCatalog.Delivery;
 import dev.mcharry.arcana.combat.SpellCatalog.Spell;
 import dev.mcharry.arcana.effect.SpellEffects;
+import dev.mcharry.arcana.entity.PatronusForm;
 import dev.mcharry.arcana.entity.TrainingDummy;
 import dev.mcharry.arcana.item.ArcanaItems;
 import dev.mcharry.arcana.net.ArcanaNet;
 import dev.mcharry.arcana.visual.SpellVisuals;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -33,6 +35,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
@@ -82,6 +85,7 @@ public final class Combat {
                 if (session != null) session.cancelFinisher(caster);
             }
         });
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, damage) -> !SpellEffects.reviveWithPatronus(entity, source));
         ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> {
             Session session = SERVERS.get(origin.getServer());
             if (session != null) session.cancelFinisher(player);
@@ -96,7 +100,60 @@ public final class Combat {
                     .executes(ctx -> unlock(ctx, ctx.getSource().getPlayerOrException(), 0)).then(player);
             dispatcher.register(literal("arcana").then(literal("unlock")
                     .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)).then(spell)));
+            var form = argument("form", StringArgumentType.word())
+                    .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                            Arrays.stream(PatronusForm.values()).map(PatronusForm::id), builder))
+                    .executes(ctx -> setPatronus(ctx, ctx.getSource().getPlayerOrException()))
+                    .then(argument("player", EntityArgument.player()).executes(ctx -> setPatronus(ctx, EntityArgument.getPlayer(ctx, "player"))));
+            dispatcher.register(literal("arcana").then(literal("patronus")
+                    .then(literal("show").executes(ctx -> {
+                        ServerPlayer who = ctx.getSource().getPlayerOrException();
+                        return showPatronus(ctx.getSource(), who);
+                    }))
+                    .then(literal("set").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(form))));
         });
+    }
+
+    private static int showPatronus(CommandSourceStack source, ServerPlayer player) {
+        PatronusForm form = patronus(player);
+        source.sendSuccess(() -> Component.translatable("arcana.patronus.assigned", form.title()), false);
+        return 1;
+    }
+
+    private static int setPatronus(CommandContext<CommandSourceStack> context, ServerPlayer who) {
+        String id = StringArgumentType.getString(context, "form");
+        PatronusForm form = PatronusForm.byId(id);
+        if (form == null) {
+            context.getSource().sendFailure(Component.translatable("arcana.patronus.unknown", id));
+            return 0;
+        }
+        CombatData data = CombatData.get(who.level().getServer());
+        data.profile(who.getUUID()).patronus = form;
+        data.setDirty();
+        SpellEffects.dismissPatronus(who);
+        return showPatronus(context.getSource(), who);
+    }
+
+    public static PatronusForm patronus(LivingEntity caster) {
+        if (!(caster instanceof ServerPlayer player)) return PatronusForm.initial(caster.getUUID());
+        CombatData data = CombatData.get(player.level().getServer());
+        Profile profile = data.profile(player.getUUID());
+        if (profile.patronus == null) {
+            profile.patronus = PatronusForm.initial(player.getUUID());
+            data.setDirty();
+        }
+        return profile.patronus;
+    }
+
+    public static boolean usePhoenixRescue(ServerPlayer player) {
+        CombatData data = CombatData.get(player.level().getServer());
+        long now = player.level().getServer().overworld().getGameTime();
+        var cooldowns = data.profile(player.getUUID()).cooldowns;
+        String key = "patronus_phoenix_rescue";
+        if (cooldowns.getOrDefault(key, 0L) > now) return false;
+        cooldowns.put(key, now + 6000);
+        data.setDirty();
+        return true;
     }
 
     private static int unlock(CommandContext<CommandSourceStack> context, ServerPlayer player, int rank) {
@@ -142,9 +199,14 @@ public final class Combat {
     }
 
     public static void focus(ServerPlayer player, int action) {
-        if (action == 1 || action >= 0 && action <= 3 && valid(player) && holdingWand(player)
+        if (action == 1 || action >= 0 && action <= ArcanaNet.Focus.HEARTBEAT && valid(player) && holdingWand(player)
                 && !isClashing(player) && !session(player.level().getServer()).chants.containsKey(player.getUUID())
                 && !SpellEffects.silenced(player, "focus")) SpellEffects.focus(player, action);
+    }
+
+    public static boolean canChannelPatronus(ServerPlayer player) {
+        return valid(player) && holdingWand(player) && !isClashing(player) && !SpellEffects.silenced(player, "expecto_patronum")
+                && !SpellEffects.silenced(player, "focus") && !session(player.level().getServer()).chants.containsKey(player.getUUID());
     }
 
     public static void sync(ServerPlayer player) {
@@ -195,6 +257,12 @@ public final class Combat {
         double drained = Math.min(amount, profile(player).mana);
         if (drained > 0) session.spend(player, drained);
         return drained;
+    }
+
+    public static boolean trySpendMana(ServerPlayer player, double amount) {
+        if (!Double.isFinite(amount) || amount <= 0 || profile(player).mana < amount) return false;
+        session(player.level().getServer()).spend(player, amount);
+        return true;
     }
 
     private static Profile profile(ServerPlayer player) {
@@ -330,6 +398,16 @@ public final class Combat {
 
         boolean commit(LivingEntity caster, Spell spell, int rank) {
             if (caster instanceof ServerPlayer player) {
+                if (spell.id().equals("imperio")) {
+                    Vec3 eye = player.getEyePosition();
+                    Hit aim = traceLoaded((ServerLevel) player.level(), player, eye,
+                            eye.add(player.getLookAngle().normalize().scale(spell.range())), .22, ClipContext.Block.COLLIDER, true);
+                    if (SpellEffects.possessionConflict(player, aim.target)) return false;
+                    if (profile(player).mana <= spell.mana()) {
+                        notice(player, "蓝量不足");
+                        return false;
+                    }
+                }
                 profile(player).cooldowns.put(spell.id(), now() + spell.cooldown(rank));
                 data().setDirty();
                 spend(player, spell.mana());
@@ -503,6 +581,17 @@ public final class Combat {
         }
 
         void impact(Projectile shot, Vec3 point, LivingEntity target) {
+            if (target != null && shot.spell.id().equals("imperio") && shot.caster instanceof ServerPlayer player
+                    && SpellEffects.possessionConflict(player, target)) {
+                // The target may have mounted or entered another session during flight. Only undo this cast.
+                Profile p = profile(player);
+                if (p.cooldowns.remove(shot.spell.id(), shot.paidUntil)) {
+                    p.mana = Math.min(CombatData.MAX_MANA, p.mana + shot.spell.mana());
+                    data().setDirty();
+                    sync(player);
+                }
+                return;
+            }
             if (target != null && intercept(shot, target, point)) return;
             if (target != null && SpellEffects.blocked(shot.level, target, shot.caster, shot.spell.id())) {
                 if (shot.spell != SpellCatalog.basic()) {
@@ -643,6 +732,8 @@ public final class Combat {
                 shot.pos = next;
                 shot.distance += delta;
                 if (shot.hit.actual) impact(shot, next, shot.hit.target);
+                else if (shot.distance + EPSILON >= shot.spell.range() && shot.spell.id().equals("imperio")
+                        && shot.caster instanceof ServerPlayer player) SpellEffects.possessionMiss(player);
                 if (shot.hit.actual || shot.distance + EPSILON >= shot.spell.range()) shot.remove();
             }
             projectiles.removeIf(shot -> shot.removed);
@@ -732,6 +823,7 @@ public final class Combat {
         final int rank;
         final Vec3 direction;
         final Vec3 handOffset;
+        final long paidUntil;
         Vec3 pos;
         Vec3 movement;
         Hit hit;
@@ -748,6 +840,8 @@ public final class Combat {
             this.pos = start;
             this.direction = direction;
             this.handOffset = SpellVisuals.handOffset(caster, direction);
+            this.paidUntil = spell.id().equals("imperio") && caster instanceof ServerPlayer player
+                    ? profile(player).cooldowns.getOrDefault(spell.id(), -1L) : -1L;
         }
 
         boolean prepare() {
@@ -756,7 +850,7 @@ public final class Combat {
             movement = direction.scale(spell.speed());
             Vec3 end = pos.add(direction.scale(Math.min(spell.speed(), spell.range() - distance)));
             if (!loaded(level, pos, end)) return false;
-            hit = trace(level, caster, pos, end, .22, ClipContext.Block.COLLIDER);
+            hit = trace(level, caster, pos, end, .22, ClipContext.Block.COLLIDER, spell.id().equals("imperio"));
             duration = pos.distanceTo(hit.point) / spell.speed();
             return true;
         }
@@ -935,17 +1029,23 @@ public final class Combat {
     private record Hit(Vec3 point, LivingEntity target, boolean actual) {}
 
     private static Hit traceLoaded(ServerLevel level, LivingEntity caster, Vec3 start, Vec3 end, double inflate, ClipContext.Block clip) {
-        if (loaded(level, start, end)) return trace(level, caster, start, end, inflate, clip);
+        return traceLoaded(level, caster, start, end, inflate, clip, false);
+    }
+
+    private static Hit traceLoaded(ServerLevel level, LivingEntity caster, Vec3 start, Vec3 end, double inflate,
+                                   ClipContext.Block clip, boolean includeProtected) {
+        if (loaded(level, start, end)) return trace(level, caster, start, end, inflate, clip, includeProtected);
         Vec3 present = start;
         Vec3 missing = end;
         for (int i = 0; i < 12; i++) {
             Vec3 mid = present.lerp(missing, .5);
             if (loaded(level, start, mid)) present = mid; else missing = mid;
         }
-        return present.equals(start) ? new Hit(start, null, false) : trace(level, caster, start, present, inflate, clip);
+        return present.equals(start) ? new Hit(start, null, false) : trace(level, caster, start, present, inflate, clip, includeProtected);
     }
 
-    private static Hit trace(ServerLevel level, LivingEntity caster, Vec3 start, Vec3 end, double inflate, ClipContext.Block clip) {
+    private static Hit trace(ServerLevel level, LivingEntity caster, Vec3 start, Vec3 end, double inflate,
+                             ClipContext.Block clip, boolean includeProtected) {
         var block = level.clip(new ClipContext(start, end, clip, ClipContext.Fluid.NONE, caster));
         boolean hitBlock = block.getType() != HitResult.Type.MISS;
         Vec3 boundary = hitBlock ? block.getLocation() : end;
@@ -954,7 +1054,7 @@ public final class Combat {
         LivingEntity target = null;
         for (Entity entity : level.getEntitiesOfClass(Entity.class, new AABB(start, boundary).inflate(inflate + EPSILON), Combat::hittable)) {
             LivingEntity candidate = SpellEffects.resolveTarget(entity);
-            if (candidate == null || !allowed(caster, candidate)) continue;
+            if (candidate == null || candidate == caster || !includeProtected && !allowed(caster, candidate)) continue;
             AABB actual = entity.getBoundingBox();
             AABB bounds = actual.inflate(inflate);
             Vec3 location = bounds.contains(start) ? start : bounds.clip(start, boundary).orElse(null);

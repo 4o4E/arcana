@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:flower_pot",
+    "minecraft:copper_ingot",
+    "minecraft:spider_eye",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "arcana:occamy_bait_teapot"
+  }
+}

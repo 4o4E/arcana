@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "phase=0": {
+      "model": "arcana:legacy/minecraft/custom/plants/plant_tentacula"
+    },
+    "phase=1": {
+      "model": "arcana:legacy/minecraft/custom/plants/plant_tentacula"
+    },
+    "phase=2": {
+      "model": "arcana:legacy/minecraft/custom/plants/plant_tentacula"
+    },
+    "phase=3": {
+      "model": "arcana:legacy/minecraft/custom/plants/plant_tentacula"
+    }
+  }
+}

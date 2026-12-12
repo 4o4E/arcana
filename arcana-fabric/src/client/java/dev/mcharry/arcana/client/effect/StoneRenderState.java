@@ -5,4 +5,6 @@ public interface StoneRenderState {
     void arcana$stoneFraction(float fraction);
     float arcana$feetY();
     void arcana$feetY(float y);
+    float arcana$soulFraction();
+    void arcana$soulFraction(float fraction);
 }

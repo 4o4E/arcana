@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:string",
+    "minecraft:glow_ink_sac",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "arcana:classroom_wisp_reel"
+  }
+}

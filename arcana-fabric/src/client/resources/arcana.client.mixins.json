@@ -5,6 +5,10 @@
   "client": [
     "KeyboardHandlerMixin",
     "MouseHandlerMixin",
+    "PossessionInputMixins$Movement",
+    "PossessionInputMixins$Aim",
+    "PossessionHandsMixin",
+    "PossessionInputMixins$Actions",
     "PetrificationRenderMixins$State",
     "PetrificationRenderMixins$Appearance",
     "PetrificationRenderMixins$Position",

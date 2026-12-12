@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": ["minecraft:book", "minecraft:spyglass", "minecraft:flower_pot"],
+  "result": { "id": "arcana:field_permit", "count": 1 }
+}

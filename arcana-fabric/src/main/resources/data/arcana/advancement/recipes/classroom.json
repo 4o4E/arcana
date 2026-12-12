@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:string"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_material"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "arcana:natural_history/occamy_bait_teapot",
+      "arcana:natural_history/pixie_ribbon_cage",
+      "arcana:natural_history/swooping_cocoon_glove",
+      "arcana:natural_history/classroom_wisp_reel",
+      "arcana:natural_history/imp_jingle_cord"
+    ]
+  }
+}

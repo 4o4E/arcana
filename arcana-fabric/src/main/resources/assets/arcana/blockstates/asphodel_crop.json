@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "arcana:block/herb/asphodel_0"
+    },
+    "age=1": {
+      "model": "arcana:block/herb/asphodel_1"
+    },
+    "age=2": {
+      "model": "arcana:block/herb/asphodel_2"
+    },
+    "age=3": {
+      "model": "arcana:block/herb/asphodel_3"
+    }
+  }
+}

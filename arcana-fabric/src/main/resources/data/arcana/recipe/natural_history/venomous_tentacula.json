@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:cactus",
+    "minecraft:spider_eye"
+  ],
+  "result": {
+    "id": "arcana:venomous_tentacula"
+  }
+}

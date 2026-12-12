@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:oak_sapling",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "arcana:whomping_willow_knot"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:wheat_seeds",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "arcana:field_guide"
+  }
+}

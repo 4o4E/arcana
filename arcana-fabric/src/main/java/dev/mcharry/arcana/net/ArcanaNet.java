@@ -24,6 +24,7 @@ public final class ArcanaNet {
     private ArcanaNet() {}
 
     public static void init() {
+        PossessionNet.init();
         var incoming = PayloadTypeRegistry.serverboundPlay();
         incoming.register(Cast.TYPE, Cast.CODEC);
         incoming.register(Basic.TYPE, Basic.CODEC);
@@ -37,6 +38,7 @@ public final class ArcanaNet {
         outgoing.register(Motion.TYPE, Motion.CODEC);
         outgoing.register(FinisherMotion.TYPE, FinisherMotion.CODEC);
         outgoing.register(StoneShatter.TYPE, StoneShatter.CODEC);
+        outgoing.register(Dread.TYPE, Dread.CODEC);
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Combat.sync(handler.player));
         ServerPlayNetworking.registerGlobalReceiver(Cast.TYPE, (p, c) -> Combat.cast(c.player(), p.spell));
@@ -47,7 +49,7 @@ public final class ArcanaNet {
             }
         });
         ServerPlayNetworking.registerGlobalReceiver(Focus.TYPE, (p, c) -> {
-            if (p.action >= 0 && p.action < 4) Combat.focus(c.player(), p.action);
+            if (p.action >= 0 && p.action <= Focus.HEARTBEAT) Combat.focus(c.player(), p.action);
         });
         ServerPlayNetworking.registerGlobalReceiver(RequestState.TYPE, (p, c) -> Combat.sync(c.player()));
     }
@@ -55,6 +57,8 @@ public final class ArcanaNet {
     public static void state(ServerPlayer player, List<String> unlocked, double mana, double maxMana) {
         send(player, new State(List.copyOf(unlocked), mana, maxMana));
     }
+
+    public static void dread(ServerPlayer player, float pressure) { send(player, new Dread(pressure)); }
 
     public static void qte(ServerPlayer player, long match, int round, int key, int window, float progress, boolean active) {
         send(player, new Qte(match, round, key, window, progress, active));
@@ -129,6 +133,7 @@ public final class ArcanaNet {
     }
 
     public record Focus(int action) implements CustomPacketPayload {
+        public static final int HEARTBEAT = 4;
         public static final Type<Focus> TYPE = ArcanaNet.type("focus");
         private static final StreamCodec<FriendlyByteBuf, Focus> CODEC = StreamCodec.of(
                 (buf, p) -> buf.writeByte(p.action), buf -> new Focus(buf.readByte()));
@@ -139,6 +144,13 @@ public final class ArcanaNet {
         public static final Type<RequestState> TYPE = ArcanaNet.type("request_state");
         private static final StreamCodec<FriendlyByteBuf, RequestState> CODEC = StreamCodec.unit(new RequestState());
         @Override public Type<RequestState> type() { return TYPE; }
+    }
+
+    public record Dread(float pressure) implements CustomPacketPayload {
+        public static final Type<Dread> TYPE = ArcanaNet.type("dementor_dread");
+        private static final StreamCodec<FriendlyByteBuf, Dread> CODEC = StreamCodec.of(
+                (buf, packet) -> buf.writeFloat(packet.pressure), buf -> new Dread(buf.readFloat()));
+        @Override public Type<Dread> type() { return TYPE; }
     }
 
     public record State(List<String> unlocked, double mana, double maxMana) implements CustomPacketPayload {

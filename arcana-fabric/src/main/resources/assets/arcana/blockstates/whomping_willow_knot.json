@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "phase=0": {
+      "model": "arcana:block/active/whomping_willow_knot_0"
+    },
+    "phase=1": {
+      "model": "arcana:block/active/whomping_willow_knot_1"
+    },
+    "phase=2": {
+      "model": "arcana:block/active/whomping_willow_knot_2"
+    },
+    "phase=3": {
+      "model": "arcana:block/active/whomping_willow_knot_3"
+    }
+  }
+}

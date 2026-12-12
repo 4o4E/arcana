@@ -10,7 +10,13 @@ import dev.mcharry.arcana.client.decor.material.HubArchivePack;
 import dev.mcharry.arcana.client.decor.material.spawnerdecor.HubSpawnerDecorationsClient;
 import dev.mcharry.arcana.client.decor.physical.HubPhysicalDecorClient;
 import dev.mcharry.arcana.client.entity.TrainingDummyRenderer;
+import dev.mcharry.arcana.client.entity.DementorRenderer;
+import dev.mcharry.arcana.client.entity.PatronusRenderer;
+import dev.mcharry.arcana.client.entity.PatronusWaveRenderer;
+import dev.mcharry.arcana.client.entity.PatronusShieldRenderer;
+import dev.mcharry.arcana.client.effect.DementorDread;
 import dev.mcharry.arcana.client.effect.PetrifiedView;
+import dev.mcharry.arcana.client.effect.PossessionView;
 import dev.mcharry.arcana.client.effect.StoneFragmentParticle;
 import dev.mcharry.arcana.client.effect.StoneMaterial;
 import dev.mcharry.arcana.entity.DecorationInteraction;
@@ -54,7 +60,12 @@ public final class ArcanaClient implements ClientModInitializer {
         StoneMaterial.init();
         ClientPlayNetworking.registerGlobalReceiver(ArcanaNet.StoneShatter.TYPE,
                 (payload, context) -> StoneFragmentParticle.burst(context.client(), payload));
+        ClientPlayNetworking.registerGlobalReceiver(ArcanaNet.Dread.TYPE, (payload, context) -> {
+            changeLevel(context.client().level);
+            DementorDread.receive(payload.pressure());
+        });
         var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("arcana_client", "spells"));
+        PossessionView.init(category);
         wheelKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arcana_client.wheel", InputConstants.KEY_R, category));
         pageKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arcana_client.next_page", InputConstants.KEY_J, category));
         // Options.save drops mappings we no longer register. Read legacy entries before the first save.
@@ -99,6 +110,7 @@ public final class ArcanaClient implements ClientModInitializer {
         ClientPlayConnectionEvents.JOIN.register((listener, sender, client) -> send(new ArcanaNet.RequestState()));
         ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> {
             PetrifiedView.reset(client);
+            PossessionView.reset(client);
             level = null;
             state = null;
             book = null;
@@ -107,16 +119,34 @@ public final class ArcanaClient implements ClientModInitializer {
             unlocked = Set.of();
             focusKey = null;
             ClientMotion.clear();
+            DementorDread.reset();
         });
         ClientTickEvents.END_CLIENT_TICK.register(ArcanaClient::tick);
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("arcana", "status"),
                 (graphics, delta) -> {
                     Minecraft client = Minecraft.getInstance();
                     if (client.gui.screen() == null && client.gui.overlay() == null) {
+                        if (client.player != null && client.player.isAlive()) DementorDread.draw(graphics, partialTick(client));
                         ArcanaHud.draw(client, graphics, state, CLASH);
                     }
                 });
         TrainingDummyRenderer.init();
+        PatronusRenderer.init();
+        PatronusWaveRenderer.init();
+        PatronusShieldRenderer.init();
+        DementorRenderer.init();
+        dev.mcharry.arcana.client.beast.wood.WoodBeastClient.init();
+        dev.mcharry.arcana.client.beast.sky.SkyBeastClient.init();
+        dev.mcharry.arcana.client.beast.marsh.MarshBeastClient.init();
+        dev.mcharry.arcana.client.beast.reserve.ReserveBeastClient.init();
+        dev.mcharry.arcana.client.beast.bird.FieldBirdClient.init();
+        dev.mcharry.arcana.client.beast.trail.TrailBeastClient.init();
+        dev.mcharry.arcana.client.beast.coast.CoastBeastClient.init();
+        dev.mcharry.arcana.client.beast.den.DenBeastClient.init();
+        dev.mcharry.arcana.client.beast.aerie.AerieBeastClient.init();
+        dev.mcharry.arcana.client.beast.classroom.ClassroomBeastClient.init();
+        dev.mcharry.arcana.client.beast.vale.ValeBeastClient.init();
+        dev.mcharry.arcana.client.beast.lake.LakeBeastClient.init();
         HubDecorClient.init();
         HubPhysicalDecorClient.init();
         HubSpawnerDecorationsClient.init();
@@ -125,10 +155,15 @@ public final class ArcanaClient implements ClientModInitializer {
 
     private static void tick(Minecraft client) {
         PetrifiedView.tick(client);
+        PossessionView.tick(client);
         changeLevel(client.level);
-        if (client.level != null && !client.isPaused()) tick++;
+        if (client.level != null && !client.isPaused()) {
+            tick++;
+            DementorDread.tick();
+        }
         ClientMotion.expire(tick);
         if (focusKey != null && (!worldInput(client) || !holdingWand(client) || clashActive(client))) stopFocus();
+        if (focusKey != null && tick % 5 == 0 && !client.isPaused()) send(new ArcanaNet.Focus(ArcanaNet.Focus.HEARTBEAT));
         if (client.gui.screen() instanceof SpellWheelScreen wheel
                 && (!client.isWindowActive() || client.gui.overlay() != null || !holdingWand(client) || clashActive(client))) {
             wheel.onClose();
@@ -142,6 +177,7 @@ public final class ArcanaClient implements ClientModInitializer {
         if (level != current) {
             level = current;
             ClientMotion.clear();
+            DementorDread.reset();
         }
     }
 
@@ -180,7 +216,8 @@ public final class ArcanaClient implements ClientModInitializer {
     }
 
     public static boolean worldInput(Minecraft client) {
-        return client.gui.screen() == null && client.gui.overlay() == null && client.isWindowActive();
+        return client.gui.screen() == null && client.gui.overlay() == null && client.isWindowActive()
+                && !PossessionView.blocksActions(client);
     }
 
     static Component spellKeyLabel(String id) {
