@@ -443,7 +443,7 @@ public final class EffectGameTests {
         player.setItemSlot(EquipmentSlot.MAINHAND, ArcanaItems.wand());
         var source = level.getServer().createCommandSourceStack().withEntity(player);
         var commands = level.getServer().getCommands();
-        commands.performPrefixedCommand(source, "arcana unlock expecto_patronum " + player.getName().getString() + " 3");
+        commands.performPrefixedCommand(source, "arcana unlock expecto_patronum @s 3");
         commands.performPrefixedCommand(source, "arcana patronus set stag");
         test.assertValueEqual(PatronusForm.STAG, Combat.patronus(player), "The command selects the bound form");
         Combat.cast(player, "expecto_patronum");
@@ -610,10 +610,13 @@ public final class EffectGameTests {
         });
     }
 
+    // Several fixtures share the player list and commands resolve profile names across tests.
+    private static final java.util.concurrent.atomic.AtomicInteger PLAYER_SEQUENCE = new java.util.concurrent.atomic.AtomicInteger();
+
     private static ServerPlayer survivalPlayer(GameTestHelper test) {
         var level = test.getLevel();
         UUID id = UUID.randomUUID();
-        var profile = new GameProfile(id, "arcana_test_" + id.toString().substring(0, 4));
+        var profile = new GameProfile(id, "arcana" + PLAYER_SEQUENCE.incrementAndGet());
         var cookie = CommonListenerCookie.createInitial(profile, false);
         var player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
