@@ -13,7 +13,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
         with:
@@ -59,6 +59,8 @@ jobs:
           suite_count = run_path('arcana-fabric/tools/run-restored-gametests.py')['suite_count']
           log = Path('arcana-fabric/build/game-test-run/logs/latest.log')
           count = suite_count(log.read_bytes())
+          if count < 199:
+              raise SystemExit(f'Expected at least 199 GameTests, found {count}')
           print(f'All {count} required Fabric GameTests passed.')
           PY
       - name: Upload Fabric GameTest log
@@ -69,10 +71,28 @@ jobs:
           path: arcana-fabric/build/game-test-run/logs/latest.log
           if-no-files-found: ignore
           retention-days: 14
-      - name: Build the scene catalog
-        run: python storybook/site.py --output storybook/build/catalog
-      - name: Export client and server packages
-        run: python tools/package_release.py
+      - name: Verify the field guide, Imperio and production resources
+        env:
+          ARCANA_VERSION: ${{ steps.version.outputs.arcana }}
+        run: python -I tools/verify_nature.py --jar "arcana-fabric/build/libs/arcana-${ARCANA_VERSION}.jar"
+      - name: Build and verify the scene catalog
+        run: |
+          python -I storybook/site.py --output storybook/build/catalog
+          python -I tools/verify_pages.py storybook/build/catalog
+          node --check storybook/build/catalog/site.js
+      - name: Export and check client and server packages
+        env:
+          ARCANA_VERSION: ${{ steps.version.outputs.arcana }}
+        run: |
+          set -euo pipefail
+          python -I tools/package_release.py
+          jar="arcana-${ARCANA_VERSION}.jar"
+          client="arcana-fabric/build/release/arcana-client-${ARCANA_VERSION}.mrpack"
+          server="arcana-fabric/build/release/arcana-server-${ARCANA_VERSION}.zip"
+          unzip -tq "$client"
+          unzip -tq "$server"
+          unzip -p "$client" "overrides/mods/$jar" | cmp - "arcana-fabric/build/libs/$jar"
+          unzip -p "$server" "mods/$jar" | cmp - "arcana-fabric/build/libs/$jar"
       - uses: actions/upload-artifact@v4
         with:
           name: arcana-distributions

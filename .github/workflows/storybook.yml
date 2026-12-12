@@ -2,40 +2,62 @@ name: Publish scene catalog
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'storybook/**'
-      - '.github/workflows/storybook.yml'
-      - 'arcana-fabric/src/main/resources/arcana/spells.json'
   workflow_run:
     workflows: [Arcana CI]
+    branches: [main]
     types: [completed]
 
 permissions:
   contents: read
-
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
+  actions: read
 
 jobs:
   prepare:
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name != 'workflow_run' ||
+      (github.event_name == 'workflow_dispatch' ||
        (github.event.workflow_run.conclusion == 'success' &&
         github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main' &&
         github.event.workflow_run.head_repository.full_name == github.repository &&
-        startsWith(github.event.workflow_run.head_branch, 'v')))
+        github.event.workflow_run.head_sha == github.sha))
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.gate.outputs.sha }}
+      ci_run: ${{ steps.gate.outputs.ci_run }}
     steps:
+      # Look up the actual CI workflow, not just a matching workflow name. Manual
+      # publication also needs a successful main push or manually dispatched CI.
+      - name: Require trusted CI for the current main commit
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          run=$(gh api "$repo/actions/workflows/ci.yml/runs?branch=main&head_sha=$GITHUB_SHA&per_page=100" |
+            jq -er --arg repo "$GITHUB_REPOSITORY" --arg sha "$GITHUB_SHA" '
+              [.workflow_runs[] | select(.head_repository.full_name == $repo and
+                .head_branch == "main" and .head_sha == $sha and
+                (.event == "push" or .event == "workflow_dispatch"))] |
+              max_by(.id) | select(.status == "completed" and .conclusion == "success") | .id')
+          test -z "$TRIGGER_RUN" || test "$TRIGGER_RUN" = "$run"
+          echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          echo "ci_run=$run" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
         with:
+          ref: ${{ steps.gate.outputs.sha }}
           persist-credentials: false
-      - name: Build public catalog
-        run: python3 storybook/site.py --output "$RUNNER_TEMP/site"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Build and verify public catalog
+        run: |
+          python -I storybook/site.py --output "$RUNNER_TEMP/site"
+          python -I tools/verify_pages.py "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/site
@@ -43,12 +65,29 @@ jobs:
   deploy:
     needs: prepare
     runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     permissions:
+      contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # An environment approval, a rerun or another deployment can delay this job.
+      - name: Recheck CI and main after acquiring the deployment slot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+          CI_RUN: ${{ needs.prepare.outputs.ci_run }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/actions/runs/$CI_RUN" | jq -e --arg sha "$SHA" '
+            .head_sha == $sha and .status == "completed" and .conclusion == "success"'
+          test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "$SHA"
       - id: deploy
         uses: actions/deploy-pages@v4
