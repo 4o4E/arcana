@@ -12,6 +12,12 @@ Arcana 魔杖、法术、对波、扫帚和装饰模组。当前主线为 **Mine
 - [场景故事书](https://4o4e.github.io/arcana/) · [录像规则与保留策略](storybook/README.md)
 - [Paper 原插件行为基线](BEHAVIOR.md)：仅作旧行为对照，不覆盖 Fabric 版玩法。
 
+## 自然学与魂魄出窍
+
+- [动植物图鉴](https://4o4e.github.io/arcana/#nature) 收录 40 种动物、20 种植物。生存模式用书、小麦种子和羽毛合成实地图鉴；潜行右击记录见闻，完成实际课程后再打开书查看个人星标。
+- [魂魄出窍实录](https://4o4e.github.io/arcana/#imperio)：命中后接管玩家或生物，持续消耗魔力，按 G 主动退出。聊天带有附身标记，命令权限不转移。
+- 页面实录标有拍摄版本。主线源码和已发布下载包可能处于不同版本，联机时请确认两端版本一致。
+
 ## 构建
 
 进入 `arcana-fabric`，使用 Java 25：

@@ -1,14 +1,15 @@
 # Arcana 玩法实录
 
-左侧目录按法术施放方式与关键场景分组，可折叠、搜索，并能直接分享任意条目的链接。第一、第三人称各占一列，不同版本从新到旧上下对照。条目说明只在标题下显示一次，各版本只显示已登记的变化；录像直接在表格静音循环播放，未录制的版本标为缺失。保留所有里程碑与最近三个普通版本。
+目录可按中文、英文和资源 ID 搜索。动物及植物条目使用 `#nature-物种ID`，例如 [夜骐](https://4o4e.github.io/arcana/#nature-thestral)。游戏中的领养目录和图鉴分别由 FieldPermits 和 FieldGuide 建立，修改时同步检查 `nature.json`。
 
-在 `catalog.json` 的 `changes` 中登记版本变化，目录中的「版本变化」页面会展示摘要和相邻版本的源码差异。布局用固定版本的 Bootstrap CDN 样式，导航不依赖 CDN JavaScript。
+`catalog.json` 记录版本变化与对应源码提交。`scenes.json` 中标为 local 的实录注明实际录制版本。1.9.2 的附身录像、1.10.0 的自然学截图和 1.11.0 的课程录像由本站托管。历史双视角仍指向原 Release，默认展示当前条目有录像的最近两个版本。可勾选其他版本对比。
 
 ```sh
-python storybook/site.py --output storybook/build/catalog
+python -I storybook/site.py --output storybook/build/catalog
+python -I tools/verify_pages.py storybook/build/catalog
 ```
 
-打开 `index.html` 浏览。`main` 的场景、法术目录、录像索引或成功发版触发 [Publish scene catalog](../.github/workflows/storybook.yml)。Pages 发布网页，从对应 GitHub Release 加载媒体，不打包原始帧、录像或游戏包。
+[发布工作流](../.github/workflows/storybook.yml) 在当前 main 的 CI 通过后生成并核验静态站。只发布页面、样式、脚本、图标与清单内的媒体。
 
 ## 在图形运行机录制
 
