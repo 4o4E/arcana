@@ -115,12 +115,29 @@ def verify(path, migration_map=None, physical_map=None, restored_map=None, exten
             block_tag = name.startswith('data/minecraft/tags/block/')
             item_tag = name.startswith('data/minecraft/tags/item/')
             furniture_tag = bool(verified_extended) and name == 'data/minecraft/tags/block/blocks_motion_no_leaves.json'
+            if name in {'data/minecraft/tags/entity_type/aquatic.json',
+                        'data/minecraft/tags/entity_type/can_breathe_under_water.json'}:
+                tag = json.loads(jar.read(name))
+                assert tag.get('replace') is False and len(tag['values']) == 3, name
+                assert set(tag['values']) == {'arcana:grindylow', 'arcana:plimpy', 'arcana:dugbog'}, name
+                continue
             assert (block_tag or item_tag) and name.endswith('.json'), name
             tag = json.loads(jar.read(name))
             assert tag.get('replace') is False and isinstance(tag['values'], list), name
+            farmland = name == 'data/minecraft/tags/block/maintains_farmland.json'
+            if farmland:
+                assert tag['values'].count('#arcana:herb_crops') == 1, name
+                herbs = json.loads(jar.read('data/arcana/tags/block/herb_crops.json'))
+                seeds = {p.removeprefix('assets/arcana/items/').removesuffix('_seedling.json')
+                         for p in names if p.startswith('assets/arcana/items/') and p.endswith('_seedling.json')}
+                assert herbs.get('replace') is False and len(herbs['values']) == len(seeds) == 12
+                assert set(herbs['values']) == {f'arcana:{seed}_crop' for seed in seeds}
+                assert all(f'assets/arcana/blockstates/{seed}_crop.json' in names for seed in seeds)
             asset = 'blockstates' if block_tag else 'items'
             for value in tag['values']:
                 assert isinstance(value, str), (name, value)
+                if farmland and value == '#arcana:herb_crops':
+                    continue
                 if furniture_tag and value == '#arcana:furniture':
                     continue
                 assert value in terrain_ids or (block_tag and value.startswith('arcana:hub_block/')), (name, value)
