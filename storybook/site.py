@@ -16,6 +16,7 @@ ICONS = SRC / 'client/resources/assets/arcana_client/textures/gui/spells'
 VIEWS = (('first-person', '第一人称'), ('third-person', '第三人称'))
 DELIVERY = {'BOLT': '飞弹', 'AIM': '瞄准', 'SELF': '自身'}
 IMPERIO = 'imperio-gameplay-1.9.2.mp4'
+IMPERIO_DEMO = 'imperio-niffler-1.11.0.mp4'
 NATURE_VIDEO = 'nature-1.11.0.mp4'
 PHOTOS = {'field-guide': '实地图鉴', 'hippogriff': '鹰头马身有翼兽', 'niffler': '嗅嗅', 'dittany': '白鲜'}
 SCENE_ALIASES = {
@@ -71,7 +72,7 @@ def read_releases(catalog, scene_ids, spells):
 
 def read_nature():
     entries = json.loads((ROOT / 'nature.json').read_bytes())
-    keys = ('id', 'name', 'group', 'obtain', 'action', 'observe')
+    keys = ('id', 'name', 'group', 'intro', 'obtain', 'action', 'observe')
     if not isinstance(entries, list) or len(entries) != 60:
         raise ValueError('nature.json must contain 40 animals followed by 20 plants')
     seen = set()
@@ -123,7 +124,8 @@ def photo(key):
 
 
 def local_video(filename, caption):
-    return (f'<figure class="film"><video controls playsinline preload="none" aria-label="{caption}"'
+    poster = ' poster="media/imperio-cast.png"' if filename == IMPERIO_DEMO else ''
+    return (f'<figure class="film"><video controls playsinline preload="none"{poster} aria-label="{caption}"'
             f' src="media/{filename}"></video><figcaption>{caption} · '
             f'<a href="media/{filename}">打开视频</a></figcaption></figure>')
 
@@ -162,6 +164,12 @@ IMPERIO_HELP = '''
 <a href="#spell-imperio">查看法术参数与早期双视角录像 →</a>'''
 
 
+def imperio_demo():
+    return ('<h3>附身嗅嗅，寻找金属</h3>'
+            + local_video(IMPERIO_DEMO, '魂魄出窍 · Fabric 1.11.0 · 7 秒实机')
+            + '<p>命中后观察虚影升起和视角切换。右键嗅探，金属上方会闪光，物品仍留在原地。按 <kbd>G</kbd> 返回本体。</p>')
+
+
 def render_scenes(scenes, releases):
     pages = []
     links, items = [], []
@@ -179,7 +187,7 @@ def render_scenes(scenes, releases):
             text = local_video(filename, title + ' · ' + caption)
             text += steps([('准备', scene['setup']), ('玩家操作', scene['actions']), ('观察结果', scene['expected'])])
             if sid == 'imperio':
-                text += IMPERIO_HELP
+                text += imperio_demo() + IMPERIO_HELP
             else:
                 text += '<p>00:00 白鲜采收　00:07 嗅嗅护理　00:22 凤凰救援　00:25 夜骐骑乘　00:40 马车到站　00:49 附身嗅探与退出</p>'
                 text += '<p><a href="#nature-niffler">嗅嗅</a> · <a href="#nature-phoenix">凤凰</a> · <a href="#nature-thestral">夜骐站点</a></p>'
@@ -218,7 +226,7 @@ def render_spells(spells, releases, english):
         text = (f'<p class="identity">{icon}<code>{sid}</code> · {DELIVERY[spell["delivery"]]} · '
                 f'魔力 {spell["mana"]} · 冷却 {spell["cooldown"]/20:g} 秒</p><p>{escape(description)}</p>')
         if sid == 'imperio':
-            text += '<a class="callout" href="#imperio">看附身与退出操作 · Fabric 1.9.2 实机 32 秒 →</a>'
+            text += imperio_demo() + '<a class="callout" href="#imperio">玩家和铁傀儡附身演示 · Fabric 1.9.2 实机 32 秒 →</a>'
         text += comparison(route, title, releases, recordings, '法术')
         pages.append(page(route, title, text, ('spells', '法术图鉴'), english_name, take=True))
     filmed = {sid for r in releases for sid in r.get('spells', [])}
@@ -234,21 +242,32 @@ def render_nature(entries, english, has_video):
     pages, nav = [], []
     for section, title, rows in [('animals', '神奇动物', entries[:40]), ('plants', '魔法植物', entries[40:])]:
         groups, links = {}, []
-        for item in rows:
+        for index, item in enumerate(rows):
             sid, name, group = item['id'], item['name'], item['group']
             route = 'nature-' + sid
             en = next((english[k] for prefix in ('entity', 'block', 'item')
                        if (k := f'{prefix}.arcana.{sid}') in english), sid.replace('_', ' ').title())
             links.append(index_link(route, name, f'{en} {title} {group} arcana:{sid}'))
-            groups.setdefault(group, []).append(card(route, name, en))
+            image = f'media/field/{sid}.png'
+            thumbnail = (f'<img loading="lazy" decoding="async" src="media/thumb/{sid}.webp" width="480" height="270" alt="">')
+            groups.setdefault(group, []).append(card(route, name, item['intro'], thumbnail))
+            portrait = (f'<figure class="portrait"><a href="{image}"><img loading="lazy" src="{image}"'
+                        f' width="1280" height="720" alt="{escape(name)}实机截图，查看原图"></a>'
+                        f'<figcaption>Fabric 1.11.0 · 点击查看原图</figcaption></figure>')
             text = (f'<p class="identity"><span lang="en">{escape(en)}</span><code>arcana:{sid}</code></p>'
+                    + f'<p class="intro">{escape(item["intro"])}</p>' + portrait
                     + steps([('如何获得', item['obtain']), ('实际操作', item['action']), ('观察要点', item['observe'])]))
             if section == 'animals':
                 text += steps([('魂魄出窍', item['ability'])])
-            photo_id = sid.removesuffix('_crop').removesuffix('_seedling')
-            if photo_id in PHOTOS:
-                text += photo(photo_id)
+            if sid == 'puffapod_seed':
+                text += '<p>图中是投掷前的种子。落地开花后只会短暂停留。</p>'
+            if sid == 'niffler':
+                text += '<a class="callout" href="#spell-imperio">观看嗅嗅附身实录 →</a>'
             text += '<p><a href="#lessons">查看实地记录与课程操作 →</a></p>'
+            siblings = [(index - 1, '← '), (index + 1, '→ ')]
+            nearby = ''.join(f'<a href="#nature-{rows[i]["id"]}">{arrow}{escape(rows[i]["name"])}</a>'
+                             for i, arrow in siblings if 0 <= i < len(rows))
+            text += f'<nav class="nearby" aria-label="相邻条目">{nearby}</nav>'
             pages.append(page(route, name, text, (section, title), group))
         nav.append(nav_group(section, title, links))
         overview = ''.join(f'<h3>{escape(group)} <small>{len(items)}</small></h3>{cards(items)}' for group, items in groups.items())
@@ -310,17 +329,24 @@ def build(out, catalog):
     releases = read_releases(catalog, scene_ids, spells)
     english = json.loads(ENGLISH.read_bytes())
     has_video = (ROOT / 'media' / NATURE_VIDEO).is_file()
-    nature_nav, nature_html = render_nature(read_nature(), english, has_video)
+    entries = read_nature()
+    nature_nav, nature_html = render_nature(entries, english, has_video)
     scenes_nav, scenes_html = render_scenes(scenes, releases)
     spells_nav, spells_html = render_spells(spells, releases, english)
     controls = ''.join(f'<label><input type="checkbox" value="{r["version"]}">{r["version"]}</label>' for r in releases)
-    home_links = cards([card('animals', '神奇动物', '40 项 · 查看互动'), card('plants', '魔法植物', '20 项 · 查找种苗'),
+    home_links = cards([card('animals', '神奇动物', '40 张实机截图 · 查看互动'), card('plants', '魔法植物', '20 张实机截图 · 查找种苗'),
                         card('spells', '法术图鉴', f'{len(spells)} 项 · 双视角对比'), card('scenes', '关键场景', '操作步骤与实录')])
     out.mkdir(parents=True, exist_ok=True)
     for filename in ('site.css', 'site.js'):
         copyfile(ROOT / filename, out / filename)
     (out / 'media').mkdir(exist_ok=True)
-    for filename in [IMPERIO, *(f'{key}.png' for key in PHOTOS), *([NATURE_VIDEO] if has_video else [])]:
+    (out / 'media/field').mkdir(exist_ok=True)
+    (out / 'media/thumb').mkdir(exist_ok=True)
+    for entry in entries:
+        for folder, suffix in [('field', '.png'), ('thumb', '.webp')]:
+            path = f"media/{folder}/{entry['id']}{suffix}"
+            copyfile(ROOT / path, out / path)
+    for filename in [IMPERIO, IMPERIO_DEMO, 'imperio-cast.png', *(f'{key}.png' for key in PHOTOS), *([NATURE_VIDEO] if has_video else [])]:
         copyfile(ROOT / 'media' / filename, out / 'media' / filename)
     (out / 'icons').mkdir(exist_ok=True)
     for sid in current['spells']:
@@ -358,7 +384,8 @@ def build(out, catalog):
     <a class="primary" href="#lessons">开始第一课 →</a></header>{photo('hippogriff')}</div>
     <h2>查阅图鉴</h2>{home_links}
     <h2>实机档案</h2>
-    <a class="callout" href="#imperio">魂魄出窍 · 从灵魂离体到切换视角 <small>Fabric 1.9.2 · 32 秒 →</small></a>
+    <a class="callout" href="#spell-imperio">魂魄出窍 · 附身嗅嗅与金属嗅探 <small>Fabric 1.11.0 · 7 秒 →</small></a>
+    <a class="callout" href="#imperio">魂魄出窍 · 玩家与铁傀儡 <small>Fabric 1.9.2 · 32 秒 →</small></a>
     <a class="callout" href="#nature">自然学 · 野外与温室 <small>{'Fabric 1.11.0 实机与 ' if has_video else ''}1.10.0 截图 →</small></a>
   </section>
   {page('lessons', '课程操作', LESSONS, label='入门手册 / LESSONS')}

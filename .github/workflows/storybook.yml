@@ -54,7 +54,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - name: Build and verify public catalog
+      - name: Verify field screenshots, spell videos and public catalog before publishing
         run: |
           python -I storybook/site.py --output "$RUNNER_TEMP/site"
           python -I tools/verify_pages.py "$RUNNER_TEMP/site"

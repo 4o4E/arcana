@@ -11,6 +11,12 @@ python -I tools/verify_pages.py storybook/build/catalog
 
 [发布工作流](../.github/workflows/storybook.yml) 在当前 main 的 CI 通过后生成并核验静态站。只发布页面、样式、脚本、图标与清单内的媒体。
 
+## 图鉴截图与附身演示
+
+每条 `nature.json` 记录提供 `intro` 简介。总览与详情共用 `media/field/<id>.png`，点击详情图可查看 1280 × 720 原图。截图在 Fabric 1.11.0 隔离场景拍摄，展示模型外观，生存获取条件见条目正文。落花豆荚展示可投掷的种子。
+
+[魂魄出窍](https://4o4e.github.io/arcana/#spell-imperio) 的嗅嗅演示来自 1.11.0 实机，另保留 1.9.2 的玩家与铁傀儡录像。CI 和 Pages 都会检查图片对应关系、尺寸、重复文件、简介和视频引用。
+
 ## 在图形运行机录制
 
 需要 Windows 图形会话、Java 25、Node.js、Python 3.12+ 及 FFmpeg。先取得正式发布的客户端 `.mrpack` 和服务端 ZIP，以及 Release 记录的两个 SHA-256：

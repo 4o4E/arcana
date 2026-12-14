@@ -75,7 +75,7 @@ jobs:
         env:
           ARCANA_VERSION: ${{ steps.version.outputs.arcana }}
         run: python -I tools/verify_nature.py --jar "arcana-fabric/build/libs/arcana-${ARCANA_VERSION}.jar"
-      - name: Build and verify the scene catalog
+      - name: Verify all 60 illustrated entries, Imperio videos and catalog links
         run: |
           python -I storybook/site.py --output storybook/build/catalog
           python -I tools/verify_pages.py storybook/build/catalog

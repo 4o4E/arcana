@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 STORY = ROOT / 'storybook'
 SRC = ROOT / 'arcana-fabric/src'
 ICONS = SRC / 'client/resources/assets/arcana_client/textures/gui/spells'
-MEDIA = {'nature-1.11.0.mp4', 'imperio-gameplay-1.9.2.mp4', 'field-guide.png', 'hippogriff.png', 'niffler.png', 'dittany.png'}
+DEMO = 'imperio-niffler-1.11.0.mp4'
+MEDIA = {DEMO, 'imperio-cast.png', 'nature-1.11.0.mp4', 'imperio-gameplay-1.9.2.mp4', 'field-guide.png', 'hippogriff.png', 'niffler.png', 'dittany.png'}
 SCENES = {'field-course', 'petrification-shatter', 'wheel-cast', 'duel-qte', 'duel-practice-qte', 'wall-block', 'levitation-depth'}
 
 
@@ -27,6 +28,9 @@ class Catalog(HTMLParser):
         super().__init__()
         self.ids = set()
         self.routes = {}
+        self.images = {}
+        self.anchor = None
+        self.videos = {}
         self.links = set()
         self.assets = set()
         self.current = None
@@ -58,9 +62,16 @@ class Catalog(HTMLParser):
         if 'data-route-section' in attr:
             self.current = attr['id']
             self.routes[self.current] = []
+        if tag == 'a':
+            self.anchor = attr.get('href')
         if tag == 'img':
+            if self.current in ('animals', 'plants'):
+                key = Path(attr.get('src', '')).stem
+                require(self.anchor == f'#nature-{key}', f'Mismatched thumbnail: {key}')
+            self.images.setdefault(self.current, []).append(attr.get('src'))
             require('alt' in attr and attr.get('src'), f'Missing image source or alt: {attr}')
         if tag == 'video':
+            self.videos.setdefault(self.current, []).append(attr.get('src'))
             require('controls' in attr and attr.get('aria-label') and (attr.get('src') or attr.get('data-src')),
                     f'Unlabelled or inaccessible video: {attr}')
         for key in ('href', 'src', 'data-src', 'poster'):
@@ -72,6 +83,8 @@ class Catalog(HTMLParser):
             self.routes[self.current].append(data)
 
     def handle_endtag(self, tag):
+        if tag == 'a':
+            self.anchor = None
         if tag in ('article', 'section'):
             self.current = None
 
@@ -116,6 +129,20 @@ def verify(out):
     files.update({f'icons/{sid}.png': ICONS / f'{sid}.png' for sid in spells})
     files.update({f'media/{name}': STORY / 'media' / name for name in MEDIA})
 
+    pictures = {f"media/field/{e['id']}.png" for e in entries}
+    sources = {f'media/field/{p.name}' for p in (STORY / 'media/field').iterdir()}
+    require(len(pictures) == 60 and pictures == sources, f'Invalid gallery inventory: {pictures ^ sources}')
+    require(len({digest(STORY / name) for name in pictures}) == 60, 'Repeated field screenshots')
+    for name in pictures:
+        path = STORY / name
+        with path.open('rb') as stream:
+            header = stream.read(24)
+        require(header[16:24] == (1280).to_bytes(4, 'big') + (720).to_bytes(4, 'big'), name)
+        files[name] = path
+    thumbs = {f"media/thumb/{e['id']}.webp" for e in entries}
+    require(thumbs == {f'media/thumb/{p.name}' for p in (STORY / 'media/thumb').iterdir()}, 'Thumbnail inventory')
+    require(len({digest(STORY / name) for name in thumbs}) == 60, 'Repeated thumbnails')
+    files.update({name: STORY / name for name in thumbs})
     actual = set()
     for path in out.rglob('*'):
         require(not path.is_symlink(), f'Pages must not contain symlinks: {path}')
@@ -126,6 +153,10 @@ def verify(out):
     require(actual == expected, f'Missing or unexpected Pages files: {sorted(expected ^ actual)}')
     for name, source in files.items():
         require(digest(out / name) == digest(source), f'Copy differs from source: {name}')
+        if source.suffix == '.webp':
+            data = source.read_bytes()
+            require(data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+                    and int.from_bytes(data[4:8], 'little') + 8 == len(data), name)
         if source.suffix in ('.png', '.mp4'):
             check_media(source)
 
@@ -142,13 +173,18 @@ def verify(out):
     routes.update('nature-' + entry['id'] for entry in entries)
     missing = routes - (page.routes.keys() & page.links)
     require(not missing, f'Missing or unreachable catalog pages: {sorted(missing)}')
+    for section, rows in [('animals', entries[:40]), ('plants', entries[40:])]:
+        require(sorted(page.images[section]) == sorted(f"media/thumb/{e['id']}.webp" for e in rows), section)
+        require(all(e['intro'] in page.routes[section] for e in rows), f'Missing introductions in {section}')
     for entry in entries:
         route = 'nature-' + entry['id']
+        require(page.images.get(route) == [f"media/field/{entry['id']}.png"], f'Wrong screenshot for {route}')
         if 'ability' in entry:
             require(entry['ability'] in page.routes[route], f'{route} is missing possession controls')
-        for field in ('name', 'obtain', 'action', 'observe'):
+        for field in ('name', 'intro', 'obtain', 'action', 'observe'):
             require(entry[field] in page.routes[route], f'{route} is missing {field}')
     for route in ('imperio', 'spell-imperio'):
+        require('media/' + DEMO in page.videos.get(route, []), f'Missing gameplay on {route}')
         require(any('魂魄出窍' in label for label in page.routes[route]), f'Incorrect title for {route}')
     print(f'Pages OK: {len(routes)} linked routes, {len(files)} verified assets.')
 
